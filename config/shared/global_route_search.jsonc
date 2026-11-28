@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,                        // Shared search-profile format; not a tuning parameter.
+  "scaffold_radius_factors": [2, 2.5],        // Trial turning radii as multiples of min_turn_radius_m when constructing candidate connectors.
+  "check_step_m": 0.15,                       // Target distance (m) between curve-check samples; smaller checks containment more densely.
+  "containment_guard_m": 0.01,                // Shrink the permitted maneuver area by this margin (m) for connector checks; larger is more conservative.
+  "detour_grid_spacing_m": 12,                // Spacing (m) of candidate intermediate turn points; smaller gives more candidates. Ignored when detours are off.
+  "maximum_via_trials": 12,                   // Maximum intermediate points tried if a direct link fails; 0 disables detours.
+  "neighbor_strips": 8,                       // Nearby strips considered when building the initial connection graph; more explores more links.
+  "local_search_passes": 25,                  // Maximum improvement passes on a feasible strip order; 0 skips these local passes.
+  "search_tuning": {                          // Advanced search controls; these do not relax geometric acceptance or vehicle limits.
+    "fragment_gap_spacings": 1,               // Largest along-track gap for grouping fragments on neighboring lanes, in multiples of survey spacing.
+    "clipping_min_half_length_m": 1000,       // Minimum length (m) on either side of a trial line center before clipping; always extended to span the polygon.
+    "seed_improvement_passes": 10,            // Maximum passes to improve the initial strip order using straight-line distances before testing turns.
+    "exact_fallback_max_strips": 12,          // If initial search fails, check all orders/directions up to this many clipped strips; 0 disables, 12 is the limit.
+    "via_edge_clearance_radii": 3,            // Exclude detour grid points within this many minimum turn radii of the permitted transit boundary.
+    "biarc_max_length_chords": 10,            // Reject biarc trial connectors longer than this multiple of the distance between their endpoints.
+    "biarc_lateral_offset_chords": 0.5        // Sideways offset of a trial intermediate biarc point as a fraction of endpoint distance.
+  }
+}

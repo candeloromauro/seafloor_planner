@@ -1,0 +1,143 @@
+\section{Introduction}
+\label{sec:introduction}
+Near-bottom surveys connect the geometry of a vehicle's path to the detail that can be recovered from the seafloor.
+At the Monterey Bay Aquarium Research Institute (MBARI), the Low-Altitude Survey System (LASS) supports near-bottom multisensor mapping \citep{caress2025}.
+Planning such a survey requires more than placing a nominal sensor footprint over an area: the observations must support the mapping products required by the scientific task.
+
+A uniform lawn-mower pattern is a useful starting point because it is simple to inspect and has a predictable sequence of survey lines.
+On relatively uniform terrain, further decomposition may offer little benefit.
+On slopes, around compact relief, or across a canyon, however, one heading and spacing can produce very different viewing conditions.
+Changing the heading, reducing the spacing, or introducing feature-specific passes may improve acquisition geometry.
+Those changes also introduce turns, transfers, and potentially more demanding vehicle motion.
+The aim of this work is therefore to provide a planning workflow that proposes survey alternatives and evaluates their expected mapping quality, feasibility, and complete-mission cost.
+These comparisons provide the operator with a basis for understanding the trade-offs, reviewing the suggested adaptations, and selecting or refining a mission suited to the survey requirements.
+
+Our previous work converted a prior digital elevation model (DEM) into terrain classes, macroregions, cleaned planning regions, and compact feature primitives \citep{candeloro2026}.
+It established a terrain representation for planning, rather than a complete survey planner.
+In particular, region headings expressed class-dependent preferences, not universally optimal sensor orientations.
+Its stated future work included comparing regional and feature-specific patterns with a lawn-mower baseline and integration with MB-System.
+This journal study is designed to address that next step: using the representation to propose, connect, and evaluate survey plans that the operator can compare and refine.
+
+\subsection{Related work}
+ 
+\label{subsec:related_work}
+\subsubsection{From area coverage to complete survey planning}
+Coverage path planning (CPP) determines how a robot and its sensing footprint traverse an area or surface of interest.
+Classical boustrophedon decomposition divides a known workspace into cells that can be covered by back-and-forth passes \citep{choset2000}; the survey by \citet{galceranreview2013} places this approach alongside other decomposition, sampling, and sensor-based methods.
+Generating passes is only one part of a complete survey.
+The agricultural review by \citet{hoffmann2024} distinguishes guidance-track generation, traversal ordering, and construction of a smooth, drivable path.
+Similarly, \citet{bahnemann2021} optimize sweep alternatives and transitions between cells through a generalized traveling-salesman formulation.
+These results provide a useful basis for separating the benefit of local coverage geometry from the cost of connecting it into a complete mission.
+
+Underwater planning introduces additional constraints on sensing, motion, navigation, and endurance.
+Reviews by \citet{li2019}, \citet{panda2020}, and \citet{an2023} discuss environment representations, graph-search and sampling-based methods, optimization, and adaptation to uncertain underwater conditions.
+They also show that a method must be evaluated in relation to its operating assumptions and vehicle constraints.
+For the present study, the relevant question concerns the observations obtained over a target surface and the cost of the complete survey, beyond reaching a destination through free space.
+
+\subsubsection{Adapting survey patterns to terrain geometry}
+Bathymetric morphology supplies useful prior information for that decision.
+\citet{lundblad2006} classify benthic terrain using bathymetric position and slope, while the vector ruggedness measure of \citet{sappington2007} characterizes local variation in surface orientation.
+Our previous work used morphometric cues to derive terrain policies, macroregions, planning regions, and compact feature primitives \citep{candeloro2026}.
+Such descriptors can identify candidate headings or feature-specific passes, but a terrain class alone does not establish sensor visibility, sampling, or overlap.
+This extension uses the inherited representation to propose adaptations whose acquisition benefit and route cost must be evaluated.
+
+Terrain-dependent coverage is already well established in underwater robotics.
+\citet{galceran2013} plan coverage on prior bathymetric maps using different patterns according to terrain relief.
+The subsequent framework of \citet{galceran2015} combines lawn-mower coverage over effectively planar areas with offset contour-following over high-slope regions.
+It additionally reshapes the nominal path online using range measurements and stochastic trajectory optimization, and demonstrates coverage and three-dimensional reconstruction in sea trials.
+This work is closely aligned with the work presented in this paper: terrain-dependent patterns, surface-oriented observation, and the connection between planning and reconstructed products cannot independently constitute its novelty.
+A meaningful comparison must examine the conditions under which the proposed survey-selection process changes acquisition quality and complete mission cost.
+
+Three-dimensional inspection methods offer complementary approaches.
+\citet{englot2012} exploit local planarity with sweep paths and use randomized view configurations to fill remaining coverage gaps on complex structures.
+\citet{palomeras2018} select sensor configurations from an octree model under sensing and vehicle constraints, connect those configurations, and combine mission execution with localization.
+\citet{vidal2020} extend online underwater view planning to both occupancy and optical coverage, with field evaluation on the Girona 500 AUV.
+Thus, the use of multiple sensing modalities in coverage planning also has a direct precedent.
+\citet{shen2022} address unknown three-dimensional terrain through layered scanning and a dynamic coverage tree, with evaluation in an underwater simulator.
+These methods motivate explicit treatment of sensing geometry and route sequencing, while also exposing the limits of a single-valued DEM: surfaces hidden beneath overhangs or absent from the prior map cannot be assessed reliably from that representation alone.
+
+\subsubsection{Evaluating coverage against sensing and task requirements}
+Acquisition quality can also determine how an otherwise regular survey is adapted.
+\citet{yordanova2020} adjust AUV track spacing using through-the-sensor performance estimates for side-looking sonar, distributing overlapping observations in relation to detection quality.
+Their formulation includes the sensor's nonuniform coverage and nadir gap, with the spacing experiments assuming a flat seabed.
+\citet{shi2020} use measured multibeam swath information in an intermittent online planner whose objectives include coverage gain, sonar performance, and exploration.
+\citet{zhou2022} use an evolving sensing confidence map to bias sampling and evaluate candidate paths in simulation with real bathymetry, a vehicle model, and ray-traced sonar.
+These studies establish that nominal footprint coverage and useful sensing coverage are different quantities.
+They provide relevant comparisons for a planner that selects adaptations from explicit acquisition requirements.
+
+The term \emph{task-driven} in this study refers to the required mapping products and their acceptance conditions.
+It is related to, but distinct from, informative planning that maximizes information gain or reduces model uncertainty under a resource budget \citep{bai2021}.
+For example, \citet{shields2023} use prior bathymetric features to plan informative benthic AUV surveys that sample a diverse feature space, rather than seek uniform spatial coverage of the entire site.
+More recently, \citet{bucci2026} combine perception-aware coverage, active semantic mapping, and change detection for multi-session underwater missions.
+These approaches connect planning to scientific or perception objectives.
+The present formulation instead asks which complete survey is predicted to meet specified mapping-product requirements, and how much additional adaptation is justified by that task.
+
+Online inspection and learned coverage policies further strengthen the literature base.
+\citet{zacchini2022} couple a probabilistic mapping module with receding-horizon, sampling-based view planning for forward-looking-sonar inspection.
+\citet{cecchi2026} explicitly model the sonar footprint and vehicle kinematics in a reinforcement-learning formulation, and compare the resulting policy with lawn-mower and receding-horizon coverage approaches in simulation and field deployment.
+Their coverage formulation uses a locally flat seabed and constant altitude.
+Such assumptions matter when transferring a comparison to high-relief terrain and articulated payloads.
+Online adaptation and learned planning are relevant alternatives, although the initial scope of the present study is offline, operator-reviewed mission design.
+
+\subsubsection{Connecting survey paths to vehicle motion and mission cost}
+The transition from survey geometry to vehicle motion has an established literature of its own.
+\citet{lekkas2013} construct planar curvature-continuous paths using Fermat's spirals, exploiting their zero curvature at the origin to connect smoothly with straight segments.
+\citet{candeloro2017} combine Fermat-based path construction with marine guidance and online replanning.
+Here, these constructions provide a basis for smooth survey connections; the continuity of joins to curved feature passes and of the resulting three-dimensional route must still be checked.
+A smooth path also requires trajectory timing and compatible vehicle and payload references before speed, acceleration, attitude-rate, or actuator demands can be evaluated.
+\citet{gkesoulis2025} demonstrate an integrated coverage-planning and input-constrained control framework in a high-fidelity underwater simulation, illustrating why reference generation and closed-loop tracking constitute separate evidence beyond geometric coverage.
+
+Navigation uncertainty and obstacle perception affect the difference between planned and obtained coverage.
+\citet{paull2014} combine a sensor-coverage model with pose uncertainty in a probabilistic coverage representation.
+\citet{yan2024} incorporate positioning uncertainty into bathymetric coverage planning within a graph-based localization framework.
+The review by \citet{kot2022} examines obstacle-detection systems whose operation has been tested in real underwater environments.
+This literature supports a clear boundary for the current scope: clearance checks against a prior DEM assess the modeled vehicle and payload envelope, while reliable execution also depends on localization, map support, perception, and tracking behavior.
+
+Mission cost must be treated with comparable care.
+The UAV coverage review by \citet{fevgas2022} discusses energy-efficient strategies, including turn reduction and environmental effects.
+These provide useful planning concepts, but their power models cannot be transferred directly to a near-bottom AUV.
+For the present application, energy assessment must include the modeled vehicle motion and the payload's operating states over survey passes, turns, and transfers.
+Consequently, equal planar path length need not imply equal mission duration or energy, and fewer turns need not produce a better mapping mission if the required observations are lost.
+
+\subsection{Intended distinction}
+For a multisensor payload, each mandatory product imposes its own conditions on visibility, range, sampling, and overlap.
+An area adequately observed by one instrument may remain inadequate for another.
+We propose to retain these individual assessments and summarize them through joint qualified coverage: the fraction of the target predicted to meet every mandatory product's requirements.
+This remains a model-based prediction, not a measurement of reconstructed-map accuracy.
+Building on the previous literature, the intended contribution is a decision process that compares a tuned uniform survey, selective local adaptation, and regional survey patterns under common mapping requirements and complete-route motion, clearance, time, and energy assumptions.
+The evaluation must establish whether the terrain representation adds value beyond changing headings, spacing, or connections alone.
+
+The intended setting is operator-reviewed planning in MB-System.
+MBARI already uses prior bathymetry and interactive mission planning in this environment \citep{mbariplanning}.
+The development of LASAUV motivates a concrete vehicle and payload configuration for mission-design studies.
+A useful planning extension should show where a baseline survey is predicted to be inadequate, explain proposed adaptations, and allow the operator to review, edit, and export a plan.
+Integration must preserve route semantics and coordinate conventions; producing a waypoint file alone does not demonstrate an operational tool.
+The scientific and practical contribution will therefore be judged through acquisition-model checks, fair complete-mission comparisons, and a verified planning workflow, with final claims limited to the evidence obtained.
+
+\subsection{Research question, contributions, and scope}
+An evaluation question within this workflow is: \emph{How can terrain analysis and task-specific acquisition models be combined in an operator-centered workflow to support informed selection of seafloor survey plans under explicit mapping requirements and operational constraints?}
+The intended contributions are:
+\begin{enumerate}
+\item A task-driven planning method combining terrain analysis and acquisition models.
+\item A comparative evaluation of survey alternatives under common mapping requirements and operational constraints.
+\item An MB-System planning workflow that supports informed mission review, refinement, and selection.
+\end{enumerate}
+
+Figure~\ref{fig:planning_workflow} summarizes the proposed workflow and its feedback loops.
+
+\begin{figure}[!hb]
+\centering
+\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{figures/01_introduction/planning_workflow.pdf}
+\caption{Proposed workflow for task-driven seafloor survey planning.
+Dashed arrows indicate iterations driven by evaluation and operator revision; modified plans are reconstructed and reassessed before selection.
+The selected mission supports waypoint output or continuous guidance, with a separate navigation-feedback loop during execution.}
+\label{fig:planning_workflow}
+\end{figure}
+
+The current numerical comparison uses a provisional ROV/LASS configuration on Case 1.
+Complete planar routing, targeted additions, rate-bounded sensor references, and a local multibeam geometry screen are implemented.
+The reported hit-cell diagnostic is not yet the qualified surface fraction required by the final formulation.
+Multisensor product qualification and closed-loop guidance and control assessment remain to be completed.
+Representative underactuated and fully actuated execution models are planned for that assessment; online replanning is outside the present scope.
+Overhangs or hidden surfaces absent from a single-valued DEM cannot be certified from that input.
+The final manuscript will retain only contribution claims supported by the completed experiments.

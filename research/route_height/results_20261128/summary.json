@@ -1,0 +1,336 @@
+{
+ "question": "Does the C++ height component agree with an independent Python reference on the Case 1 standard route, and what does the grade limit trade?",
+ "settings": {
+  "standoff_m": 3.0,
+  "max_range_m": 3.6710719530102796,
+  "margin_horizontal_m": 1.0,
+  "margin_vertical_m": 0.5,
+  "speed_mps": 0.2,
+  "acceleration_mps2": 0.05,
+  "max_vertical_mps": 0.2,
+  "yaw_rate_deg_s": 10.0,
+  "yaw_acceleration_deg_s2": 5.0,
+  "pitch_rate_deg_s": 2.0,
+  "pitch_acceleration_deg_s2": 1.0,
+  "status": "box, camera and vehicle limits are provisional study values"
+ },
+ "stations": 41626,
+ "route_length_m": 4729.28620489211,
+ "survey_line_length_m": 4321.16845237941,
+ "agreement": {
+  "passed": true,
+  "metre_tolerance": 2e-06,
+  "time_relative_tolerance": 0.002,
+  "worst": {
+   "seabed_m": 4.99999714520527e-07,
+   "nominal_m": 4.999938028049655e-07,
+   "allowance_m": 4.933625112613083e-07,
+   "highest_m": 4.999999418942025e-07,
+   "floor_m": 4.999999418942025e-07,
+   "height_m": 4.999999418942025e-07,
+   "pattern": 0,
+   "labels": 0,
+   "time_relative": 9.598995088657824e-06
+  }
+ },
+ "survey_lines_at_nominal_height": {
+  "margin_breach_m": 308.125,
+  "deepest_breach_m": 7.122086573808247,
+  "seabed_reaches_box_bottom_m": 200.25,
+  "tool": {
+   "deepest_breach_m": 7.122086573808247,
+   "margin_breach_m": 308.125,
+   "margin_breach_share": 0.07130594499974513,
+   "seabed_reaches_box_bottom_m": 200.25,
+   "seabed_reaches_box_bottom_share": 0.04634163240957067
+  }
+ },
+ "archived_clock_s": {
+  "total": 25750.492206714665,
+  "note": "clock stored with the route by the earlier Python studies"
+ },
+ "grade_sweep": [
+  {
+   "max_grade": 0.25,
+   "check": {
+    "largest_difference_m": {
+     "seabed_m": 4.99999714520527e-07,
+     "nominal_m": 4.999938028049655e-07,
+     "allowance_m": 4.933625112613083e-07,
+     "highest_m": 4.999999418942025e-07,
+     "floor_m": 4.999999418942025e-07,
+     "height_m": 4.999862994736759e-07
+    },
+    "finite_pattern_mismatches": {
+     "seabed_m": 0,
+     "nominal_m": 0,
+     "allowance_m": 0,
+     "highest_m": 0,
+     "floor_m": 0,
+     "height_m": 0
+    },
+    "label_mismatches": {
+     "state": 0,
+     "binding": 0
+    },
+    "time": {
+     "tool_total_s": 25203.968102,
+     "reference_total_s": 25204.088447970385,
+     "largest_arrival_difference_s": 0.12034659049095353,
+     "reference_moving_s": 24292.384398869373,
+     "reference_stationary_s": 911.7040491009564
+    }
+   },
+   "survey_lines": {
+    "length_m": 4321.16845237941,
+    "nominal_m": 2287.875,
+    "lifted_within_range_m": 733.625,
+    "beyond_range_m": 657.25,
+    "unknown_m": 585.237500000454,
+    "no_pose_m": 57.180952378956135,
+    "largest_lift_m": 7.974131681590052,
+    "mean_lift_m": 0.6012557907639661,
+    "reference_beyond_range_m": 657.25,
+    "reference_lifted_m": 733.6250000000001,
+    "reference_largest_lift_m": 7.974131681590052
+   },
+   "time_s": {
+    "planned_height": 25203.968101733633,
+    "nominal_height": 25860.98860377344,
+    "level": 24890.13507356187
+   },
+   "tool_summary": "grade_0.25/summary.json"
+  },
+  {
+   "max_grade": 0.5,
+   "check": {
+    "largest_difference_m": {
+     "seabed_m": 4.99999714520527e-07,
+     "nominal_m": 4.999938028049655e-07,
+     "allowance_m": 4.933625112613083e-07,
+     "highest_m": 4.999999418942025e-07,
+     "floor_m": 4.999999418942025e-07,
+     "height_m": 4.999999418942025e-07
+    },
+    "finite_pattern_mismatches": {
+     "seabed_m": 0,
+     "nominal_m": 0,
+     "allowance_m": 0,
+     "highest_m": 0,
+     "floor_m": 0,
+     "height_m": 0
+    },
+    "label_mismatches": {
+     "state": 0,
+     "binding": 0
+    },
+    "time": {
+     "tool_total_s": 25447.590235,
+     "reference_total_s": 25447.775055926973,
+     "largest_arrival_difference_s": 0.18482129015319515,
+     "reference_moving_s": 24536.071006826005,
+     "reference_stationary_s": 911.7040491009564
+    }
+   },
+   "survey_lines": {
+    "length_m": 4321.16845237941,
+    "nominal_m": 2969.125,
+    "lifted_within_range_m": 349.125,
+    "beyond_range_m": 360.5,
+    "unknown_m": 585.237500000454,
+    "no_pose_m": 57.180952378956135,
+    "largest_lift_m": 7.122086573808247,
+    "mean_lift_m": 0.25947574073080953,
+    "reference_beyond_range_m": 360.5,
+    "reference_lifted_m": 349.125,
+    "reference_largest_lift_m": 7.122086573808247
+   },
+   "time_s": {
+    "planned_height": 25447.590234933796,
+    "nominal_height": 25860.98860377344,
+    "level": 24890.13507356187
+   },
+   "tool_summary": "grade_0.5/summary.json"
+  },
+  {
+   "max_grade": 1.0,
+   "check": {
+    "largest_difference_m": {
+     "seabed_m": 4.99999714520527e-07,
+     "nominal_m": 4.999938028049655e-07,
+     "allowance_m": 4.933625112613083e-07,
+     "highest_m": 4.999999418942025e-07,
+     "floor_m": 4.999999418942025e-07,
+     "height_m": 4.999999418942025e-07
+    },
+    "finite_pattern_mismatches": {
+     "seabed_m": 0,
+     "nominal_m": 0,
+     "allowance_m": 0,
+     "highest_m": 0,
+     "floor_m": 0,
+     "height_m": 0
+    },
+    "label_mismatches": {
+     "state": 0,
+     "binding": 0
+    },
+    "time": {
+     "tool_total_s": 25741.718149,
+     "reference_total_s": 25741.9349763833,
+     "largest_arrival_difference_s": 0.21682774648070335,
+     "reference_moving_s": 24830.23092728236,
+     "reference_stationary_s": 911.7040491009564
+    }
+   },
+   "survey_lines": {
+    "length_m": 4321.16845237941,
+    "nominal_m": 3272.75,
+    "lifted_within_range_m": 186,
+    "beyond_range_m": 220,
+    "unknown_m": 585.237500000454,
+    "no_pose_m": 57.180952378956135,
+    "largest_lift_m": 7.122086573808247,
+    "mean_lift_m": 0.1547870663255304,
+    "reference_beyond_range_m": 220.0,
+    "reference_lifted_m": 186.0,
+    "reference_largest_lift_m": 7.122086573808247
+   },
+   "time_s": {
+    "planned_height": 25741.71814898175,
+    "nominal_height": 25860.98860377344,
+    "level": 24890.13507356187
+   },
+   "tool_summary": "grade_1/summary.json"
+  },
+  {
+   "max_grade": 2.0,
+   "check": {
+    "largest_difference_m": {
+     "seabed_m": 4.99999714520527e-07,
+     "nominal_m": 4.999938028049655e-07,
+     "allowance_m": 4.933625112613083e-07,
+     "highest_m": 4.999999418942025e-07,
+     "floor_m": 4.999999418942025e-07,
+     "height_m": 4.999999418942025e-07
+    },
+    "finite_pattern_mismatches": {
+     "seabed_m": 0,
+     "nominal_m": 0,
+     "allowance_m": 0,
+     "highest_m": 0,
+     "floor_m": 0,
+     "height_m": 0
+    },
+    "label_mismatches": {
+     "state": 0,
+     "binding": 0
+    },
+    "time": {
+     "tool_total_s": 26065.936273,
+     "reference_total_s": 26066.17155506737,
+     "largest_arrival_difference_s": 0.2352821692948055,
+     "reference_moving_s": 25154.467505966324,
+     "reference_stationary_s": 911.7040491009564
+    }
+   },
+   "survey_lines": {
+    "length_m": 4321.16845237941,
+    "nominal_m": 3350.875,
+    "lifted_within_range_m": 142.375,
+    "beyond_range_m": 185.5,
+    "unknown_m": 585.237500000454,
+    "no_pose_m": 57.180952378956135,
+    "largest_lift_m": 7.122086573808247,
+    "mean_lift_m": 0.1307081469802179,
+    "reference_beyond_range_m": 185.5,
+    "reference_lifted_m": 142.375,
+    "reference_largest_lift_m": 7.122086573808247
+   },
+   "time_s": {
+    "planned_height": 26065.936273377298,
+    "nominal_height": 25860.98860377344,
+    "level": 24890.13507356187
+   },
+   "tool_summary": "grade_2/summary.json"
+  },
+  {
+   "max_grade": 4.0,
+   "check": {
+    "largest_difference_m": {
+     "seabed_m": 4.99999714520527e-07,
+     "nominal_m": 4.999938028049655e-07,
+     "allowance_m": 4.933625112613083e-07,
+     "highest_m": 4.999999418942025e-07,
+     "floor_m": 4.999999418942025e-07,
+     "height_m": 4.999999418942025e-07
+    },
+    "finite_pattern_mismatches": {
+     "seabed_m": 0,
+     "nominal_m": 0,
+     "allowance_m": 0,
+     "highest_m": 0,
+     "floor_m": 0,
+     "height_m": 0
+    },
+    "label_mismatches": {
+     "state": 0,
+     "binding": 0
+    },
+    "time": {
+     "tool_total_s": 26300.779503,
+     "reference_total_s": 26301.031965856564,
+     "largest_arrival_difference_s": 0.2524634766668896,
+     "reference_moving_s": 25389.327916755457,
+     "reference_stationary_s": 911.7040491009564
+    }
+   },
+   "survey_lines": {
+    "length_m": 4321.16845237941,
+    "nominal_m": 3366,
+    "lifted_within_range_m": 134.25,
+    "beyond_range_m": 178.5,
+    "unknown_m": 585.237500000454,
+    "no_pose_m": 57.180952378956135,
+    "largest_lift_m": 7.122086573808247,
+    "mean_lift_m": 0.1245794636843987,
+    "reference_beyond_range_m": 178.5,
+    "reference_lifted_m": 134.25,
+    "reference_largest_lift_m": 7.122086573808247
+   },
+   "time_s": {
+    "planned_height": 26300.779502832505,
+    "nominal_height": 25860.98860377344,
+    "level": 24890.13507356187
+   },
+   "tool_summary": "grade_4/summary.json"
+  }
+ ],
+ "inputs": {
+  "dem": {
+   "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/data/case1_t2_uniform/dem.tif",
+   "sha256": "ce522e76e408b0aec4f3d0993ae286be1acf1d8a25691fc0c91dc1e593247c5f"
+  },
+  "stations": {
+   "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/data/case1_t2_uniform/stations.csv",
+   "sha256": "70a35f2a988069eb4e197a88b7b4eefe0144524f8de4443afb9d874242e1c288"
+  },
+  "map_with_masks": {
+   "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/data/case1_t2_uniform/screen_grid.tif",
+   "sha256": "6764d215342e885f1210fbe598a6d5456581fa2ce2b40b0ee8e77be49087b337"
+  },
+  "envelope": {
+   "path": "/home/user/seafloor_planner/config/shared/equipment/geometry/rov_assembly_box.json",
+   "sha256": "776a5a5818697b057b4680741f3cec7a8da1d1df032e9ceb4d02828848a14239"
+  },
+  "archived_preparation": {
+   "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/data/case1_t2_uniform/preparation.json",
+   "sha256": "98332de77d047a813d4ab1def1653b814798c650b6e59aee58d9cc6c440885c9"
+  },
+  "reference": {
+   "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/route_height/reference.py",
+   "sha256": "1a0eb12906882274aaa40a6722eb4292a2332e98109266f1cfbd702fd4822b93"
+  }
+ },
+ "seconds": 55.3
+}

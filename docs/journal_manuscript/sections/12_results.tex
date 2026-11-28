@@ -1,0 +1,130 @@
+\section{Results}
+\label{sec:results}
+The following results concern the preliminary Case 1 geometric study, using the fixed configuration in Sec.~\ref{subsec:case1_configuration}.
+They test the cost of complete planar routes and the local multibeam screen.
+Full product qualification, multisensor comparisons, closed-loop tracking, and independent application validation remain to be completed.
+
+\subsection{Acquisition-model verification and validation status}
+\label{subsec:results_model_validation}
+The saved comparison retains the nominal model, input checksums, complete route geometry, supported reference poses, and per-cell best joint observations.
+Recomputing the passing-cell counts from the saved arrays reproduces the reported percentages.
+This checks consistency between the screen records and the comparison; it does not independently validate the acoustic model.
+In particular, the 0.5-m prior DEM cannot establish complete 5-cm product coverage or the selected $0.01\,\mathrm m^2$ gap limit.
+
+\subsection{Case 1 route cost and local multibeam geometry}
+\label{subsec:results_mission_comparison}
+Figure~\ref{fig:case1_routes} shows the four closed alternatives.
+The global baseline uses a $120^\circ$ survey axis, measured counterclockwise from East, and approximately 4.003-m spacing.
+Targeted adaptation preserves its 36 oriented survey strips and adds 11 passes, giving 47 strips.
+The denser global pattern retains the same axis and uses approximately 3.302-m spacing, giving 44 strips.
+The regional candidate contains 186 strips.
+Each route passes the checked planar position/tangent joins, common gate conditions, 2-m minimum turning radius, and maneuvering-domain containment tests.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{case1_pilot_routes.pdf}
+\caption{Case 1 complete planar routes, including turns and transfers: (a) global baseline; (b) global with targeted additions, shown in magenta; (c) denser global matched approximately to (b)'s complete length; and (d) the current regional candidate.
+The black boundary is the unchanged coverage AOI; hatching marks the provisional exterior maneuvering area, where terrain and heights remain unverified.
+Stars mark the common gate.
+Grayscale relief provides terrain context.
+Local East and North offsets use the EPSG:32610 origin $(562600,4030400)$ m.}
+\label{fig:case1_routes}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Case 1 comparison at 0.125-m evaluation stations.
+Passing-hit percentages are $100F_{\rm hit}$ for the same 34,535 target DEM cells.
+Complete planar length includes every connection.
+Survey-only and whole-route scores use identical local tests; neither is qualified product coverage.}
+\label{tab:case1_comparison}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Complete length & \multicolumn{2}{c}{Passing-hit cells (\%)} \\
+Route & (km) & Survey only & Whole route \\
+\midrule
+Global baseline & 2.849 & 96.88 & 96.89 \\
+Global + targeted passes & 3.552 & 98.07 & 98.49 \\
+Denser global & 3.529 & 98.37 & 98.42 \\
+Regional candidate & 4.720 & 92.76 & 98.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the finest tested station spacing, Table~\ref{tab:case1_comparison} shows that targeted additions raise $F_{\rm hit}$ from 96.89\% to 98.49\%, with 24.7\% more complete planar distance.
+Their route is 24.7\% shorter than the current regional candidate, whose local screen fraction is 98.38\%.
+The distance-matched global pattern gives 98.42\% and is 0.66\% shorter than the targeted route.
+The enhanced alternatives give similar local screening results (Fig.~\ref{fig:case1_screen}) at substantially different complete-route costs.
+These values do not demonstrate equal reconstructed-map quality or accepted mission performance.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{case1_pilot_screen.pdf}
+\caption{Cells containing at least one jointly passing modeled multibeam hit, using the same route order as Fig.~\ref{fig:case1_routes} and 0.125-m evaluation stations.
+Green denotes a passing hit; red denotes scored cells without a passing sampled hit; gray denotes unscored cells.
+Colors classify coarse 0.5-m DEM hit cells, not complete-cell coverage or qualified 5-cm mapping products.
+All target cells remain in the denominator.
+The hatched exterior remains unassessed.}
+\label{fig:case1_screen}
+\end{figure}
+
+\subsection{Kinematic reference checks and control-validation status}
+\label{subsec:results_guidance_control}
+An earlier inside-AOI study checked the kinematic reference generator at 0.05 and 0.025 s integration steps.
+Both global and regional references returned to the common height and tilt, with zero sampled central first-hit standoff failures at the refined step.
+Duration changed by less than 0.006\% when the step was halved.
+This check holds the spatial lookup and preview schedule fixed; it establishes neither spatial convergence nor closed-loop hydraulic or vehicle tracking performance.
+
+For the exterior-maneuvering routes, reference heights are unsupported over approximately 7--25\% of complete planar length, depending on the design.
+Those intervals receive no acoustic credit.
+A full spatial mission clock, heave-feasibility assessment, and swept-hull clearance are therefore still unavailable.
+Guidance/controller comparisons under both actuation cases remain the planned evaluation in Sec.~\ref{subsec:closed_loop_protocol}.
+
+\subsection{Contribution of connections and targeted passes}
+\label{subsec:results_ablations}
+The regional route's survey strips alone give a passing-hit fraction of 92.76\%, increasing to 98.38\% when connections are included.
+The global baseline changes from 96.88\% to 96.89\%.
+Thus, much of the regional candidate's improvement in this screen comes from its turns and transfers; it cannot be attributed to its regional survey headings alone.
+All designs credit connection observations using the same tests.
+
+The targeted search starts from 936 persistent, finite baseline failures.
+Of those cells, 541 gain a passing hit in the completed targeted route.
+Relative to the baseline over the full AOI, it gains 607 passing cells and loses 56; the denser global pattern gains 839 and loses 312.
+Preserving survey lines therefore does not preserve all their modeled observations: insertions change the continuous tilt history and numerical station phase.
+The isolated candidate benefit is consequently insufficient as a final-route score.
+These comparisons motivate the selective design but do not isolate a benefit of terrain segmentation; controlled representation ablations remain to be performed.
+
+\subsection{Numerical sensitivity and transfer to held-out terrain}
+\label{subsec:results_generalization}
+\begin{table}[tbp]
+\centering
+\caption{Sensitivity of the passing-hit cell percentage to route-station spacing.
+These are numerical evaluation stations, not acoustic ping advances.}
+\label{tab:case1_station_sensitivity}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Station step & Global & Targeted & Denser global & Regional \\
+\midrule
+0.25 m & 95.79 & 97.80 & 97.66 & 97.86 \\
+0.125 m & 96.89 & 98.49 & 98.42 & 98.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:case1_station_sensitivity} shows that halving the station spacing from 0.25 to 0.125 m changes $F_{\rm hit}$ by 0.52--1.10 percentage points across the four routes.
+The 0.069-percentage-point targeted-versus-dense difference is smaller than those observed changes.
+The ranking of the targeted and regional candidates also changes between the two settings.
+Station refinement changes pose sampling, numerical derivatives, and preview resampling; it is a combined sensitivity check, not a confidence interval or evidence of converged ping coverage.
+
+The same DEM supplies candidate repair targets and their evaluation.
+No independent terrain, measured acquisition, or held-out parameter study is included yet.
+This one-map, in-sample result does not establish an advantage for targeted adaptation over matched uniform densification.
+
+\subsection{MB-System integration and operator evaluation}
+\label{subsec:results_workflow}
+\textit{To be developed.}
+The Case 1 pilot is an offline numerical study; verified route exchange and operator evaluation remain separate milestones.
+

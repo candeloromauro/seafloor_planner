@@ -1,0 +1,33 @@
+\section{Discussion}
+\label{sec:discussion}
+\subsection{When terrain-aware adaptation is worthwhile}
+\label{subsec:adaptation_conditions}
+The Case 1 pilot supports comparing adaptation with a strong global baseline, including uniform densification at a similar complete-route cost.
+It does not establish that regional decomposition or targeted additions are always preferable.
+The current regional candidate incurs substantial connection overhead, and many of its passing observations occur on those connections.
+Additional travel and additional observations therefore need to be separated from the effect of terrain-specific survey headings.
+
+Targeted additions provide a shorter alternative with a similar local screen fraction, but their difference from matched global densification is smaller than the observed numerical sensitivity.
+Both remain credible candidates for further assessment.
+Terrain regions can help propose adaptations; product requirements and complete-route assessment must determine whether the adaptations are useful.
+Better reconstructed products or scientific information remain outcomes requiring independent evidence.
+
+\subsection{Implications for LASS and LASAUV mission design}
+\label{subsec:platform_implications}
+The implemented pitch-only reference model makes heading dependence and sensor-frame rate limits explicit.
+It can support design comparisons for mapping-payload articulation and vehicle motion, but the virtual mounting and level-body assumptions must be replaced before drawing conclusions about an installed system or the LASAUV concept.
+Lateral motion, independent body orientation, hovering, and underactuated forward flight require their own executable reference mappings and validation.
+The current forward-route pilot does not determine which configuration is preferable.
+
+\subsection{Limitations and future validation}
+\label{subsec:discussion_limits}
+The current evidence is a one-map, in-sample geometric study.
+Passing-hit cells do not establish fine surface completeness, local product uncertainty, or absolute georeferencing accuracy.
+Steering-dependent beamwidth, sound propagation and detection, actual ping timing, calibration, and reconstruction processing require further work.
+The prior terrain and AOI mask do not supply a high-resolution validation surface.
+
+The maneuvering buffer exposes a further dependency: permissible planar motion does not establish supported spatial poses.
+Missing exterior terrain prevents a complete mission clock and full clearance assessment, and the unequal fractions of supported route length can influence the comparison.
+Vehicle geometry, tracking error, actuator dynamics, current response, and operational constraints must be included before execution claims are made.
+The intended next evidence is a numerically stable acquisition assessment, comparisons on independent terrain and multiple budgets, and the separate closed-loop and operator evaluations defined above.
+

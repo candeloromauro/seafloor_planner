@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,                        // File format expected by the reader; not a tuning parameter.
+  "min_radius_m": 4.5,                        // Target minimum footprint radius (m); smaller footprints can pass if sufficiently tall for their radius.
+  "max_radius_m": 12,                         // Nominal outer radius (m) for the descending base search; controls when growth is considered excessive.
+  "size_relax": 2.5,                          // Multiplier on max radius for the footprint acceptance gate; it does not override a descent stop.
+  "seed_separation_m": 3.95,                  // Half-width (m) of the local-maximum search window; larger can suppress nearby lower summits.
+  "prominence_window_m": 30,                  // Half-width (m) of the local high/low window; summit prominence is peak minus the local minimum.
+  "prominence_floor_m": 0,                    // Lower bound (m) on estimated minimum prominence; used only when prominence_min_m is null.
+  "prominence_min_m": null,                   // Required summit prominence (m); null estimates the threshold from local relief across the supported DEM.
+  "descent_max_m": null,                      // Maximum search depth below the peak (m); null estimates it from relief and the elevation range.
+  "level_step_m": 0.5,                        // Vertical distance (m) between candidate base planes; smaller samples growth more finely but costs more.
+  "clearance_m": 2.75,                        // Horizontal buffer (m) added around an accepted core; does not alter measured height or core radius.
+  "relief_ratio_min": 0.75,                   // Minimum height/radius ratio to qualify as tall; can rescue a narrow or less round base, but not an elongated one.
+  "max_axis_ratio": 2.6,                      // Maximum major/minor axis ratio; lower rejects more elongated bases. Unresolved minor axes cannot pass.
+  "min_roundness": 0.3,                       // Minimum footprint compactness for a non-tall knoll; higher requires a rounder base.
+  "allowed_classes": [3, 4],                  // Planning classes permitted to own a knoll: 1 Flat, 2 Gentle, 3 Steep, 4 Ridge/Valley.
+  "statistics": {                             // Rules for estimating height and descent thresholds from measured terrain.
+    "prominence_quantile": 0.75,              // Quantile (0-1) of local relief used to estimate the prominence threshold; 0.75 is the 75th percentile.
+    "prominence_fraction": 0.25,              // Multiply the relief quantile by this fraction to obtain the automatic minimum prominence, subject to its floor.
+    "descent_prominence_factor": 10,          // One candidate automatic descent depth is this factor times the resolved minimum prominence.
+    "descent_quantile": 0.95,                 // Quantile (0-1) of local relief used as another candidate depth for automatic descent.
+    "elevation_tail_fraction": 0.02,          // Fraction removed from each elevation tail to cap automatic descent; 0.02 uses the P98-P2 range.
+    "descent_floor_cells": 2,                 // Minimum candidate auto-descent depth in multiples of cell size, before the trimmed elevation-range cap.
+    "height_floor_cells": 2                   // Minimum peak-to-base height in multiples of cell size, in addition to the resolved prominence threshold.
+  },
+  "expansion": {                              // Stop at the last acceptable base before a descending plane starts to include neighboring terrain.
+    "test_max_radius_fraction": 0.6,          // Start jump checks only after the current radius reaches both min radius and this fraction of max radius.
+    "previous_min_radius_fraction": 0.45,     // Normally require the previous radius to reach this fraction of min radius before testing jumps.
+    "near_max_radius_fraction": 0.9,          // At this fraction of max radius, allow jump checks from a smaller previous base.
+    "early_min_radius_fraction": 0.2,         // Minimum previous-radius fraction of min radius for that near-maximum exception (at least one cell).
+    "area_jump_ratio": 2,                     // Stop before accepting a base whose area divided by the previous area reaches this ratio.
+    "radius_jump_ratio": 1.45                 // Stop before accepting a base whose radius divided by the previous radius reaches this ratio.
+  },
+  "ranking": {                                // Rank candidates that already passed the geometric gates; higher scores win near-duplicate comparisons.
+    "height_weight": 10,                      // Score added per metre of measured peak-to-base height; higher favors taller accepted features.
+    "prominence_weight": 2,                   // Score added per metre of summit prominence above the local minimum.
+    "relief_ratio_weight": 2,                 // Score multiplier on capped height/radius; higher favors tall, narrow features.
+    "relief_ratio_cap": 3,                    // Largest height/radius ratio credited in the score; does not change the tall-knoll acceptance gate.
+    "roundness_weight": 1,                    // Score added per unit of base roundness; higher favors compact candidates.
+    "elongation_penalty": 0.25,               // Score subtracted per unit of major/minor axis ratio; higher penalizes elongation more strongly.
+    "duplicate_radius_fraction": 0.5          // Same-owner candidates this close relative to the smaller buffered radius are treated as duplicates.
+  }
+}

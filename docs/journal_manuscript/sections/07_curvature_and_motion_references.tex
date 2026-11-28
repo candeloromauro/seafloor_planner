@@ -1,0 +1,141 @@
+\section{Curvature-Continuous Connections and Motion References}
+\label{sec:curvature}
+The survey patterns proposed in Sec.~\ref{sec:candidates} must be connected into a complete route.
+Their transitions affect both mission duration and the motion required to obtain the planned observations.
+We build on the Fermat-spiral construction of \citet{lekkas2013} and its application to marine path planning and guidance in our earlier journal paper \citep{candeloro2017}.
+The curve construction is an established component; the present study uses it to connect coverage passes and assess their cost and compatibility with a near-bottom survey.
+
+\subsection{Why curvature continuity matters}
+\label{subsec:curvature_importance}
+A connected waypoint sequence provides position continuity, but its corners can impose instantaneous changes in the desired travel direction.
+Tangent matching removes these direction jumps.
+Connecting straight passes with circular arcs, however, changes curvature abruptly from zero to $\pm1/R$ at the line--arc joins.
+A curvature-continuous connection also matches this quantity.
+These requirements are commonly denoted $G^0$, $G^1$, and $G^2$ geometric continuity: matching position, tangent direction, and signed curvature, respectively.
+They describe geometry independently of how quickly the path is traversed.
+
+For a regular planar path parameterized by arc length $s$, let $\chi_p(s)$ be its tangent course and $\kappa(s)=d\chi_p/ds$ its signed curvature.
+At planar ground speed $V_g=ds/dt$, the corresponding reference quantities are
+\begin{equation}
+\dot\chi_p=V_g\kappa,\qquad a_n=V_g^2\kappa,
+\label{eq:curvature_motion}
+\end{equation}
+where $a_n$ is signed normal acceleration.
+At continuous nonzero speed, a curvature jump therefore produces jumps in the nominal course-rate and normal-acceleration references.
+Avoiding these jumps gives the guidance and control system a more regular reference and makes turning demands explicit.
+For a mapping survey, the resulting vehicle and payload pose also determines viewing direction and observation spacing through the turn.
+Acquisition quality during these transitions must still be evaluated with the sensor models in Sec.~\ref{sec:evaluation}.
+
+Curvature continuity alone does not bound the magnitude of the turn or its rate of change.
+In particular,
+\begin{equation}
+\ddot\chi_p=\dot V_g\kappa+V_g^2\frac{d\kappa}{ds},
+\label{eq:curvature_rate}
+\end{equation}
+so a $G^2$ path need not give a continuous course-acceleration reference.
+Radius, speed, acceleration, and applicable angular-rate requirements must be assessed separately.
+Course is the direction of motion over the ground; it is not generally the vehicle's yaw angle in the presence of sideslip or currents.
+
+\subsection{Fermat-spiral construction}
+\label{subsec:fermat_construction}
+Fermat's spiral has polar radius $r=k\sqrt\theta$, with scale $k>0$.
+Its curvature is zero at the origin, allowing a tangent-matched connection to a straight line \citep{lekkas2013}.
+Using the regular parameter $u=\sqrt\theta$, a spiral half starting at $\mathbf p_0$ with tangent course $\chi_0$ is
+\begin{equation}
+\mathbf p_1(u)=\mathbf p_0+ku
+\begin{bmatrix}
+\cos(\chi_0+\rho u^2)\\
+\sin(\chi_0+\rho u^2)
+\end{bmatrix},\qquad 0\leq u\leq u_m,
+\label{eq:fermat_position}
+\end{equation}
+where $\rho=+1$ denotes a counterclockwise turn and $\rho=-1$ a clockwise turn in the East--North plane.
+Direct differentiation gives
+\begin{align}
+\left\|\frac{d\mathbf p_1}{du}\right\|
+&=k\sqrt{1+4u^4},\label{eq:fermat_regular_speed}\\
+\chi_1(u)&=\chi_0+\rho\left[u^2+\arctan(2u^2)\right],
+\label{eq:fermat_course}\\
+\kappa_1(u)&=\frac{\rho\,2u(3+4u^4)}{k(1+4u^4)^{3/2}}.
+\label{eq:fermat_curvature}
+\end{align}
+The parameter derivative is finite and nonzero at $u=0$, while $\kappa_1(0)=0$.
+This reparameterization removes the derivative singularity of the polar-angle formulation without changing the curve geometry.
+
+A mirrored half approaches endpoint $\mathbf p_e$ with course $\chi_e$:
+\begin{equation}
+\mathbf p_2(u)=\mathbf p_e-ku
+\begin{bmatrix}
+\cos(\chi_e-\rho u^2)\\
+\sin(\chi_e-\rho u^2)
+\end{bmatrix},
+\label{eq:fermat_mirrored}
+\end{equation}
+traversed with $u$ decreasing from $u_m$ to zero.
+For signed course change $\delta=\chi_e-\chi_0$ on an unwrapped branch, $0<|\delta|<2\pi$, the two halves share the turn equally.
+Their joining parameter satisfies
+\begin{equation}
+u_m^2+\arctan(2u_m^2)=\frac{|\delta|}{2}.
+\label{eq:fermat_half_turn}
+\end{equation}
+For endpoints whose displacement follows the heading bisector, their separation $D=\|\mathbf p_e-\mathbf p_0\|$ fixes the scale as
+\begin{equation}
+k=\frac{D}{2u_m\cos(u_m^2-|\delta|/2)}.
+\label{eq:fermat_scale}
+\end{equation}
+The mirrored halves then match position, tangent, and signed curvature at their common midpoint, and have zero curvature at the external endpoints.
+Figure~\ref{fig:fermat_continuity} illustrates the distinction from a circular connection with the same endpoints and endpoint tangents.
+
+General transfer endpoints need not admit one symmetric turn.
+The current connector implementation obtains compatible intermediate poses from a circular-arc scaffold and replaces each turn with a mirrored Fermat pair, retaining the survey-pass endpoints.
+This is a construction heuristic, not a shortest-path guarantee.
+Peak curvature is evaluated from the analytic curve, rather than inferred from its plotted samples.
+A specified planar turning-radius bound requires $\max|\kappa|\leq1/R_{\min}$; an over-tight connection must be redesigned or rejected.
+Any straight fallback lacking tangent matching is flagged and does not inherit a $G^2$ claim.
+Likewise, a zero-curvature connector endpoint does not curvature-match a curved feature pass whose endpoint curvature is nonzero.
+Those joins require an additional matched transition or explicit rejection when curvature continuity is required.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{fermat_curvature_comparison.pdf}
+\caption{Geometric illustration of a connection between parallel survey passes separated by 4 m: (a) a circular turn and a mirrored Fermat pair with the same endpoints and endpoint tangents; (b) their signed curvature, including the adjacent straight passes.
+$L$ denotes each connector's own arc length.
+The Fermat pair removes the endpoint curvature jumps; in this fixed-endpoint example it is longer and has a larger excursion and peak curvature.
+This schematic does not impose a vehicle radius constraint or demonstrate terrain clearance or mission performance.}
+\label{fig:fermat_continuity}
+\end{figure}
+
+\subsection{Timing and three-dimensional route assessment}
+\label{subsec:motion_references}
+The spiral parameter is not time.
+For planar speed $V_g(t)$, traversal of either half requires
+\begin{equation}
+|\dot u|=\frac{V_g}{k\sqrt{1+4u^4}},
+\label{eq:fermat_timing}
+\end{equation}
+with positive $\dot u$ on the first half and negative $\dot u$ on the mirrored half.
+Uniform samples in $u$ therefore do not represent uniform time or distance.
+Path following may instead use the closest relevant path point, local tangent, and cross-track error as guidance inputs, as in \citet{candeloro2017}; tracking a scheduled trajectory additionally requires a time law.
+The reference interface must distinguish tangent course from commanded vehicle heading and accommodate the chosen guidance system's disturbance compensation.
+The earlier surface-vessel guidance results do not validate a near-bottom AUV's tracking performance.
+
+For this application, the connected planar geometry must also become a regular three-dimensional route with compatible standoff and payload pose.
+For a spatial curve $\mathbf p(q)$ and desired ground speed $V_3$, timing and curvature are assessed using
+\begin{equation}
+\dot q=\frac{V_3}{\|\mathbf p'(q)\|},\qquad
+\kappa_3(q)=\frac{\|\mathbf p'(q)\times\mathbf p''(q)\|}
+{\|\mathbf p'(q)\|^3},
+\label{eq:spatial_route}
+\end{equation}
+where primes denote derivatives with respect to the increasing path parameter $q$.
+Planar $G^2$ continuity does not survive arbitrary terrain draping or changes in normal-offset direction.
+Height, tangent, and curvature must be checked on the final spatial route, together with neighboring terrain and the vehicle--payload envelope.
+
+Trajectory timing will define consistent vehicle and payload references, including speed, attitude, and articulation rates.
+Inward-looking coverage cannot assign an arbitrary body yaw to a vehicle constrained to forward motion.
+The platform's actual motion and payload freedoms determine which patterns are admissible.
+All global, selectively adapted, and regional candidates must include their turns and transfers under the same assessment rules.
+Curvature continuity is one ingredient in that assessment; reduced energy use, improved acquisition, and successful tracking remain outcomes to be demonstrated.
+
+Section~\ref{sec:guidance_control} outlines how these continuous-path references will be used for guidance and coordinated vehicle--payload control.
+

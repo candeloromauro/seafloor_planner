@@ -1,0 +1,149 @@
+\section{Target Vehicles: ROV--LASS and LASAUV}
+\label{sec:platforms}
+The planning workflow targets two vehicle configurations: a remotely operated vehicle (ROV) carrying MBARI's Low-Altitude Survey System (LASS) on a tiltable sled, and the Low-Altitude Survey Autonomous Underwater Vehicle (LASAUV) concept with a sled fixed to its body.
+The ROV--LASS model has four controlled vehicle degrees of freedom and an independently controlled sled-pitch angle, while the LASAUV model has six controlled vehicle degrees of freedom and no relative sled articulation.
+Both configurations are assessed through the pose of the mapping instruments, but they realize that pose through different combinations of body motion and sensor mounting.
+Both vehicle configurations are considered in this study, and relevant findings may inform subsequent stages of LASAUV design.
+
+Figure~\ref{fig:survey_platforms} shows the two ROV--LASS installations and the LASAUV concept.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.21\linewidth}
+\centering
+\includegraphics[height=3.3cm,width=\linewidth,keepaspectratio]{figures/02_survey_platforms/doc_ricketts_lass.png}
+\par\smallskip
+{\small (a) \textit{Doc Ricketts}\\with LASS\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+\centering
+\includegraphics[height=3.3cm,width=\linewidth,keepaspectratio]{figures/02_survey_platforms/ventana_lass.png}
+\par\smallskip
+{\small (b) \textit{Ventana}\\with LASS\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.43\linewidth}
+\centering
+\includegraphics[height=3.3cm,width=\linewidth,keepaspectratio]{figures/02_survey_platforms/lasauv_concept.jpg}
+\par\smallskip
+{\small (c) LASAUV\\concept\par}
+\end{minipage}
+\caption{ROV-mounted LASS configurations (a,b) and the LASAUV concept (c).
+The study considers the current LASS sensor suite on a tiltable ROV sled or fixed to the underside of LASAUV.
+The images are shown at different scales.}
+\label{fig:survey_platforms}
+\end{figure}
+
+\subsection{ROV--LASS: four controlled vehicle degrees of freedom and a tiltable sled}
+\label{subsec:rov_lass_model}
+In the ROV--LASS model, the vehicle controls surge, sway, heave, and yaw, and the LASS frame adds a separately controlled pitch angle relative to the body.
+The vehicle's roll and pitch are treated as bounded attitudes rather than independent survey-pointing commands.
+The planner therefore coordinates three-dimensional position, vehicle heading, and sled tilt to obtain a feasible sensor-frame trajectory.
+
+\subsubsection{ROV Doc Ricketts and ROV Ventana}
+\label{subsec:rov_platforms}
+\textit{Doc Ricketts} and \textit{Ventana} are MBARI work-class ROVs used for deep-sea observations, sampling, and instrument deployment.
+Both are tethered vehicles with hydraulic propulsion, manipulators, cameras, and interchangeable toolsleds underneath the core vehicle \citep{mbaridocricketts,mbariventana}.
+Their ability to hold position and move laterally, vertically, forward, or backward supports near-bottom surveys without requiring continuous forward flight.
+
+The LASS can be mounted beneath either ROV.
+The host supplies power, communications, hydraulic actuation, and the propulsion needed to move the mapping package.
+Automated survey execution operates through the ROV's control interfaces, with the pilots retaining supervisory control.
+For the purposes of this study, both vehicles carrying the LASS are represented by a common ROV--LASS model.
+They share the controlled degrees of freedom and sensor-frame articulation relevant to survey planning.
+Vehicle performance is represented through motion and tracking constraints, without distinguishing between the two host platforms in the planning formulation.
+
+\subsubsection{LASS sensor package and articulation}
+\label{subsec:lass_payload}
+The LASS combines multibeam bathymetry, subsea lidar, and color stereo photography on a sensor frame that pitches within the toolsled.
+This shared mounting allows the instruments to observe the same terrain from a common estimated pose.
+The complementary acoustic and optical measurements support seafloor topography, photographic mosaics, and three-dimensional scene reconstruction \citep{caress2025,mbarilass}.
+
+Figure~\ref{fig:rov_sensors} identifies the LASS components and articulated frame, while Table~\ref{tab:lass_sensors} lists the current mapping and support instruments and their roles.
+Sensor models, calibration, mounting, and acquisition settings define the configuration used for planning and evaluation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/02_survey_platforms/ROV-sensors.png}
+\caption{ROV Ventana carrying LASS, with an enlarged view of the tilting sensor frame.
+Labels identify (A) ROV Ventana; (B) LASS; (C) tilting sled; (D) multibeam sonar; (E) pressure sensor; (F) inertial navigation system; and (G) stereo cameras.}
+\label{fig:rov_sensors}
+\end{figure}
+
+\begin{table}[!hb]
+\centering
+\caption{Current LASS mapping and support instruments \citep{caress2025,caress2026wissl2}.
+Model-specific settings must be fixed for each evaluated configuration.}
+\label{tab:lass_sensors}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Instrument & Role in the survey system \\
+\midrule
+Teledyne Reson T50-family multibeam sonar, operated at 400 kHz & Acoustic bathymetry and backscatter. \\
+3D at Depth WiSSL2 subsea lidar & Optical range measurements for fine-scale surface reconstruction. \\
+Prosilica color stereo still-camera pair & Calibrated imagery for photomosaics and stereo reconstruction. \\
+Exail Phins INS & Sensor-frame position, attitude, and inertial motion estimates. \\
+Teledyne Tasman DVL & Bottom-track velocity aiding; beam ranges for local seafloor geometry. \\
+Pressure/depth sensor & Hydrostatic depth information for navigation aiding. \\
+Pumped conductivity, temperature, and depth sensor (CTD), and sound-speed sensing & Water properties and sound-speed information for acoustic measurements. \\
+Strobe lights on articulated swing arms & Illumination coordinated with the orientation of the stereo cameras. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The frame articulation aligns the instruments with the local fore-aft seafloor inclination estimated from DVL beam ranges.
+The strobe arms rotate with the frame so that illumination follows the camera viewing direction.
+Pitch articulation provides a means to survey inclined surfaces while the ROV maintains its own attitude.
+It does not supply unrestricted pointing: the relationship between survey heading, cross-track slope, and achievable viewing direction remains relevant to the terrain-aware planning problem.
+
+\subsubsection{INS-centered navigation and sensor-frame control}
+\label{subsec:lass_navigation}
+The navigation reference is centered on the INS mounted on the LASS sensor frame.
+Its inertial estimates are aided by DVL velocity and pressure-derived depth.
+Calibrated positions and orientations between the INS and the mapping instruments relate their observations to this common pose.
+The controlled survey reference is consequently the LASS frame, rather than a fixed point on the ROV core \citep{caress2025}.
+
+Survey commands specify horizontal waypoints, heading, speed, and a desired seafloor standoff.
+In a local East--North frame, the horizontal reference defines the intended $x$--$y$ track.
+DVL beam ranges provide a local estimate of seafloor orientation and sensor-to-surface distance.
+The survey controller uses the navigation and terrain estimates to command ROV motion that follows the track and maintains the requested offset, while the frame controller adjusts instrument pitch.
+The INS supplies the state estimate; ROV thrusters and frame actuators provide the physical motion, as summarized in Fig.~\ref{fig:lass_control}.
+
+On inclined terrain, the offset is defined relative to the estimated surface along the intended viewing geometry.
+A nominal 3-m standoff is the established LASS operating reference \citep{mbarilass,caress2026wissl2}; it is not a requirement to hold a constant vertical altitude over every surface.
+A survey line therefore couples horizontal progress with vertical motion and frame orientation.
+The planner must assess the resulting sensor poses and the clearance of the complete ROV--toolsled assembly.
+Maintaining the requested sensor standoff alone does not establish clearance for the rest of the vehicle.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{lass_navigation_control.pdf}
+\caption{Functional overview of ROV-mounted LASS survey execution.
+Mission references specify the sensor-frame track, speed, heading, and standoff.
+Navigation and local seafloor estimates provide feedback to survey and frame control.
+The ROV controls translation and heading, while the frame controls sensor pitch and the lighting actuators orient the strobes.
+This schematic describes the roles of the components; it is not a complete control implementation or a validation result for the proposed LASAUV.}
+\label{fig:lass_control}
+\end{figure}
+
+\subsection{LASAUV: six controlled vehicle degrees of freedom and a fixed sled}
+\label{subsec:lasauv_concept}
+The LASAUV concept is a dedicated, hover-capable autonomous vehicle intended to extend low-altitude acoustic and optical mapping beyond operations requiring continuous ROV support.
+For this study, it is represented by a vehicle model with independent control of surge, sway, heave, roll, pitch, and yaw.
+This configuration allows the sensor viewing direction to be controlled through the attitude of the vehicle, subject to its admissible motion envelope.
+
+The planning comparison assumes the same mapping and navigation sensors as the current LASS configuration described in Table~\ref{tab:lass_sensors}.
+The sensor package is mounted in a fixed sled on the underside of the LASAUV body, with no independent sled-tilt command.
+Sensor characteristics and task-specific acquisition requirements are therefore common to the two target models, while mounting geometry and vehicle motion determine the sensor poses along each route.
+This shared-payload assumption defines the configuration evaluated in the paper.
+
+For LASAUV, the desired mapping-frame pose determines the body pose through a fixed body-to-payload transform.
+The planner must coordinate translation and attitude to maintain the requested viewing direction and sensor standoff along the terrain.
+As the body rotates with the instruments, clearance must be checked for the complete vehicle envelope, including protruding equipment.
+Achieving the desired sensor-to-surface distance alone does not establish sufficient vehicle clearance.
+The mounting transform, collision envelope, and admissible speeds, attitudes, and angular rates remain platform-specific inputs.
+
+Both target models therefore use a common interface based on the desired mapping-frame pose and acquisition state.
+The ROV--LASS configuration realizes that pose through four controlled vehicle motions and sled pitch, whereas LASAUV uses six controlled body motions with a fixed payload.
+This distinction allows the workflow to assess how the two configurations affect feasible survey headings, terrain-following motion, transitions, and complete-route cost under the same mapping requirements.

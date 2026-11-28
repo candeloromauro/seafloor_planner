@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Case 1 T1 survey AOI and permitted study transit area",
+        "role": [
+          "survey_target",
+          "permitted_study_transit"
+        ],
+        "coordinates": "RFC_7946_longitude_latitude_WGS84",
+        "source_path": "/Users/mcandeloro/python_projects/offline_cpp/src/data/Case1/analysis_aoi.geojson",
+        "source_sha256": "de027ef069195814ac6e0272a5df01f1d1aaea271983447de09697f7f3e31e46",
+        "source_interpretation_crs": "EPSG:32610",
+        "source_crs_evidence": "/Users/mcandeloro/python_projects/offline_cpp/runs/Case1_heading_fixed_20260924_20260924_230248/settings.json",
+        "source_vertices_east_north_m": [
+          [
+            562665,
+            4030480
+          ],
+          [
+            562762,
+            4030478
+          ],
+          [
+            562758,
+            4030398
+          ],
+          [
+            562655,
+            4030405
+          ],
+          [
+            562657,
+            4030420
+          ],
+          [
+            562625,
+            4030444
+          ],
+          [
+            562665,
+            4030470
+          ],
+          [
+            562665,
+            4030480
+          ]
+        ],
+        "status": "unchanged_existing_AOI_geometry_transit_permission_is_a_study_rule_not_safety_approval",
+        "support_note": "AOI excludes identified extrapolated frame; measured-data support still requires verification."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.3010107493067,
+              36.41746523895393
+            ],
+            [
+              -122.30101155714743,
+              36.41737509254154
+            ],
+            [
+              -122.30145980090852,
+              36.417143322672345
+            ],
+            [
+              -122.30110482472365,
+              36.41692488275004
+            ],
+            [
+              -122.30112834336472,
+              36.416789793677694
+            ],
+            [
+              -122.29998009584392,
+              36.4167199618488
+            ],
+            [
+              -122.29992900913784,
+              36.41744087146657
+            ],
+            [
+              -122.3010107493067,
+              36.41746523895393
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

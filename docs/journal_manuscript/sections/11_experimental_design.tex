@@ -1,0 +1,145 @@
+\section{Experimental Design}
+\label{sec:experiments}
+\subsection{Bathymetric datasets and simplified counterparts}
+\label{subsec:study_sites}
+The study uses three survey-derived bathymetric datasets representing contrasting terrain for near-bottom survey planning: a boulder with secondary relief on an inclined background, a curved canyon, and clustered vent-like mounds with surrounding pedestals, ridges, and hollows.
+Each dataset has a simplified counterpart fitted to its elevations, retaining the principal terrain features while reducing small-scale irregularities.
+The simplified surfaces combine inclined backgrounds with rounded relief or a curved canyon profile, providing interpretable geometric conditions for developing and checking the planning method.
+Table~\ref{tab:bathymetric_datasets} summarizes the three cases and their analysis domains.
+
+The source grids declare geographic CRS84 coordinates, and the paired comparison uses a common $0.5$-m grid spacing after reprojection with averaging into metric coordinates.
+Case~1 uses UTM zone 10N (EPSG:32610), while Cases~2 and~3 use UTM zone 9N (EPSG:32609).
+Within each pair, the survey-derived and simplified grids share the same georeferencing and finite-cell mask inside the selected area of interest (AOI).
+The extrapolated outer frame is excluded, and internal missing cells are retained as missing.
+The grid spacing describes the analysis discretization and does not establish the effective measured resolution or accuracy of the source survey.
+The AOI boundary likewise does not independently establish which elevations are supported by measurements.
+
+\begin{table}[tbp]
+\centering
+\caption{Bathymetric cases and analysis domains for the paired comparison.
+Grid extents are East--North bounding dimensions of the common $0.5$-m rasters; areas refer to the planar AOI polygons, rounded to $0.1$~m$^2$.}
+\label{tab:bathymetric_datasets}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+Case & Dominant terrain & Grid extent [m] & AOI area [m$^2$] \\
+\midrule
+1 & Boulder and secondary relief on an inclined background & $137\times82$ & $8{,}637.5$ \\
+2 & Curved canyon with asymmetric sidewalls and a local rise & $107\times152$ & $10{,}803.3$ \\
+3 & Clustered vent-like mounds, broad pedestals, ridges, and hollows & $130\times98$ & $12{,}740.0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The simplified maps support algorithm development, improvement, and verification under controlled geometric conditions.
+The subsequent comparison on the corresponding survey-derived maps is designed to assess whether the predicted benefits relative to a well-tuned uniform survey persist under more complex terrain conditions.
+The evaluation protocol fixes the algorithm, task requirements, and parameter-selection rules before this comparison, while allowing parameters to be derived automatically from each terrain using the same rules.
+The planner receives the raster and standard mission inputs; the fitted feature definitions are reserved for development checks and do not supply planning targets.
+Since the source maps have already informed development, this is a paired assessment of the effect of terrain complexity.
+Independent assessment of generalization requires additional bathymetries that have not been used to develop or tune the method.
+
+\begin{quote}
+\itshape
+Working note---dataset information to complete.
+For each case, add the official site name and geographic region, survey or dive identifier, acquisition date or campaign, and the institution or team responsible for the data.
+Identify the vehicle or acquisition platform and the sensors that produced the source bathymetry, including relevant operating modes and acquisition settings.
+Confirm the native grid spacing, effective measured resolution, horizontal and vertical reference systems, vertical units and sign convention, and any tidal or geoid corrections.
+Describe the processing software and version, filtering and outlier removal, navigation corrections, gridding and interpolation, and any available record distinguishing measured, interpolated, and extrapolated areas.
+Add available positioning and depth uncertainty estimates, the dataset citation or repository/source identifier, and any required attribution or access and reuse conditions.
+These details remain to be checked against the original survey and processing records.
+\end{quote}
+
+\subsection{Case 1 mission and provisional reference configuration}
+\label{subsec:case1_configuration}
+The first numerical study uses the boulder case introduced in Sec.~\ref{sec:terrain}.
+The analysis DEM has 0.5-m cells in EPSG:32610.
+The unchanged AOI contains 34,535 raster target cells.
+It is the requested survey target; the AOI-derived mask does not independently certify measured terrain support or provide a 5-cm reference surface.
+
+Every route starts and finishes at East 562,745 m, North 4,030,415 m, heading north.
+Under the virtual point-sensor geometry, the initial sonar elevation is approximately $-1215.027$ m in the stored map reference, with LASS tilt $-1.961^\circ$.
+These are derived reference values, not an installed vehicle pose or a confirmed vertical datum.
+The common frame state is prepositioned before departure and is carried through the route without resets.
+
+The coverage AOI and permitted maneuvering domain are distinct.
+Straight passes reach their coverage boundaries, while Fermat connections may use a provisional 10-m exterior buffer.
+This addresses the conflict between boundary coverage and forward turns without shrinking the target.
+The surrounding extrapolated terrain is display context, so the buffer permits a planar construction but does not establish exterior standoff or clearance.
+
+\begin{table}[tbp]
+\centering
+\caption{Provisional Case 1 ROV/LASS inputs and product targets.
+Nominal sensor specifications and selected study values are not installed calibration or measured tracking performance.
+Product-level coverage, gap, and uncertainty targets are not evaluated by the local hit-cell screen.}
+\label{tab:case1_parameters}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & Value and status \\
+\midrule
+Central first-hit standoff & 3 m; selected reference \\
+Survey and transit spatial speed & 0.20 m/s; zero-current study \\
+Minimum planar turning radius & 2 m; construction constraint \\
+Body attitude / mounting lever arms & Level / zero; virtual geometry \\
+Pointing-normal fit radius & 2 m; selected spatial scale \\
+Nominal LASS pitch / rate limit & $[-20^\circ,90^\circ]$ / $2^\circ$/s; provisional \\
+Frequency / nominal ping rate & 400 kHz / 5 Hz \\
+Candidate fan / beam count & $\pm85^\circ$ / 1,024 equiangular directions \\
+Full beamwidths, along/across & $1^\circ/0.5^\circ$; unsteered reference \\
+Static slant-range clip & 1--10 m; study acquisition gate \\
+Full footprint axes, major/minor & 0.10/0.05 m; local screen \\
+Sample spacing, along/across & 0.05/0.05 m; local screen \\
+Desired output grid spacing & 0.05 m; product target \\
+Qualified surface / largest gap targets & $\geq99\%$ / $\leq0.01\,\mathrm m^2$; unassessed \\
+Local error targets at 95\% & 0.05 m horizontal radial and vertical; unassessed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ROV profile separates documented acquisition settings, nominal beam geometry, selected motion assumptions, and unconfirmed calibration or operating limits.
+A separate provisional Dorado-class AUV profile defines a hull-fixed sonar and 25-m vertical altitude at its acoustic reference point, for future comparison.
+All results reported here use the ROV/LASS profile.
+Table~\ref{tab:case1_parameters} records the acoustic task's selected requirements; camera and lidar product qualification remain separate work.
+
+The final objective remains minimum complete spatial mission time subject to the mapping requirements.
+Departure, turns, transfers, and return are included; deployment, recovery, and common prepositioning are excluded.
+Because exterior heights are unknown, the present four-route comparison uses complete planar length as its reported cost.
+Dividing that length by 0.20 m/s would not establish the complete three-dimensional mission duration.
+
+\subsection{Baselines and comparison protocol}
+\label{subsec:comparison_protocol}
+Compare global, selective, and regional missions with the same map, sensor configuration, sensing rules, entry/exit conditions, motion envelope, and budget.
+Tune the global heading, spacing, and track offset; an arbitrary rectangle is not a sufficient baseline.
+Include a close terrain-adaptive method or a clearly documented reproduction of its applicable assumptions.
+
+\subsection{Evaluation metrics and evidence levels}
+\label{subsec:evaluation_metrics}
+Report both minimum predicted duration to meet a specified coverage target and qualified coverage versus duration.
+Where models permit, add energy, vertical travel, payload activity, transit fraction, and computational cost as secondary outcomes.
+A solution that fails a required feasibility check must be identified as such, not included as an executable winner.
+
+\subsection{Closed-loop guidance and control assessment}
+\label{subsec:closed_loop_protocol}
+Representative simulations will assess the execution layer for an underactuated vehicle and a vehicle fully actuated in the controlled degrees of freedom, with the dynamics, sensing, actuation, and controller assumptions reported for each.
+Test initial path offsets, curved connections, inclined survey surfaces, and specified current disturbances.
+Compare continuous-path guidance with a tuned waypoint-following baseline using a sampled version of the same nominal route.
+Hold the vehicle controller, speed limits, and initial conditions fixed within each comparison, and examine sensitivity to waypoint sampling and switching settings.
+
+Report cross-track and standoff errors, vehicle and payload attitude errors, reference and actuator demands, saturation, and correct progression through survey legs.
+Re-evaluate qualified coverage using the simulated sensor-pose history.
+This connects tracking performance to the mission's acquisition requirements.
+Path-smoothing and guidance effects must be isolated in the comparisons; simulation results will be distinguished from field execution.
+
+\subsection{Ablation and sensitivity studies}
+\label{subsec:ablation_protocol}
+Ablations will isolate the use of segmentation, selective versus mandatory regional decomposition, feature-specific patterns, and routing.
+Include a segmentation-free local adaptation baseline to test whether the region representation adds value beyond merely changing headings or spacing.
+Sensitivity analysis will vary segmentation scales, acceptance thresholds, map resolution and uncertainty, and vehicle limits.
+Repeated perturbations within one map do not substitute for independent survey sites.
+
+\textbf{Section deliverable.}
+A frozen experiment manifest and evidence levels separating geometric prediction, model validation, operator evaluation, and any new field acquisition.
+A small matched field test or representative closed-loop application simulation would materially strengthen the practical claims, especially for a control-oriented journal.
+

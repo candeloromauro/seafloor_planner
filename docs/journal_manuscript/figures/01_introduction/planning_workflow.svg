@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540.0" height="691.2" preserveAspectRatio="xMinYMin meet" viewBox="0 0 540 691" version="1.0" fill-rule="evenodd">
+	<title>Proposed task-driven seafloor survey planning workflow</title><desc>Mapping requirements, terrain and vehicle/sensor models feed generation of candidate surveys, complete routes and motion references, acquisition and mission evaluation, comparison, and operator selection. Evaluation and operator revision return to candidate generation. The selected mission produces waypoint output or feeds continuous guidance, with velocity references and a separate navigation feedback loop.</desc><title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="540.0" height="691.2" />
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-691)" style="clip-path: url(#clip)">
+		<g transform="">
+			<g transform=" matrix(0.54,0,0,0.54,0,0)">
+				<rect x="0" y="0" width="1000" height="1280" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+				<text x="234.07999999999998" y="1241" style="font-family: Helvetica-Bold; font-size: 30px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,2482) scale(1,-1)">Task-driven seafloor survey planning</text>
+				<text x="411.30649999999997" y="1211" style="font-family: Helvetica; font-size: 21px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2422) scale(1,-1)">Proposed workflow</text>
+				<rect x="30" y="1070" width="300" height="110" rx="7" ry="7" style="stroke: rgb(32%,41%,46%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(94%,96%,96%); fill-rule: evenodd;" />
+				<text x="56.67399999999999" y="1148" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,2296) scale(1,-1)">Mapping requirements</text>
+				<text x="64.94999999999999" y="1118" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2236) scale(1,-1)">Tasks and target surfaces</text>
+				<text x="58.84" y="1094" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2188) scale(1,-1)">Product acceptance criteria</text>
+				<rect x="350" y="1070" width="300" height="110" rx="7" ry="7" style="stroke: rgb(32%,41%,46%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(94%,96%,96%); fill-rule: evenodd;" />
+				<text x="377.93899999999996" y="1148" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,2296) scale(1,-1)">Terrain representation</text>
+				<text x="426.65" y="1118" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2236) scale(1,-1)">Prior bathymetry</text>
+				<text x="364.38" y="1094" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2188) scale(1,-1)">Regions and compact features</text>
+				<rect x="670" y="1070" width="300" height="110" rx="7" ry="7" style="stroke: rgb(32%,41%,46%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(94%,96%,96%); fill-rule: evenodd;" />
+				<text x="688.969" y="1148" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,2296) scale(1,-1)">Vehicle / sensor models</text>
+				<text x="698.3" y="1118" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2236) scale(1,-1)">Geometry and motion limits</text>
+				<text x="704.97" y="1094" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,2188) scale(1,-1)">Acquisition characteristics</text>
+				<path d="M 180 1070 L 180 1046 L 820 1046 L 820 1070 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 1.9; fill: none; fill-rule: evenodd;" />
+				<path d="M 500 1070 L 500 1010 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="500 1010, 495.2 1021, 504.8 1021" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<rect x="235" y="922" width="530" height="88" rx="7" ry="7" style="stroke: rgb(8%,45%,47%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(96%,98%,98%); fill-rule: evenodd;" />
+				<text x="329.0875" y="978" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,1956) scale(1,-1)">Generate survey alternatives</text>
+				<text x="323.82" y="949" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1898) scale(1,-1)">Uniform, selective and regional patterns</text>
+				<rect x="235" y="785" width="530" height="105" rx="7" ry="7" style="stroke: rgb(8%,45%,47%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(96%,98%,98%); fill-rule: evenodd;" />
+				<text x="289.5375" y="858" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,1716) scale(1,-1)">Build routes and motion references</text>
+				<text x="327.71999999999997" y="829" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1658) scale(1,-1)">Turns, transfers and Fermat transitions</text>
+				<text x="323.26" y="805" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1610) scale(1,-1)">Timing and vehicle / payload references</text>
+				<rect x="235" y="645" width="530" height="105" rx="7" ry="7" style="stroke: rgb(8%,45%,47%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(96%,98%,98%); fill-rule: evenodd;" />
+				<text x="350.6375" y="718" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,1436) scale(1,-1)">Evaluate candidate plans</text>
+				<text x="318.81" y="689" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1378) scale(1,-1)">Acquisition quality, motion and clearance</text>
+				<text x="318.26" y="665" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1330) scale(1,-1)">Mission time, energy and unknown areas</text>
+				<rect x="235" y="525" width="530" height="85" rx="7" ry="7" style="stroke: rgb(8%,45%,47%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(96%,98%,98%); fill-rule: evenodd;" />
+				<text x="329.1" y="578" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,1156) scale(1,-1)">Compare survey alternatives</text>
+				<text x="324.37" y="549" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1098) scale(1,-1)">Predicted benefits, costs and limitations</text>
+				<rect x="235" y="405" width="530" height="85" rx="7" ry="7" style="stroke: rgb(63%,40%,14%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(100%,95%,90%); fill-rule: evenodd;" />
+				<text x="331.175" y="458" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,916) scale(1,-1)">Review and select a mission</text>
+				<text x="363.86" y="429" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,858) scale(1,-1)">Operator review in MB-System</text>
+				<path d="M 500 922 L 500 890 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="500 890, 495.2 901, 504.8 901" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<path d="M 500 785 L 500 750 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="500 750, 495.2 761, 504.8 761" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<path d="M 500 645 L 500 610 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="500 610, 495.2 621, 504.8 621" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<path d="M 500 525 L 500 490 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="500 490, 495.2 501, 504.8 501" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<path d="M 235 698 L 55 698 L 55 966 L 235 966 " style="stroke: rgb(8%,45%,47%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd; stroke-dasharray: 7, 5;" />
+				<polygon points="235 966, 224 961.2, 224 970.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,45%,47%); fill-rule: evenodd;" />
+				<text x="91.9015" y="861" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(8%,45%,47%); stroke:none;" transform="translate(0,1722) scale(1,-1)">Evaluation</text>
+				<text x="99.4825" y="836" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(8%,45%,47%); stroke:none;" transform="translate(0,1672) scale(1,-1)">feedback</text>
+				<text x="77.19" y="804" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1608) scale(1,-1)">Refine patterns</text>
+				<text x="72.18" y="780" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1560) scale(1,-1)">and connections</text>
+				<path d="M 765 448 L 945 448 L 945 966 L 765 966 " style="stroke: rgb(63%,40%,14%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd; stroke-dasharray: 7, 5;" />
+				<polygon points="765 966, 776 970.8, 776 961.2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(63%,40%,14%); fill-rule: evenodd;" />
+				<text x="810.6585" y="745" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(63%,40%,14%); stroke:none;" transform="translate(0,1490) scale(1,-1)">Operator</text>
+				<text x="814.7325" y="720" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(63%,40%,14%); stroke:none;" transform="translate(0,1440) scale(1,-1)">revision</text>
+				<text x="801.09" y="688" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1376) scale(1,-1)">Preferences</text>
+				<text x="788.85" y="664" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,1328) scale(1,-1)">and route edits</text>
+				<path d="M 500 405 L 500 350 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<path d="M 210 310 L 210 350 L 735 350 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<path d="M 210 350 L 210 310 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="210 310, 205.2 321, 214.8 321" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<path d="M 735 350 L 735 310 " style="stroke: rgb(32%,41%,46%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="735 310, 730.2 321, 739.8 321" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,46%); fill-rule: evenodd;" />
+				<text x="50" y="329" style="font-family: Helvetica-Bold; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,658) scale(1,-1)">Mission outputs</text>
+				<rect x="50" y="210" width="320" height="100" rx="7" ry="7" style="stroke: rgb(8%,45%,47%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;" />
+				<text x="115.344" y="278" style="font-family: Helvetica-Bold; font-size: 24px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,556) scale(1,-1)">Waypoint output</text>
+				<text x="69.01049999999998" y="250" style="font-family: Helvetica; font-size: 19px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,500) scale(1,-1)">Waypoints, speeds and metadata</text>
+				<text x="102.2985" y="227" style="font-family: Helvetica; font-size: 19px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,454) scale(1,-1)">For the mission executive</text>
+				<rect x="530" y="210" width="410" height="100" rx="7" ry="7" style="stroke: rgb(8%,45%,47%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;" />
+				<text x="612.324" y="278" style="font-family: Helvetica-Bold; font-size: 24px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,556) scale(1,-1)">Continuous guidance</text>
+				<text x="594.36" y="250" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,500) scale(1,-1)">Selected path and speed profile</text>
+				<text x="572.7" y="227" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,454) scale(1,-1)">Vehicle / payload reference mapping</text>
+				<rect x="530" y="30" width="410" height="92" rx="7" ry="7" style="stroke: rgb(21%,38%,54%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(94%,96%,96%); fill-rule: evenodd;" />
+				<text x="633.624" y="90" style="font-family: Helvetica-Bold; font-size: 24px;fill: rgb(12%,23%,30%); stroke:none;" transform="translate(0,180) scale(1,-1)">Vehicle execution</text>
+				<text x="599.38" y="58" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,116) scale(1,-1)">Control, motion and navigation</text>
+				<path d="M 735 210 L 735 122 " style="stroke: rgb(21%,38%,54%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="735 122, 730.2 133, 739.8 133" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,38%,54%); fill-rule: evenodd;" />
+				<text x="754" y="170" style="font-family: Helvetica; font-size: 20px;fill: rgb(21%,38%,54%); stroke:none;" transform="translate(0,340) scale(1,-1)">Velocity</text>
+				<text x="754" y="146" style="font-family: Helvetica; font-size: 20px;fill: rgb(21%,38%,54%); stroke:none;" transform="translate(0,292) scale(1,-1)">references</text>
+				<path d="M 530 76 L 440 76 L 440 260 L 530 260 " style="stroke: rgb(21%,38%,54%); stroke-linecap: round; stroke-width: 2.2; fill: none; fill-rule: evenodd;" />
+				<polygon points="530 260, 519 255.2, 519 264.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,38%,54%); fill-rule: evenodd;" />
+				<text x="225.5" y="170" style="font-family: Helvetica-Bold; font-size: 20px;fill: rgb(21%,38%,54%); stroke:none;" transform="translate(0,340) scale(1,-1)">Navigation feedback</text>
+				<text x="282.15999999999997" y="142" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,284) scale(1,-1)">Estimated pose</text>
+				<text x="314.4" y="118" style="font-family: Helvetica; font-size: 20px;fill: rgb(25%,33%,38%); stroke:none;" transform="translate(0,236) scale(1,-1)">and velocity</text>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,239 @@
+\section{Terrain Representation}
+\label{sec:terrain}
+The terrain representation developed in our conference study \citep{candeloro2026} provides the starting point for the present planner.
+It converts prior bathymetry into four terrain classes, aggregates cells into macroregions, derives a cleaned planning-region layer, and identifies compact features that may merit dedicated passes.
+The following subsections summarize this inherited method and its available diagnostics.
+The journal extension uses these outputs to propose survey adaptations whose acquisition benefit and complete-route cost are assessed in Sec.~\ref{sec:evaluation}.
+
+\subsection{Analysis surface and terrain descriptors}
+\label{subsec:terrain_descriptors}
+Let $z(x,y)$ denote a georeferenced bathymetric elevation raster with square cells of width $c$, with $x$ directed East and $y$ directed North.
+An analysis area of interest (AOI) and valid-data support mask define the cells available for classification.
+Cells near map boundaries and gaps are excluded by a specified support erosion.
+Filling used for filtering does not convert unsupported cells into observations; its influence on neighboring descriptors depends on the filter scales and must be considered when interpreting the result.
+Resampling a prior map also does not increase its measured resolution.
+
+Light Gaussian smoothing gives an analysis surface $\widetilde z$ from which we estimate the East and North derivatives $g_x$ and $g_y$ using Sobel filters scaled by $1/(8c)$.
+For a north-up raster, increasing row index points South, so the row derivative is reflected before calculating world-frame aspect.
+Slope and aspect are then
+\begin{equation}
+  \theta=\arctan\sqrt{g_x^2+g_y^2},\qquad
+  \phi=\operatorname{atan2}(g_y,g_x).
+  \label{eq:terrain_slope_aspect}
+\end{equation}
+Here $\phi$ is the direction of increasing elevation, measured counterclockwise from East.
+Its opposite has the same axial direction for a back-and-forth survey.
+This convention is used consistently in regional heading assignment and the projected-extent checks described below.
+
+The vector ruggedness measure (VRM) describes local variation in surface orientation \citep{sappington2007}.
+Using upward unit normals $\mathbf n_j=(-g_{x,j},-g_{y,j},1)^{\mathsf T}/\sqrt{1+g_{x,j}^2+g_{y,j}^2}$ in a neighborhood $\mathcal N_i$, we compute
+\begin{equation}
+  \operatorname{VRM}_i=1-
+  \left\|\frac{1}{|\mathcal N_i|}\sum_{j\in\mathcal N_i}\mathbf n_j\right\|.
+  \label{eq:terrain_vrm}
+\end{equation}
+An inclined planar surface therefore has high slope but low VRM, while changes in orientation increase VRM.
+Bathymetric position provides a complementary measure of relative relief \citep{lundblad2006}.
+Our implementation uses a difference of Gaussian-filtered surfaces,
+\begin{equation}
+  b=G_{\sigma_b}\star\widetilde z-G_{\sigma_l}\star\widetilde z,
+  \qquad \sigma_b>\sigma_l,
+  \label{eq:terrain_bpi}
+\end{equation}
+where the broad and local scales are expressed in meters and converted to cells for filtering.
+This broad-minus-local BPI convention gives negative values for local elevations and positive values for depressions relative to their broader surroundings.
+Classification uses $|b|$; signed $b$ is retained for region refinement.
+Two eigenvalue channels from the raster Hessian complete the default feature stack.
+They are standardized shape descriptors, rather than exact principal curvatures of the three-dimensional seafloor.
+
+Analysis scales are resolved from a survey description, vehicle dimensions, clearance assumptions, and the minimum terrain feature size of interest.
+For example, a nominal flat-bottom sensor swath is $W_s=2h_s\tan(\alpha/2)$ for sensor altitude $h_s$ and field of view $\alpha$.
+It supplies an initial planning scale, not a prediction of usable multisensor coverage over relief.
+Operator overrides and terrain thresholds remain explicit settings.
+Table~\ref{tab:terrain_scales} gives the resolved scales for the saved examples used here; they are not asserted LASAUV operating limits.
+Figure~\ref{fig:terrain_features} illustrates the complementary descriptors on the boulder case.
+
+\begin{table}[tbp]
+\centering
+\caption{Nominal terrain-analysis scales for the saved three-case examples.
+These settings describe the inherited representation, rather than validated vehicle or acquisition constraints.}
+\label{tab:terrain_scales}
+\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Analysis cell width $c$ & $0.5$ m \\
+Smoothing standard deviation & $1$ cell \\
+Support erosion distance & $1.5$ m \\
+VRM neighborhood & $11\times11$ cells ($5.5$ m width) \\
+Local/broad BPI Gaussian scales & $5/25$ m \\
+SLIC patch width / compactness & $3$ m / $30$ \\
+Nominal planning swath $W_p$ & $2.80$ m \\
+Target minimum / maximum macroregion area & $25/10{,}000$ m$^2$ \\
+Minimum projected line count / length setting & $2$ / $5.5$ m \\
+Compact-feature diameter range & $9$--$24$ m \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{terrain_features_case1.pdf}
+\caption{Inherited terrain descriptors for Case~1 (boulder), replotted from the saved analysis outputs: (a) supported bathymetry, (b) slope, (c) vector ruggedness, and (d) broad-minus-local BPI.
+Local coordinates use East and North offsets of $562{,}600$ m and $4{,}030{,}400$ m, respectively, in the saved EPSG:32610 grid.
+White cells are excluded from the display and analysis support.
+These layers describe the prior map; they are not sensor acquisition or mission-execution results.}
+\label{fig:terrain_features}
+\end{figure}
+
+\subsection{Terrain classes, macroregions, and planning regions}
+\label{subsec:terrain_regions}
+Each valid cell receives a policy label: \textit{Flat}, \textit{Gentle}, \textit{Steep}, or \textit{Ridge/Valley}.
+The labels express a local planning preference, rather than a geological interpretation or a safety classification.
+Let $\theta_d$ be slope in degrees.
+The effective priority rules are
+\begin{equation}
+P_i=\begin{cases}
+\text{Steep}, & \theta_{d,i}>\theta_s\ \lor\
+ (\operatorname{VRM}_i>\tau_v\land\theta_{d,i}\geq\theta_v),\\
+\text{Ridge/Valley}, & |b_i|\geq\kappa_b\land\theta_{d,i}\geq\theta_r,\\
+\text{Flat}, & \theta_{d,i}\leq\theta_f,\\
+\text{Gentle}, & \text{otherwise},
+\end{cases}
+\label{eq:terrain_classes}
+\end{equation}
+evaluated in the order shown.
+The Ridge/Valley test is disabled when BPI dispersion is zero.
+The nominal settings are $\theta_f=5^\circ$, $\theta_s=14^\circ$, $\theta_v=7^\circ$, $\theta_r=3^\circ$, $\tau_v=0.06$, and $\kappa_b=1.2\operatorname{std}_{\Omega}(b)$ over the valid AOI $\Omega$.
+They remain heuristic behavioral parameters whose sensitivity must be reported when the representation is used for mission planning.
+
+Simple Linear Iterative Clustering (SLIC) \citep{achanta2012} over-segments the standardized feature stack $[\theta,\kappa_1,\kappa_2,\operatorname{VRM},b]$ into spatially compact patches.
+The requested superpixel count is approximately
+\begin{equation}
+N_{\mathrm{slic}}\simeq
+\frac{n_{\mathrm{valid}}}{\max\{16,(W_{\mathrm{slic}}/c)^2\}},
+\label{eq:terrain_slic_count}
+\end{equation}
+with integer bounds for small maps.
+$W_{\mathrm{slic}}$ controls analysis patch size and is distinct from the planning swath $W_p$.
+Superpixel-majority consensus and a small mode filter regularize the cell policy map; the nominal consensus fraction is $0.60$ and the mode-filter width is three cells.
+
+A region-adjacency graph connects superpixels sharing a four-connected boundary.
+Its edge strength is the mean raster-gradient magnitude of slope along that boundary.
+Adjacent patches of the same policy class are merged greedily in increasing edge-strength order, subject to an area cap and a class-specific boundary threshold.
+In the nominal configuration, that threshold is the 98th percentile of same-class edge strengths.
+Small regions are absorbed through weak neighboring boundaries, preferentially into the same class.
+This produces the macroregion layer; the procedure combines established segmentation operations and does not provide an optimal partition.
+
+A separate cleanup stage produces planning regions.
+At a proposed heading, the region's cell centers are projected onto the along-track and cross-track axes.
+Each coordinate range is enlarged by one cell width to obtain spans $L_R$ and $W_R$.
+With line spacing $d_R$, requested line count $n_{\min}$, width margin $m$, and minimum length setting $\ell_{\min}$, the extent screen requires
+\begin{equation}
+W_R\geq(n_{\min}-1)d_R+2m,\qquad
+L_R\geq\max(\ell_{\min},2d_R).
+\label{eq:terrain_extent_screen}
+\end{equation}
+Regions failing this screen may be absorbed into neighbors.
+Large same-class regions with strong signed-BPI contrast may be split, and thin appendages may be reassigned.
+A footprint passing Eq.~\ref{eq:terrain_extent_screen} can still yield fragmented or short clipped passes, and it may not admit turns or terrain clearance.
+Actual pass generation and complete-route assessment are therefore required before accepting a survey.
+Figure~\ref{fig:terrain_regions} shows the distinction between the cell, superpixel, macroregion, and planning layers.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{terrain_regions_case1.pdf}
+\caption{Inherited representation for Case~1, replotted from the saved run after correction of the raster-to-world heading convention: (a) regularized cell policy classes, (b) SLIC superpixels with arbitrary distinguishing colors, (c) 35 macroregions, and (d) 33 cleaned planning regions.
+Black segments in (d) denote preferred survey axes, rather than directed route segments.
+The red circle marks the accepted compact feature at its seed using its equivalent footprint radius; it does not depict the extracted footprint or a clearance boundary.
+Coordinates and support match Fig.~\ref{fig:terrain_features}.
+Region boundaries propose candidate survey adaptations; they do not require independent patterns.}
+\label{fig:terrain_regions}
+\end{figure}
+
+\subsection{Regional survey preferences}
+\label{subsec:terrain_preferences}
+Each planning region receives a preferred axial heading and initial spacing, standoff, and payload-tilt parameters.
+For Flat and Gentle regions, the heading preference follows the slope axis across contours; for Steep and Ridge/Valley regions it follows contours.
+Defining $\vartheta_i=\phi_i$ for the former and $\vartheta_i=\phi_i+\pi/2$ for the latter, the slope-weighted axial mean is
+\begin{equation}
+\psi_R=\frac{1}{2}\operatorname{atan2}\!\left(
+\sum_{i\in R}\theta_i^2\sin2\vartheta_i,
+\sum_{i\in R}\theta_i^2\cos2\vartheta_i\right).
+\label{eq:terrain_heading}
+\end{equation}
+The doubled angle treats opposite travel directions as one survey axis.
+On nearly flat terrain, aspect provides little directional information; the implementation uses an East-axis fallback when both weighted sums vanish.
+The planner must therefore compare other headings rather than interpret this preference as an optimum.
+
+The inherited spacing defaults are $0.80W_p$, $0.75W_p$, $0.65W_p$, and $0.60W_p$ for Flat, Gentle, Steep, and Ridge/Valley regions, respectively.
+Flat and Gentle regions retain the nominal standoff $h_0$, with tilt targets of $5^\circ$ and $10^\circ$.
+The other classes use $h^*=\max(h_0-0.3\,\mathrm{m},h_{\min})$ and $\beta^*=\min(\overline\theta_{d,R},\beta_{\max})$.
+These settings initialize candidate generation.
+They do not establish usable sensor overlap, payload-pointing feasibility, or vehicle clearance, and sharp changes between regional targets are not executable commands.
+The journal planner evaluates alternative headings and parameters, and defines continuous vehicle and payload references subject to their measured limits.
+
+\subsection{Compact terrain-feature primitives}
+\label{subsec:terrain_primitives}
+Region-level descriptors can obscure a compact high-relief feature whose flanks may require additional viewing directions.
+The inherited detector therefore identifies mound-like primitives in addition to the region layers \citep{candeloro2026}.
+Morphological local maxima provide separated candidate seeds; a representative highest cell is retained for each plateau.
+Seeds outside analysis support or below a local prominence threshold are rejected.
+Seed separation and acceptable feature diameter are resolved from the analysis scales and vehicle assumptions, while prominence and descent depth also depend on the map's relief statistics.
+
+For each remaining seed, a horizontal plane descends from the peak in increments $\delta z$, up to depth $D_{\max}$.
+At each level, the eight-connected superlevel component containing the seed is tested against size, roundness, ellipse-axis ratio, and relief-ratio criteria.
+For height $h$ and radius $r$, the relief ratio is $\rho=h/r$; its nominal minimum is $0.75$.
+The default eligible classes are Steep and Ridge/Valley.
+Strongly elongated components are rejected.
+If the component grows abruptly into surrounding terrain, the footprint retained before that growth is used for the remaining tests.
+For an accepted footprint $\mathcal C^*$ with peak elevation $z_p$,
+\begin{equation}
+h_p=z_p-\min_{i\in\mathcal C^*}z_i,\qquad
+r_{\mathrm{eq}}=\sqrt{|\mathcal C^*|c^2/\pi}.
+\label{eq:terrain_primitive}
+\end{equation}
+The footprint, position, height, size descriptors, and region membership provide inputs for feature-specific candidate passes.
+A fitted circle or cylinder is only a compact geometric summary: clearance assessment must still use neighboring terrain and the vehicle--payload envelope.
+Detection does not establish that an orbiting or spiral survey is admissible or useful.
+
+\subsection{Available representation diagnostics}
+\label{subsec:terrain_diagnostics}
+The available examples are the boulder, canyon, and vent-field bathymetries used in the conference study.
+Table~\ref{tab:terrain_diagnostics} summarizes their saved outputs after the heading-coordinate correction.
+The counts and macroregion homogeneity diagnostics are unchanged by that correction.
+These examples document the inherited representation; they are not a new evaluation of the journal planner or independent held-out terrain tests.
+
+For a feature $f$, the reported reduction in dispersion is
+\begin{equation}
+H_f=100\left(1-
+\frac{\sum_{R\in\mathcal M}|R|\operatorname{std}_R(f)}
+{|\Omega|\operatorname{std}_{\Omega}(f)}\right),
+\label{eq:terrain_homogeneity}
+\end{equation}
+where $\mathcal M$ is the \emph{macroregion} partition and $|R|$ counts valid cells.
+This statistic belongs to the macroregion layer, rather than the cleaned planning regions.
+Since the same features contribute to segmentation, lower within-region dispersion is a descriptive diagnostic, not independent evidence of improved mapping or superior segmentation.
+Likewise, accepted primitive counts are filtering outcomes; no precision or recall is inferred without labeled feature ground truth.
+Sensitivity of individual primitives requires footprint, position, radius, and height comparisons, beyond a comparison of counts.
+
+\begin{table}[tbp]
+\centering
+\caption{Inherited representation diagnostics from the saved three-case runs.
+Dispersion reduction $H_f$ is evaluated on macroregions.
+Primitive counts refer to the detector's accepted candidates.}
+\label{tab:terrain_diagnostics}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& Macro- & Planning & \multicolumn{3}{c}{$H_f$ (\%)} & Accepted \\
+Case & regions & regions & Slope & VRM & BPI & primitives \\
+\midrule
+Boulder & 35 & 33 & 41.7 & 45.8 & 51.4 & 1 \\
+Canyon & 16 & 19 & 21.4 & 17.3 & 13.2 & 1 \\
+Vent field & 40 & 39 & 29.5 & 32.5 & 42.0 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

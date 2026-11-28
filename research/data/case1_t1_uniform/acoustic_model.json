@@ -1,0 +1,25 @@
+{
+  "beams": 1024,
+  "sector_deg": [
+    -85.0,
+    85.0
+  ],
+  "beamwidth_deg": [
+    1.0,
+    0.5
+  ],
+  "range_m": [
+    1.0,
+    10.0
+  ],
+  "ping_hz": 5.0,
+  "speed_mps": 0.2,
+  "footprint_limits_m": [
+    0.1,
+    0.05
+  ],
+  "sampling_limits_m": [
+    0.05,
+    0.05
+  ]
+}

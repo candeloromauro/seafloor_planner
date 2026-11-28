@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "kind": "sensor",
+  "id": "lass_lidar",
+  "name": "LASS WiSSL2 lidar",
+  "revision": 3,
+  "status": "provisional",
+  "sensor_type": "lidar",
+  "manufacturer": "Kraken Robotics / 3D at Depth",
+  "model": "WiSSL2",
+  "sources": ["Current journal manuscript instrument inventory; installed acquisition mode and calibration not supplied","https://controls.papercept.net/conferences/conferences/OCEANS26B/program/OCEANS26B_ContentListWeb_2.html","MBARI/docs/lasauv_design_20261029/working/sensors_notes.txt: 120-degree survey swath; cone geometry and scan rates missing.","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 644-649: recorded checklist settings.","/Users/mcandeloro/Desktop/WiSSL Gen2 Design Review July 2023_R3.pdf (July 2023 DRAFT; confidential design review, not installed calibration); see SOURCE_REVIEW_20261112.md."],
+  "notes": "Recorded July 2026 mode: 4000 pulses per rotation and 50 rotations/s, implying nominal 200000 emitted pulses/s. This is not the rate of accepted seafloor returns or a verified continuous ping history. The July 2023 review contains design targets and processing tests, not calibration. WiSSL2 has a single-head circular-disk scan; cone geometry, phase/orientation and optical beam size remain unresolved. Do not interpret the 120-degree useful sector as a rectangular FOV. LASAUV reuses this ROV-derived mode only for the agreed same-payload comparison. Range 20 in the note is annotated with a doubling bug, not a validated 20 m range.",
+  "variant": {"value":null,"status":"unknown","source":"Hardware/firmware variant needs confirmation"},
+  "serial_number": {"value":null,"status":"unknown","source":"Platform file records identifier 1; actual unit serial and applicability across installations not confirmed. /Users/mcandeloro/python_projects/terrain_following/input/20260722d1/platform/20260722ROVDocRicketts.plf"},
+  "calibration_file": {"value":null,"status":"unknown","source":"Scan geometry and range calibration required"},
+  "measurement_frame": {
+    "id": "lidar_scan",
+    "origin": "Laser scan reference point; confirm with calibration",
+    "axes": "Proposed x along-track, y cross-track, z central viewing ray; verify scanner convention"
+  },
+  "latency_s": {"value":0,"status":"provisional","source":"Ideal timing study: no additional transport delay modeled; not measured hardware latency. Timestamp must refer to the acquisition event, not packet arrival."},
+  "time_offset_s": {"value":0,"status":"provisional","source":"Ideal common acquisition clock assumption; does not establish measured synchronization. Confirm trigger/exposure/scan epoch and residual offsets."},
+  "modes": [
+    {
+      "id": "provisional_study",
+      "parameters": {
+        "scan_pattern": {"value":"single_head_circular_disk_scan","status":"documented","source":"OCEANS 2026 MBARI author abstract, TuBP.67. https://controls.papercept.net/conferences/conferences/OCEANS26B/program/OCEANS26B_ContentListWeb_2.html"},
+        "horizontal_sector_deg": {"value":[-60,60],"status":"provisional","source":"Symmetric study interpretation of approximately 120-degree seafloor-directed scan reported by MBARI; not the scanner cone angle."},
+        "vertical_sector_deg": {"value":null,"status":"unknown","source":"Not numerically specified in the supplied July 2023 design review; 80/90/360-degree FOV references do not define installed cone angle or phase calibration."},
+        "usable_range_m": {"value":[1,10],"status":"provisional","source":"1 m lower bound is a study placeholder; MBARI reports approximately 10 m maximum in moderately clear water, not guaranteed detection. https://controls.papercept.net/conferences/conferences/OCEANS26B/program/OCEANS26B_ContentListWeb_2.html"},
+        "scan_rate_hz": {"value":50,"status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 644: 4000 pulses ==> scan @ 50 Hz. Checklist setting, not verified achieved cadence; adopted as LASAUV study mode only."},
+        "sample_rate_hz": {"value":200000,"status":"provisional","source":"Derived nominal emitted pulse rate = 4000 pulses/rotation * 50 rotations/s from /Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 644. Assumes pulses/rotation describes the complete scan; confirm acquisition format. Not retained returns/s; the 2023 350 kHz target is a different mode."},
+        "beam_divergence_deg": {"value":null,"status":"unknown","source":"No numeric full-angle optical divergence found in the supplied design review. Angular precision <100 microrad is a design target, NOT divergence."},
+        "initial_beam_diameter_m": {"value":null,"status":"unknown","source":"No numeric emitted-beam diameter at an identified reference plane found. Receiver aperture or temporal pulse extent must not substitute for it."},
+        "range_sigma_m": {"value":0.005,"status":"provisional","source":"Selected 5 mm one-sigma range sensitivity case; register mentions 5 mm precision but does not establish its statistic. Not a verified sigma. The July 2023 review p.4 specifies <3 mm as a design precision requirement without a statistic; not adopted as measured one-sigma noise."},
+        "angle_sigma_deg": {"value":0.05,"status":"provisional","source":"Selected angular one-sigma sensitivity case, not scanner calibration or beam divergence. The review p.4 lists <100 microrad precision as a requirement, not calibrated one-sigma uncertainty."},
+        "return_validity_model": {"value":"first_visible_hit_geometry_only_environment_unmodeled","status":"provisional","source":"Only a geometric opportunity description. Scan realization and return-quality model remain required; no automatic positive return assumption."}
+      }
+    }
+  ]
+}

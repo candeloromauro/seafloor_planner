@@ -1,0 +1,340 @@
+{
+  "tool": "/Users/mcandeloro/cpp_projects/seafloor_planner/build/acquisition/t1_multibeam_screen",
+  "model": {
+    "beams": 1024,
+    "sector_deg": [
+      -85.0,
+      85.0
+    ],
+    "beamwidth_deg": [
+      1.0,
+      0.5
+    ],
+    "range_m": [
+      1.0,
+      10.0
+    ],
+    "ping_hz": 5.0,
+    "speed_mps": 0.2,
+    "footprint_limits_m": [
+      0.1,
+      0.05
+    ],
+    "sampling_limits_m": [
+      0.05,
+      0.05
+    ]
+  },
+  "reproduce": [
+    {
+      "bins": 34551,
+      "passing": 33181,
+      "failing": 1240,
+      "unknown": 130,
+      "pass_pct": 96.03484703771237,
+      "station_step_m": 0.5,
+      "archived": {
+        "passing": 33181,
+        "failing": 1240,
+        "unknown": 130
+      },
+      "same_counts": true
+    },
+    {
+      "bins": 34551,
+      "passing": 33588,
+      "failing": 879,
+      "unknown": 84,
+      "pass_pct": 97.21281583745767,
+      "station_step_m": 0.25,
+      "archived": {
+        "passing": 33588,
+        "failing": 879,
+        "unknown": 84
+      },
+      "same_counts": true
+    },
+    {
+      "bins": 34551,
+      "passing": 33768,
+      "failing": 727,
+      "unknown": 56,
+      "pass_pct": 97.73378483980203,
+      "station_step_m": 0.125,
+      "archived": {
+        "passing": 33768,
+        "failing": 727,
+        "unknown": 56
+      },
+      "same_counts": true
+    }
+  ],
+  "planes": [
+    {
+      "case": "flat_level",
+      "slope_east": 0.0,
+      "slope_north": 0.0,
+      "yaw_rad": 0.0,
+      "pitch_rad": 0.0,
+      "scored_bins_tool": 38,
+      "scored_bins_independent": 38,
+      "same_bins": true,
+      "passing_tool": 12,
+      "passing_independent": 12,
+      "largest_difference": {
+        "score": 1.91233562318871e-08,
+        "major_m": 9.772063436219725e-10,
+        "minor_m": 9.561678393499307e-10,
+        "along_m": 1.0099029251753322e-10,
+        "across_m": 2.2738755323103987e-13,
+        "incidence_deg": 1.4210854715202004e-14,
+        "range_m": 5.5067062021407764e-14
+      }
+    },
+    {
+      "case": "flat_yawed_pitched",
+      "slope_east": 0.0,
+      "slope_north": 0.0,
+      "yaw_rad": 0.7,
+      "pitch_rad": 0.2,
+      "scored_bins_tool": 52,
+      "scored_bins_independent": 52,
+      "same_bins": true,
+      "passing_tool": 18,
+      "passing_independent": 18,
+      "largest_difference": {
+        "score": 4.307338041797948e-08,
+        "major_m": 1.4866860589823894e-09,
+        "minor_m": 1.3591376635258001e-09,
+        "along_m": 2.153669020898974e-09,
+        "across_m": 1.7397194795876203e-13,
+        "incidence_deg": 1.4210854715202004e-14,
+        "range_m": 9.059419880941277e-14
+      }
+    },
+    {
+      "case": "cross_slope_with_rates",
+      "slope_east": 0.3,
+      "slope_north": 0.2,
+      "yaw_rad": 0.3,
+      "pitch_rad": 0.1,
+      "scored_bins_tool": 47,
+      "scored_bins_independent": 47,
+      "same_bins": true,
+      "passing_tool": 15,
+      "passing_independent": 15,
+      "largest_difference": {
+        "score": 9.028900593843758e-08,
+        "major_m": 1.3104057006163572e-09,
+        "minor_m": 1.0515146253720076e-09,
+        "along_m": 8.853526412000434e-09,
+        "across_m": 2.570860191397628e-13,
+        "incidence_deg": 1.3073986337985843e-12,
+        "range_m": 1.6786572132332367e-13
+      }
+    },
+    {
+      "case": "steep_face",
+      "slope_east": 0.9,
+      "slope_north": -0.4,
+      "yaw_rad": 1.1,
+      "pitch_rad": -0.15,
+      "scored_bins_tool": 21,
+      "scored_bins_independent": 21,
+      "same_bins": true,
+      "passing_tool": 8,
+      "passing_independent": 8,
+      "largest_difference": {
+        "score": 7.543573232737799e-08,
+        "major_m": 1.6146814441064805e-09,
+        "minor_m": 9.307762893762117e-10,
+        "along_m": 8.547959201576916e-09,
+        "across_m": 8.45104958235865e-11,
+        "incidence_deg": 6.821210263296962e-13,
+        "range_m": 1.794120407794253e-13
+      }
+    }
+  ],
+  "speed": [
+    {
+      "bins": 34551,
+      "passing": 34276,
+      "failing": 219,
+      "unknown": 56,
+      "pass_pct": 99.20407513530722,
+      "speed_mps": 0.1,
+      "flat_seabed_ping_spacing_over_limit": 0.39999999999999997
+    },
+    {
+      "bins": 34551,
+      "passing": 34274,
+      "failing": 221,
+      "unknown": 56,
+      "pass_pct": 99.19828659083673,
+      "speed_mps": 0.15,
+      "flat_seabed_ping_spacing_over_limit": 0.6
+    },
+    {
+      "bins": 34551,
+      "passing": 33860,
+      "failing": 635,
+      "unknown": 56,
+      "pass_pct": 98.0000578854447,
+      "speed_mps": 0.18,
+      "flat_seabed_ping_spacing_over_limit": 0.7199999999999999
+    },
+    {
+      "bins": 34551,
+      "passing": 33768,
+      "failing": 727,
+      "unknown": 56,
+      "pass_pct": 97.73378483980203,
+      "speed_mps": 0.2,
+      "flat_seabed_ping_spacing_over_limit": 0.7999999999999999
+    },
+    {
+      "bins": 34551,
+      "passing": 33605,
+      "failing": 890,
+      "unknown": 56,
+      "pass_pct": 97.26201846545686,
+      "speed_mps": 0.22,
+      "flat_seabed_ping_spacing_over_limit": 0.8799999999999999
+    },
+    {
+      "bins": 34551,
+      "passing": 32494,
+      "failing": 2001,
+      "unknown": 56,
+      "pass_pct": 94.04648201209805,
+      "speed_mps": 0.24,
+      "flat_seabed_ping_spacing_over_limit": 0.96
+    },
+    {
+      "bins": 34551,
+      "passing": 31202,
+      "failing": 3293,
+      "unknown": 56,
+      "pass_pct": 90.30708228415965,
+      "speed_mps": 0.245,
+      "flat_seabed_ping_spacing_over_limit": 0.98
+    },
+    {
+      "bins": 34551,
+      "passing": 27044,
+      "failing": 7451,
+      "unknown": 56,
+      "pass_pct": 78.27269833000491,
+      "speed_mps": 0.25,
+      "flat_seabed_ping_spacing_over_limit": 1.0
+    },
+    {
+      "bins": 34551,
+      "passing": 11096,
+      "failing": 23399,
+      "unknown": 56,
+      "pass_pct": 32.11484472229458,
+      "speed_mps": 0.255,
+      "flat_seabed_ping_spacing_over_limit": 1.02
+    },
+    {
+      "bins": 34551,
+      "passing": 8289,
+      "failing": 26206,
+      "unknown": 56,
+      "pass_pct": 23.990622557957803,
+      "speed_mps": 0.26,
+      "flat_seabed_ping_spacing_over_limit": 1.04
+    },
+    {
+      "bins": 34551,
+      "passing": 2367,
+      "failing": 32128,
+      "unknown": 56,
+      "pass_pct": 6.850742380828341,
+      "speed_mps": 0.3,
+      "flat_seabed_ping_spacing_over_limit": 1.2
+    }
+  ],
+  "stations": [
+    {
+      "bins": 34551,
+      "passing": 33181,
+      "failing": 1240,
+      "unknown": 130,
+      "pass_pct": 96.03484703771237,
+      "station_step_m": 0.5,
+      "archived": {
+        "passing": 33181,
+        "failing": 1240,
+        "unknown": 130
+      },
+      "same_counts": true,
+      "stations": "archived"
+    },
+    {
+      "bins": 34551,
+      "passing": 33588,
+      "failing": 879,
+      "unknown": 84,
+      "pass_pct": 97.21281583745767,
+      "station_step_m": 0.25,
+      "archived": {
+        "passing": 33588,
+        "failing": 879,
+        "unknown": 84
+      },
+      "same_counts": true,
+      "stations": "archived"
+    },
+    {
+      "bins": 34551,
+      "passing": 33768,
+      "failing": 727,
+      "unknown": 56,
+      "pass_pct": 97.73378483980203,
+      "station_step_m": 0.125,
+      "archived": {
+        "passing": 33768,
+        "failing": 727,
+        "unknown": 56
+      },
+      "same_counts": true,
+      "stations": "archived"
+    },
+    {
+      "bins": 34551,
+      "passing": 33800,
+      "failing": 700,
+      "unknown": 51,
+      "pass_pct": 97.82640155132992,
+      "station_step_m": 0.0625,
+      "stations": "interpolated from the archived 0.125 m poses"
+    },
+    {
+      "bins": 34551,
+      "passing": 33817,
+      "failing": 685,
+      "unknown": 49,
+      "pass_pct": 97.8756041793291,
+      "station_step_m": 0.04,
+      "stations": "interpolated from the archived 0.125 m poses"
+    },
+    {
+      "bins": 34551,
+      "passing": 33837,
+      "failing": 672,
+      "unknown": 42,
+      "pass_pct": 97.93348962403404,
+      "station_step_m": 0.02,
+      "stations": "interpolated from the archived 0.125 m poses"
+    }
+  ],
+  "inputs": {
+    "acoustic_model.json": "431f481bf9b0f74ee921093d12a6d5934f36cc0787045225cb6d730bf02d106a",
+    "screen_grid.tif": "523ed0780254b34092003a30bfc68bffaed59e48e5643ebd97b0878f56e84118",
+    "stations_0.125.csv": "6169e2c5469d63d890d34905089f64f458bc2476362797edb1558ce8eae4f07c",
+    "stations_0.25.csv": "7972d6ef5c50122db86b52b9767898989f664feb8f92626f02f154be6989ff59",
+    "stations_0.5.csv": "288fa13230f16951ee94e26491fe1b8214e54b91388c16464a248bbd65bca031"
+  }
+}

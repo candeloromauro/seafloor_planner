@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "kind": "planning_box_envelope",
+  "id": "rov_assembly_box",
+  "revision": 1,
+  "status": "provisional",
+  "shape": "box",
+  "reference_frame": "rov_body",
+  "center_m": {
+    "value": [0, 0, -1.0],
+    "status": "provisional",
+    "source": "Assumed assembly center 1 m above the virtual LASS/sonar origin; x forward, y starboard, z down. Not a measured vehicle datum."
+  },
+  "size_xyz_m": {
+    "value": [4.0, 2.5, 3.0],
+    "status": "provisional",
+    "source": "Selected whole-assembly length/width/height proxy with payload allowance. MBARI lists Doc Ricketts as 12 x 6 x 7 ft (3.6576 x 1.8288 x 2.1336 m); larger rounded study dimensions allow for unspecified installation details, but do not prove containment of the real articulated system. https://www.mbari.org/technology/rov-doc-ricketts/"
+  },
+  "includes_payload_sweep": true,
+  "clearance_margin_parameter": "vehicle.minimum_hull_clearance_m",
+  "notes": "CONFIGURATION FOR A FUTURE COLLISION CHECKER, not an implemented collision calculation. Box axes align with body axes and rotate with the full body attitude. The entire assumed payload sweep is included in this box for all permitted LASS angles; no second payload envelope. Add the referenced 1 m margin to each half-extent once (total dimensions increase by 2 m), not another clearance after inflation. Includes no tether, external appendage deployment or terrain uncertainty model."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,                        // File format expected by the reader; not a tuning parameter.
+  "description": "Provisional ROV-scale example, not measured hardware. Optional override of analysis scales; the DEM resolution remains explicit in preparation. SLIC patch 3 m is an explicit study choice.",  // Human-readable scope of this profile; does not affect the calculation.
+  "status": "provisional_unconfirmed",        // Evidence status of this parameter set; provisional means these values are study assumptions.
+  "sensor_altitude_m": 3,                     // Nominal sensor height above a flat bottom (m), used with FOV to estimate swath width.
+  "sensor_fov_deg": 70,                       // Full across-track field of view (deg); a wider angle increases the predicted flat-bottom swath.
+  "sensor_samples_across": 512,               // Number of samples across one swath; more samples reduce nominal across-track sample spacing.
+  "sensor_rate_hz": 10,                       // Acquisitions per second. At fixed speed, a higher rate reduces along-track sample spacing.
+  "vehicle_speed_mps": 0.25,                  // Survey speed over ground (m/s); speed divided by acquisition rate gives along-track sample spacing.
+  "vehicle_width_m": 1.2,                     // Vehicle width (m), used as a lower bound for the ruggedness window and automatic SLIC scale.
+  "vehicle_clearance_radius_m": 2.75,         // Clearance radius (m); its diameter contributes to the ruggedness window and its disk area to merge size.
+  "min_feature_m": 5,                         // Smallest feature of interest (m); sets the local BPI scale subject to the cell-size floor.
+  "bpi_broad_to_local_ratio": 5,              // Broad BPI scale divided by local scale; must exceed 1.
+  "slic_patch_m": 3,                          // Override SLIC patch size (m); null uses the larger of vehicle width and minimum feature size.
+  "border_crop_m": 1.5,                       // Physical border to exclude before segmentation consensus (m), rounded to a number of cells.
+  "tuning": {                                 // Lower bounds for the optional physics-based terrain scale estimates.
+    "minimum_bpi_scale_cells": 2              // Minimum local BPI scale in DEM cells; prevents a requested physical scale finer than this floor.
+  }
+}

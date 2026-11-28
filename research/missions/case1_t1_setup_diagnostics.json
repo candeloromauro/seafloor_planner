@@ -1,0 +1,80 @@
+{
+  "mission_id": "case1_t1_rov_lass_pilot",
+  "mission_sha256": "0403e22480a1082d494b2e6b5a0e3a357e072fa79dbde6f75b7b5040a5ef774b",
+  "profile_sha256": "a73d9415f144c218a4d9b8cd0b16b5441e9b755cc22fe0b7cd1dc6b287cdf4f3",
+  "area_geojson_sha256": "3b432055cc570ddabca9e9a55baf392772dd85660d1d482d95f262b8d4504845",
+  "plot_script_sha256": "227fb8c364d6b94638bcc9fe0ea1425396ee84f986c1a4df629b9035c833fb5c",
+  "status": "horizontal_map_screening_only_not_route_clearance_or_acceptance",
+  "planning_crs": "EPSG:32610",
+  "gate_east_north_m": [
+    562745,
+    4030415
+  ],
+  "heading_deg_clockwise_from_north": 0,
+  "gate_inside_transit_area": true,
+  "gate_distance_to_boundary_m": 13.832719893631307,
+  "polygon_projected_area_m2": 8637.499999993655,
+  "normalization_hausdorff_error_m": 1.6789656483866224e-09,
+  "diagnostic_plane_radius_m": 5,
+  "neighborhood_finite_analysis_fraction": 1.0,
+  "diagnostic_plane_slope_deg": 5.135680641259557,
+  "diagnostic_plane_fit_rms_m": 0.02652146227253211,
+  "diagnostic_plane_elevation_at_gate_m": -1217.9905689257432,
+  "analysis_dem_resolution_m": [
+    0.5,
+    0.5
+  ],
+  "versions": {
+    "numpy": "2.3.0",
+    "rasterio": "1.4.3",
+    "matplotlib": "3.10.3"
+  },
+  "initial_virtual_pose": {
+    "normal_radius_m": 2.0,
+    "body_reference_world_enu_m": [
+      562745.0,
+      4030415.0,
+      -1215.0274283358203
+    ],
+    "sonar_world_enu_m": [
+      562745.0,
+      4030415.0,
+      -1215.0274283358203
+    ],
+    "initial_lass_tilt_deg": -1.961433368275826,
+    "view_direction_world_enu": [
+      0.0,
+      -0.034226784185408796,
+      -0.9994140919780576
+    ],
+    "viewed_terrain_world_enu_m": [
+      562745.0,
+      4030414.8973196475,
+      -1218.0256706117545
+    ],
+    "first_intersection_range_m": 3.0,
+    "sensor_vertical_altitude_m": 2.9985242405261943,
+    "residual_plane_incidence_deg": 4.860510455761448,
+    "pointing_fixed_point_residual_deg": 9.519025090387601e-07,
+    "iterations": 22,
+    "plane_fit": {
+      "sample_count": 51,
+      "available_sample_fraction": 1.0,
+      "fit_rms_m": 0.012735907932469776,
+      "design_condition_number": 1.0758992125289961,
+      "east_north_gradient": [
+        -0.08508584709000178,
+        -0.03424686632268648
+      ]
+    },
+    "meaning": "virtual_study_pose_not_installed_vehicle_pose_or_clearance"
+  },
+  "unresolved": [
+    "installed_body_elevation_and_LASS_calibration",
+    "mounting_and_hull_geometry",
+    "verified_measured_support",
+    "vertical_datum",
+    "route_feasibility"
+  ],
+  "note": "Finite pipeline cells are not certified measured support. The plane fit is only a gate diagnostic, not the selected sensor normal estimator. No route has been generated or validated."
+}

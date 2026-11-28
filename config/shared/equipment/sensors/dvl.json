@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "kind": "sensor",
+  "id": "lass_dvl",
+  "name": "LASS Tasman DVL",
+  "revision": 3,
+  "status": "provisional",
+  "sensor_type": "dvl",
+  "manufacturer": "Teledyne RDI",
+  "model": "Tasman 600 kHz",
+  "sources": ["Current journal manuscript instrument inventory; installed beam geometry and settings unconfirmed","https://www.teledynemarine.com/en-us/support/SiteAssets/RDI/Manuals%20and%20Guides/Tasman/Tasman_DVL_Guide.pdf","MBARI/docs/lasauv_design_20261029/working/sensors_notes.txt: 600 kHz Tasman concept reference.","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 67-70: documented integrated Phins C7/Tasman assembly."],
+  "notes": "DVL geometry supports bottom-lock and navigation assumptions, not mapping-product coverage. Declare actual beam vectors before using local terrain to predict bottom lock. The 10 Hz value in the supplied Stonefish summary is a simulator setting, not hardware evidence; the 5 Hz planning study cadence remains provisional.",
+  "variant": {"value":"Tasman 600 kHz class","status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 67-70. Manufacturer nominal center is 614.4 kHz; installed beam alignment and actual mode cadence remain unconfirmed."},
+  "serial_number": {"value":null,"status":"unknown","source":"Installed unit identity needed"},
+  "calibration_file": {"value":null,"status":"unknown","source":"Velocity and alignment calibration required"},
+  "measurement_frame": {
+    "id": "dvl_reference",
+    "origin": "DVL measurement reference",
+    "axes": "Proposed x forward, y starboard, z down; tilt from +z and azimuth from +x toward +y"
+  },
+  "latency_s": {"value":0,"status":"provisional","source":"Ideal timing study: no additional transport delay modeled; not measured hardware latency. Timestamp must refer to the acquisition event, not packet arrival."},
+  "time_offset_s": {"value":0,"status":"provisional","source":"Ideal common acquisition clock assumption; does not establish measured synchronization. Confirm trigger/exposure/scan epoch and residual offsets."},
+  "modes": [
+    {
+      "id": "provisional_study",
+      "parameters": {
+        "beam_count": {"value":4,"status":"nominal","source":"Tasman guide, April 2026, specifications for 600 kHz reference. https://www.teledynemarine.com/en-us/support/SiteAssets/RDI/Manuals%20and%20Guides/Tasman/Tasman_DVL_Guide.pdf"},
+        "beam_tilt_angles_deg": {"value":[30,30,30,30],"status":"nominal","source":"Four-beam 30-degree nominal Janus geometry from Tasman guide; not alignment calibration."},
+        "beam_azimuth_angles_deg": {"value":[45,135,-135,-45],"status":"provisional","source":"Study Janus beam ordering about +z from +x toward +y; physical numbering/rotation needs confirmation."},
+        "frequency_khz": {"value":614.4,"status":"nominal","source":"Actual center frequency for the Tasman 600 kHz class per manufacturer guide."},
+        "update_rate_hz": {"value":5,"status":"provisional","source":"Selected 5 Hz close-range bottom-track mode; published maximum cadence is range/mode dependent and does not establish achieved rate."},
+        "velocity_sigma_mps": {"value":0.005,"status":"provisional","source":"Selected 5 mm/s one-sigma per-component sensitivity budget; not a conversion of vendor velocity precision or long-term bias."},
+        "bottom_track_range_m": {"value":[0.15,100],"status":"nominal","source":"Tasman 600 kHz nominal flat-bottom ALTITUDE limits along central +z, not slant range per beam; excludes optional XRT extension. https://www.teledynemarine.com/en-us/support/SiteAssets/RDI/Manuals%20and%20Guides/Tasman/Tasman_DVL_Guide.pdf"},
+        "bottom_lock_model": {"value":"four_supported_beams_within_projected_altitude_envelope_geometry_only","status":"provisional","source":"Study requirement: all four beams have visible first terrain intersections and +z-projected hit distance lies in the altitude envelope. Geometry is not a validated bottom-lock probability; slope, range, return and correlation limits still matter."}
+      }
+    }
+  ]
+}

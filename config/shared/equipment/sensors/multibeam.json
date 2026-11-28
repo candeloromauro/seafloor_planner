@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "kind": "sensor",
+  "id": "lass_multibeam_t50",
+  "name": "LASS T50-family multibeam",
+  "revision": 3,
+  "status": "provisional",
+  "sensor_type": "multibeam",
+  "manufacturer": "Teledyne RESON",
+  "model": "T50 family",
+  "sources": ["MBARI/docs/profiles/rov_lass_multibeam.json revision 5, recorded_settings and nominal_acquisition_model","0A_20260725d1_Notes.txt lines 663 and 701 as cited by the legacy profile","https://www.teledynemarine.com/en-us/products/SiteAssets/RESON/SeaBat%20T50-S%20Product%20Leaflet.pdf","/Users/mcandeloro/Desktop/T-Series Subsea_OpMan 12 (OM16226-12) .pdf December 14, 2021, version 12, sections 6.2.6-6.2.8 and Table 5; physical PDF page = printed page + 11.","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 598-622: actual checklist now available."],
+  "notes": "Preserves the previous study mode, not a verified acquisition history or installation. The configured 170-degree sector is not guaranteed usable coverage. Unsteered beamwidths do not model steering broadening. Sound speed below is a beamwidth reference, not the mission water-column profile. FM pulse duration does not establish compressed-pulse resolution. Source review: the manual's 34/66 kHz receiver sample rates are not configured FM sweep bandwidth. Its 6 mm depth resolution is not one-sigma ranging accuracy. Table 5 has alternative 0.54-degree receive-center simulations at 1440 m/s; this mode retains the separate nominal datasheet 0.5-degree/1480 m/s convention. Steering broadens beams; section 6.2.8.3 says a 60-degree steered beam is twice its center width. Checklist Tracker pulse length is enabled, so 1000 us is a recorded setting, not a constant per-ping history.",
+  "variant": {"value":"T50-S reference at 400 kHz; installed variant unconfirmed","status":"provisional","source":"T50-S selected as nominal reference, consistent with concept register; not an installed serial-specific identification."},
+  "serial_number": {"value":null,"status":"unknown","source":"Installed unit identity needs confirmation"},
+  "calibration_file": {"value":null,"status":"unknown","source":"Installed range/angular calibration required"},
+  "measurement_frame": {
+    "id": "sonar_reference",
+    "origin": "Acoustic reference point",
+    "axes": "x along-track forward, y across-track starboard, z central downward boresight; beam(theta)=[0,sin(theta),cos(theta)]"
+  },
+  "latency_s": {"value":0,"status":"provisional","source":"Ideal timing study: no additional transport delay modeled; not measured hardware latency. Timestamp must refer to the acquisition event, not packet arrival."},
+  "time_offset_s": {"value":0,"status":"provisional","source":"Ideal common acquisition clock assumption; does not establish measured synchronization. Confirm trigger/exposure/scan epoch and residual offsets."},
+  "modes": [
+    {
+      "id": "legacy_400khz",
+      "parameters": {
+        "frequency_khz": {"value":400,"status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 612: 400 kHz checklist setting, also supported by supplied T-series manual Table 5."},
+        "along_beamwidth_deg": {"value":1,"status":"nominal","source":"Legacy T50-S datasheet reference; full -3 dB unsteered width at 400 kHz, installed variant unknown"},
+        "across_beamwidth_deg": {"value":0.5,"status":"nominal","source":"Legacy T50-S datasheet reference; full -3 dB unsteered width at 400 kHz"},
+        "beam_count": {"value":1024,"status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 621: 1024 beams; not a verified per-ping telemetry history."},
+        "sector_deg": {"value":[-85,85],"status":"provisional","source":"Symmetric interpretation of documented 170-degree configured coverage"},
+        "range_gate_m": {"value":[1,10],"status":"provisional","source":"Legacy static interpretation of recorded gates; not hardware range or clearance"},
+        "beam_distribution": {"value":"equiangular","status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 619: equiangle. Inclusive symmetric beam generation remains a study convention."},
+        "beam_angles_deg": {"value":null,"status":"not_applicable","source":"This mode describes an equiangular layout; switch to explicit with calibrated beam angles when available"},
+        "ping_rate_hz": {"value":5,"status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 611: 5.0 Hz checklist; external trigger enabled. Manufacturer maximum 50 Hz is not this mission's cadence."},
+        "pulse_type": {"value":"FM","status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 622: FM enabled; manual section 6.2.7 describes X-Range."},
+        "pulse_duration_us": {"value":1000,"status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 614: 1000 us; line 607 says Tracker pulse length enabled. Manual section 6.2.6 supports typical 1 ms FM, not guaranteed constant duration."},
+        "bandwidth_khz": {"value":null,"status":"unknown","source":"Still unestablished after reviewing supplied OM16226-12. Section 1.4 identifies 34/66 kHz as RECEIVER SAMPLE RATE; this is not evidence of transmitted FM sweep bandwidth. Obtain per-ping sonar settings/data-format interpretation before compressed-pulse resolution claims."},
+        "beamwidth_reference_sound_speed_mps": {"value":1480,"status":"nominal","source":"Legacy datasheet reference; not mission sound speed"},
+        "range_sigma_m": {"value":0.01,"status":"provisional","source":"Selected 1 cm one-sigma range sensitivity budget, not a datasheet accuracy, compressed-pulse resolution or product threshold."},
+        "angle_sigma_deg": {"value":0.05,"status":"provisional","source":"Selected 0.05 deg one-sigma beam-angle sensitivity budget; not half-beamwidth, attitude uncertainty or calibrated steering error."},
+        "return_validity_model": {"value":"first_visible_hit_within_range_and_sector_geometry_only","status":"provisional","source":"Geometry screening only, not guaranteed detection. No empirical SNR/backscatter/incidence acceptance model; task-quality thresholds must be evaluated separately."}
+      }
+    }
+  ]
+}

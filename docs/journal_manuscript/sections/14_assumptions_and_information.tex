@@ -1,0 +1,400 @@
+\section{Working Assumptions and Information to Be Confirmed}
+\label{sec:assumptions}
+This section collects the assumptions used in the present study and the information still needed to evaluate an installed system.
+It is a working record for developing the article.
+Values chosen for numerical comparisons are distinguished from hardware specifications, measured performance, and operator-approved limits.
+The current results concern the Case 1 ROV/LASS multibeam screen; the Dorado profile, multisensor acceptance, closed-loop execution, and LASAUV design comparisons have different evidence requirements.
+
+\subsection{Task priorities and specification checklist}
+\label{subsec:task_specification_priorities}
+The following checklist separates information recoverable from the existing documentation (D) from requirements, installation records or operational judgment needed from the LASS team and product users (L).
+A document value retains its date and configuration; it becomes an installed-system parameter only after the relevant configuration is confirmed.
+An item closes when its values, units, definitions, source and uncertainty/status are recorded.
+If a current calibration or log already exists, obtaining that record can close an item without a new experiment.
+
+\subsubsection{Priority 0: close the three task specifications}
+\begin{enumerate}
+\item[$\square$] \textbf{D0---recover the agreed requirements.}
+Use the task catalogue and mission templates to populate T1 with the selected grid, sampling, footprint, local uncertainty, coverage and gap targets in Table~\ref{tab:product_assumptions}.
+Extract the reported optical product examples from the LASS paper and 2026 poster, retaining their configuration and evidence status.
+Leave unagreed T2/T3 thresholds unset.
+\item[$\square$] \textbf{L0---agree the missing product decisions.}
+For T1, determine absolute horizontal/depth accuracy and its reference.
+For T2, choose ground sampling distance, overlap, blur, usable-image, completeness/gap and geometric-accuracy requirements.
+For T3, choose target surfaces, modality, spatial detail, uncertainty, completeness/gaps and view support.
+For all three, confirm mandatory/optional status, processing stage and acceptance statistic.
+These are product decisions, not specifications that can be recovered from a sensor datasheet.
+\end{enumerate}
+
+\subsubsection{Priority 1: establish the common installation and data basis}
+\begin{enumerate}
+\item[$\square$] \textbf{D1---assemble the documented configuration.}
+Assemble the current LASS configuration from the sensor documentation, dated survey notes and provisional profiles.
+List instrument identities, nominal capabilities, frame conventions, known settings and conflicting or missing entries.
+Locate documented processing and timestamp/record conventions.
+\item[$\square$] \textbf{L1---obtain the current installation bundle.}
+Request exact camera/lens, lidar and sonar variants and firmware; dated intrinsic/extrinsic and lever-arm/pivot calibrations; reference-frame definitions; clock/trigger/latency calibration; and one representative synchronized data set containing all three mapping modalities, navigation, payload angle and acquisition settings.
+Confirm which records describe the installation to be evaluated.
+\end{enumerate}
+
+\subsubsection{Priority 2: specify the minimum evaluator for each task}
+\begin{enumerate}
+\item[$\square$] \textbf{D2a---T1 acoustic inputs.}
+Recover the nominal T50 beamwidth reference, note-derived sector/count, ping-rate and gate settings, and the current screen assumptions.
+Identify which actual beam, ping-time and detection fields the recorded format can provide.
+Keep the 140/170-degree configuration difference explicit.
+\item[$\square$] \textbf{L2a---T1 installed acquisition.}
+Confirm calibrated beam geometry and steering dependence, useful sector/range/incidence, actual timing and adaptive settings, pulse bandwidth/detection and quality filtering, sound-speed corrections and range errors.
+Request representative raw records; resolve the AUV pulse-unit and beam-count uncertainties only when that separate comparison is pursued.
+\item[$\square$] \textbf{D2b---T2 photographic inputs.}
+Recover documented camera/lighting geometry, image cadence/exposure and mosaic-processing conventions.
+The poster's 3-mm/pixel example is useful context; current camera/lens and calibration records are needed before converting a product target into a footprint model.
+\item[$\square$] \textbf{L2b---T2 usable-image envelope.}
+Obtain current intrinsics/housing optics, exposure/cadence and strobe timing, illumination geometry, usable range/incidence and image-rejection criteria.
+Request overlapping images with synchronized poses to evaluate surface pixel spacing, blur, overlap and registration under representative water conditions.
+\item[$\square$] \textbf{D2c---T3 lidar/stereo inputs.}
+Extract the WiSSL2 scan/sector and example product information from the WiSSL2 poster, distinguishing laser pulse rate from scan rate and filtered usable returns.
+Review documented stereo geometry and reconstruction procedures.
+\item[$\square$] \textbf{L2c---T3 reconstruction envelope.}
+Obtain the configured scan rate, angular sampling, beam footprint/divergence, per-return timing, range precision/bias and filtering; or the calibrated stereo baseline, useful view geometry and correspondence limits.
+Agree registration/fusion rules and request reference feature data with known surface geometry and uncertainty for the selected modality.
+\end{enumerate}
+
+\subsubsection{Priority 3: validate qualification and executable acquisition}
+\begin{enumerate}
+\item[$\square$] \textbf{D3---recover existing motion and processing evidence.}
+Extract published articulation and survey recipes, the selected motion and tracking assumptions, map metadata/support and documented product-processing steps.
+Record which items are historical descriptions or chosen bounds.
+\item[$\square$] \textbf{L3---obtain physical limits and validation evidence.}
+Request hull/payload geometry, approved motion and clearance limits, measured frame rate/lag and tracking histories, navigation/timing uncertainty, and supported terrain through maneuvering areas.
+Agree the final processing, surface/error reference, environmental range and independent completeness and accuracy checks for each task.
+Separate operator confirmation from measured performance and from a study assumption.
+\end{enumerate}
+
+\subsubsection{Priority 4: extend the comparison after task qualification}
+\begin{enumerate}
+\item[$\square$] \textbf{D4---review secondary-model documentation.}
+Recover available power/endurance records and route-format/interface definitions, retaining their hardware/software versions and scope.
+\item[$\square$] \textbf{L4---resolve extension-specific requirements.}
+With the relevant LASS, vehicle and software owners, agree mission budgets, energy-system boundaries, LASAUV design values, and executive/export and operator-review criteria when those comparisons are undertaken.
+These items support later cost and workflow claims; completing the three product contracts and acquisition models has priority.
+\end{enumerate}
+
+\subsection{Evidence status and configuration ownership}
+\label{subsec:assumption_status}
+\emph{Documented} denotes a value written in operational notes or a published system description; it does not establish that the setting was active throughout a recorded mission.
+\emph{Nominal} denotes a manufacturer reference used in the model.
+\emph{Assumed} or \emph{selected} denotes an explicit study choice.
+\emph{Unconfirmed} denotes missing, conflicting, or unvalidated information.
+Missing entries are not zero values or unrestricted capabilities.
+
+Each resolved experiment needs the map and support-mask identities, equipment and calibration revisions, task thresholds, initial conditions, algorithm configuration, software revision, and output provenance.
+The current provisional equipment profiles are revision 5; the Case 1 virtual geometry is revision 1.
+These documentation profiles do not, by themselves, configure the vehicle executive or certify a mission for export.
+Changing a mounting transform, terrain model, or pointing estimator requires resolving the initial pose and reassessing the route.
+Acceptance requirements should be selected from the scientific task before comparing candidates.
+
+\subsection{Hardware identification and installed configuration}
+\label{subsec:hardware_information}
+Table~\ref{tab:lass_sensors} summarizes the current LASS sensor inventory.
+The July 2026 ROV notes identify a Phins C7 INS and 600-kHz Tasman DVL; the provisional MAUV2/Dorado profile identifies a Phins C7 and 300-kHz Tasman.
+These records must be tied to the specific installation and data set used for validation.
+For the present comparison, the LASAUV model uses the current LASS mapping and navigation sensors, mounted on a fixed sled beneath the body.
+The same sensor characteristics and acquisition requirements are used for both target models; body-to-payload mounting, vehicle geometry, and motion limits remain specific to each configuration.
+
+\begin{table}[htbp]
+\centering
+\caption{Hardware and calibration information still required for the evaluated installation.
+The existing inventory is not a complete specification.}
+\label{tab:hardware_to_confirm}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Component & Information to collect or confirm \\
+\midrule
+Host vehicle and toolsled & Vehicle/configuration identifier; dimensions, mass and buoyancy; centers of mass and buoyancy; full collision envelope, including protruding instruments, manipulators and lighting arms. \\
+Articulated LASS frame & Pivot position and axis, angle zero and sign, mechanical stops, encoder resolution/calibration, load-dependent rate, acceleration, delay, deadband and tracking measurements. \\
+Multibeam sonar & Exact T50 variant, transmit/receive array configuration, serial identifiers, firmware, beam tables, steering-dependent widths, operating modes and calibration files. \\
+Lidar, cameras and lights & WiSSL2 configuration; camera model, lens, resolution, stereo baseline and housing optics; intrinsics/extrinsics; strobe arrangement, synchronization and usable illumination. \\
+Navigation and water properties & INS/DVL/pressure/CTD/sound-speed models, firmware, update rates, lever arms, boresight calibration, synchronization, accuracy specifications and representative measured errors. \\
+LASAUV planning model & Full vehicle collision envelope; fixed body-to-payload and sensor transforms; admissible attitudes, speeds, accelerations and angular rates; mission-duration and energy allowances. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ability to mount LASS on Doc Ricketts or Ventana does not establish identical maneuvering, tracking, hydraulic, clearance, or endurance limits.
+The Dorado-class forward-flight profile is a separate reference configuration; it is not a specification of LASAUV.
+Host-specific limits and calibration must accompany any comparison across these vehicles.
+
+\subsection{Coordinate frames, mounting, and offset definitions}
+\label{subsec:frame_assumptions}
+The study uses metric East--North--up world coordinates and forward--starboard--down body axes.
+Pose heading is clockwise from North; the terrain/planning axis is counterclockwise from East and is axial modulo $180^\circ$.
+For a directed horizontal tangent, their conversion is heading $=90^\circ-\psi$ modulo $360^\circ$; a regional axis alone does not select the travel direction.
+Body pitch is positive nose up and roll positive starboard down.
+Rotations actively map column-vector components between the declared frames.
+Acoustic, inertial, control, pivot, camera and lidar reference points require explicit identities and calibrated transforms.
+
+The Case 1 virtual model sets both body-to-pivot and pivot-to-sonar translations to zero and the zero-tilt mounting rotations to identity.
+This deliberate point-sensor approximation is not a measured zero lever arm.
+An installed model must account for sensor translation during articulation and convert the LASS-centered navigation/control reference consistently to the trajectory and collision-envelope references.
+
+The ROV command is 3 m from the sonar acoustic reference along its central viewing ray to the \emph{first visible} terrain intersection.
+It is distinct from vertical altitude and shortest hull clearance.
+LASS tilt is zero when body-down, positive forward and negative aft.
+The Dorado command is instead 25 m of \emph{vertical} altitude at the sonar reference.
+Missing terrain, occlusion, or no first hit gives an unknown offset, rather than permission to use a hidden surface.
+DVL-derived operational standoff and the modeled acoustic-reference distance still need a calibrated, documented relationship.
+
+\subsection{Prior terrain, representation, and support}
+\label{subsec:terrain_assumptions}
+For the existing Case~1 route study, the prior grid is geographic CRS84 and the pinned analysis DEM is a 0.5-m EPSG:32610 raster with elevations positive up.
+The paired bathymetric datasets, their preparation, and the survey metadata still to be confirmed are described in Sec.~\ref{subsec:study_sites}.
+The AOI mask identifies the requested analysis area; it is not independent evidence of measured support.
+Extrapolated surroundings are display context.
+Bathymetry and its uncertainty are needed throughout the maneuvering area, including terrain that could intersect the full vehicle--payload envelope.
+
+Intersection calculations use bilinear interpolation between DEM cell centers, require four finite supported corner samples, and forbid extrapolation.
+A single-valued height field cannot represent overhangs or hidden vertical faces.
+Terrain change, unresolved relief and prior-map error are absent from the present geometric screen.
+Their effects on visibility, product uncertainty and clearance must be assessed using better reference data or explicit perturbation models.
+
+Pointing uses an ordinary-least-squares plane fitted around the viewed terrain point, with a 2-m horizontal disk, uniform weights, at least six valid samples and design rank three.
+The selected 1- and 3-m sensitivity radii are not completed end-to-end route studies.
+This normal fit controls pointing only; it does not replace the intersection or clearance surface.
+Cross-slope misalignment remains because the frame has pitch articulation alone.
+
+The inherited filtering scales, class thresholds, SLIC/merging rules, heading preferences, spacing fractions and primitive filters are the heuristic settings recorded in Sec.~\ref{sec:terrain} and Table~\ref{tab:terrain_scales}.
+Their relationship to sensing and motion must be tested rather than treated as calibrated terrain categories.
+In particular, the inherited 2.80-m planning swath, class-dependent standoff/tilt defaults, and compact-feature sizes do not override the current acoustic task and rate-bounded pose model.
+Feature-specific orbits and spiral survey patterns are not enabled in the present four-route comparison.
+They are distinct from the Fermat curves used to connect straight survey legs.
+
+\subsection{Motion envelope, articulation, and tracking assumptions}
+\label{subsec:motion_assumptions}
+Table~\ref{tab:motion_assumptions} records selected inputs, not measured capabilities.
+The ROV nominal body is level, with heading tangent to the forward track and zero roll.
+Its pitch-only payload attempts local terrain alignment within the earlier published articulation range \citep{caress2025}.
+For the fixed-sonar Dorado model, body pitch follows the trajectory climb angle only under the explicit zero-current, zero-angle-of-attack approximation; nominal roll is zero.
+This approximation needs flight-data validation.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected motion and deterministic tracking inputs.
+ROV values support the present pilot; Dorado values are inputs for a future comparison.}
+\label{tab:motion_assumptions}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Quantity & ROV/LASS & Dorado reference \\
+\midrule
+Nominal survey speed & 0.20 m/s & 1.60 m/s \\
+Commanded sonar offset & 3 m, viewing ray & 25 m, vertical \\
+Alternative offset commands & Not selected & 20 and 30 m \\
+Minimum moving planar radius & 2 m & 20 m \\
+Selected body pitch envelope & $\pm10^\circ$ & $\pm15^\circ$ \\
+Desired hull/payload clearance & 1 m & 15 m \\
+Maximum absolute offset error & 0.30 m & 2 m \\
+Maximum horizontal cross-track error & 0.25 m & 1 m \\
+Maximum body heading error & $3^\circ$ & $3^\circ$ \\
+Maximum body pitch / roll error & $2^\circ/2^\circ$ & $2^\circ/2^\circ$ \\
+Payload angle range & $[-20,+90]^\circ$ & Hull-fixed \\
+Payload slew / total angle error & $2^\circ$/s / $2^\circ$ & Not independent \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Speeds are ground-relative three-dimensional reference speeds under zero current.
+The moving-radius values are construction constraints applied to all moving segments, not physical minimum turning radii.
+Hovering, pivots, reverse survey and sideways orbits are not free fallbacks in this forward-route pilot, even where a host can perform such maneuvers.
+Heading at zero horizontal speed requires a separate mode definition.
+
+Tracking tolerances are provisional maximum absolute study deviations; they are neither measured tracking performance nor navigation uncertainty or 95\% probability bounds.
+Selected signed-bias cases require their own perturbation definitions and achieved-pose evaluation.
+The total offset budget must include both nominal-reference deviation and tracking effects.
+Similarly, the LASS $2^\circ$ allowance includes total lag and bias; it cannot be allocated independently to each.
+The proposed 1/2/5-degree/s articulation sweep does not establish hydraulic performance.
+Perturbation examples are not joint worst-case or probabilistic guarantees.
+
+The clearance targets are shortest distances from the complete posed hull and payload to terrain.
+Full geometry and margins for terrain, navigation, tracking and calibration error are missing, so clearance remains unassessed.
+The selected 15-m Dorado clearance is separate from a historical altitude-abort setting.
+Approved speed ranges, yaw/pitch/roll rates, vertical rates, acceleration, stopping distance, tether restrictions and abort/recovery criteria must be supplied by the relevant operators.
+
+\subsection{Acoustic acquisition assumptions and missing specifications}
+\label{subsec:acoustic_assumptions}
+The nominal model uses 400 kHz, 1,024 equally spaced directions over $[-85,+85]^\circ$, and straight, unrefracted rays.
+The ROV notes document 1,024 beams and nominal 5-Hz acquisition; the Dorado model assumes the same beam count because it is absent from its notes, and uses nominal 3 Hz.
+The full unsteered $-3$-dB widths are $1^\circ$ along track and $0.5^\circ$ across track at the manufacturer's 1,480-m/s reference sound speed \citep{teledyne2026t50s}.
+They are held constant with steering in this screen; the reference sound speed is not a measured water-column profile.
+
+The selected static range clips are 1--10 m for ROV and 0.1--200 m for Dorado.
+These are note-derived acquisition gates, not demonstrated useful ranges.
+A configured $170^\circ$ fan does not guarantee a usable sector; the earlier published LASS $140^\circ$ configuration also needs reconciliation with the installation evaluated here.
+Actual beam directions, steering broadening, transmit/receive geometry, reliable incidence/range limits, sound-speed/refraction corrections, bottom-detection quality, multipath, shadowing and outlier rejection need representative records and calibration.
+
+The ROV recipe lists FM pulses of 1,000 $\mu$s, transmit setting 201 dB, receive gain 30 dB, absorption 84 dB/km and spreading setting 30.
+The AUV record lists 218 dB, 34 dB, 87 dB/km and 30, respectively, but conflicting pulse-duration units; its nominal model provisionally uses 1,000 $\mu$s.
+These are written settings, with adaptive tracking/gates and external triggering requested, rather than verified histories.
+Sonar transmit settings are not electrical power in watts.
+FM duration alone does not specify compressed-pulse resolution: bandwidth, processing and detection behavior remain to be established.
+
+A complete acquisition model needs actual ping times, active settings, dropouts, latency/jitter and alignment with navigation and articulation.
+The present exterior-route screen evaluates spatial stations and uses local hit velocity divided by nominal ping rate.
+It does not generate a verified mission-wide ping history.
+A periodic global clock with no leg resets remains the nominal timing convention for a fully supported timed study.
+
+\subsection{Product requirements and uncertainty information}
+\label{subsec:product_assumptions}
+Table~\ref{tab:product_assumptions} collects the selected acoustic product targets, including the future AUV options.
+A finer output grid does not establish finer feature resolution.
+The AUV 0.5-m option must replace the complete requirement set, rather than resample a 1-m product.
+For example, 1.60 m/s at 3 Hz already gives approximately 0.53 m travel per ping on a flat, level reference, so the finer option requires reassessment.
+
+\begin{table}[htbp]
+\centering
+\caption{Desired acoustic product thresholds.
+These are study requirements, not demonstrated products or claims of compliance with a mapping standard.}
+\label{tab:product_assumptions}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xlll@{}}
+\toprule
+Quantity & ROV & AUV, primary & AUV, optional \\
+\midrule
+Output grid (m) & 0.05 & 1.0 & 0.5 \\
+Maximum surface sample spacing, along/across (m) & 0.05/0.05 & 1.0/1.0 & 0.5/0.5 \\
+Maximum full footprint axes, major/minor (m) & 0.10/0.05 & 1.0/0.5 & 0.5/0.25 \\
+Minimum qualified surface fraction & 0.99 & 0.99 & 0.99 \\
+Largest nonqualified gap area (m$^2$) & 0.01 & 4.0 & 1.0 \\
+Local horizontal radial error bound (m), 95\% & 0.05 & 0.5 & 0.25 \\
+Local vertical error half-width (m), 95\% & 0.05 & 0.2 & 0.1 \\
+Absolute horizontal/depth accuracy limits & Unset & Unset & Unset \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The intended denominator is the entire requested terrain \emph{surface} area, with failed and unknown patches nonqualified.
+Gap components use eight-neighbor raster connectivity, include target boundaries, and are measured by summed reference-surface area.
+The area limits do not constrain gap length or width.
+Interpolation does not supply qualified observations.
+The 0.5-m prior DEM cannot resolve the 0.01-m$^2$ ROV gap requirement.
+Evaluation resolution and surface-area estimates therefore need independent support and refinement checks.
+The present $F_{\rm hit}$ counts coarse cells with at least one jointly passing modeled hit, not their full surface area.
+
+Local uncertainty targets apply after declared processing, in a common survey frame with one fixed anchoring convention.
+The horizontal statistic is radial error and the vertical statistic absolute error, each at 95\% probability per evaluated patch.
+They are not spatial percentiles of footprints, a joint three-dimensional confidence statement, or permission to align each patch independently.
+Required inputs include navigation and attitude error, ranging and sound-speed error, mounting/timing calibration, residual biases and correlations, and the reconstruction/registration method.
+Absolute georeferencing additionally needs an external horizontal and vertical reference, thresholds and independent checks.
+Neither tracking tolerances nor crossing consistency supplies that evidence automatically.
+
+\subsection{Optical tasks and environmental information}
+\label{subsec:optical_information}
+The task catalogue in Sec.~\ref{sec:tasks} also distinguishes photographic mapping from local three-dimensional reconstruction or inspection.
+These products are not numerically specified by the current acoustic profiles.
+For photographs, collect ground sampling distance requirements, calibrated pixel/lens geometry, usable range, exposure and image cadence, along/cross-track overlap, blur limits, strobe timing and illumination uniformity.
+For stereo and lidar, collect range/angular sampling, stereo baseline and disparity precision, scan timing, noise/bias calibration, usable incidence/range, view diversity and reconstruction completeness/uncertainty requirements.
+Lidar and stereo must have modality-specific acceptance models.
+
+Turbidity, attenuation, backscatter, ambient illumination, surface reflectance and texture affect usable optical observations.
+Acoustic noise, sound-speed structure, currents and vehicle-induced disturbance also need representative measurements.
+Mandatory sensors, target surfaces and protected subareas must be specified per task; recording a sensor does not make its product mandatory throughout the AOI.
+Cross-sensor registration and timing must be assessed before claiming joint multisensor qualification.
+
+\subsection{Mission boundaries, route search, and comparison settings}
+\label{subsec:search_assumptions}
+The Case 1 gate, initial virtual pose and 10-m maneuvering buffer are given in Sec.~\ref{subsec:case1_configuration}.
+The target remains unchanged; regional survey legs stay in their assigned regions and transfers may cross regions.
+The buffer permits planar motion only.
+All turns, transfers and gate connections count, with acquisition credited under the same local tests as on survey legs.
+Departure and return share the prepositioned payload state; deployment, recovery and identical prepositioning are outside the comparison clock.
+Survey and transit reference speeds are both 0.20 m/s.
+No additional duration cap is selected; the 25\% targeted-search allowance is a computational/design budget on extra planar length.
+
+The final objective is minimum complete three-dimensional duration subject to mandatory product and route constraints.
+Current exterior heights are unsupported, so the reported complete planar length cannot establish that duration or an executable winner.
+Table~\ref{tab:search_assumptions} records finite search settings; none establishes a global optimum.
+The exterior study preserves the earlier chosen global heading, spacing and phase rather than conducting a new exhaustive search.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected route-construction and search settings.
+These are reproducibility parameters, distinct from scientific acceptance thresholds.}
+\label{tab:search_assumptions}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Current finite settings \\
+\midrule
+Global proposals & Axes $0,15,\ldots,165^\circ$ counterclockwise from East plus the AOI rectangle axis; nominal swath fractions 0.70/0.85 and phases 0/0.5.
+Exterior endpoint setback is zero. \\
+Connections and ordering & Mirrored Fermat connections; scaffold radius factors 2/2.5; 12-m detour grid and at most 12 via trials; eight neighboring blocks, 25 local-search passes and at most 12 compatible merges. \\
+Operational merging & Same-class adjacency, shared boundary $\geq1$ m, complete-link heading difference $\leq20^\circ$, mean-slope difference $\leq5^\circ$ and complete-route saving $\geq1$ m; preserve the regenerated survey-line inventory. \\
+Repair proposals & Persistent failures at 0.25/0.125-m stations; 1.5-m clustering radius; at most 24 patches; six axes $0,30,\ldots,150^\circ$, both travel directions, 4-m endpoint padding and 12-m minimum candidate length before clipping. \\
+Repair screening/insertion & 0.25-m local stations and zero endpoint tilt; three proposals per patch, six insertion gaps; at least three predicted new target cells; one pass per patch/original gap and at most 25\% extra complete planar length.
+Greedy repairs per added metre, then full-route reassessment. \\
+Matched densification & Same global axis; spacing fractions 0.55--0.99, nine coarse trials, three rounds of five refinement trials, phases 0/0.5; closest complete length within 1\%, without quality-based selection. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The greedy repair score uses at least a 1-m added-length denominator.
+Isolated-pass predictions are not additive mission gains: insertion changes connections, tilt history and sampling phase.
+Results therefore require whole-route reassessment and reporting of losses as well as gains.
+The earlier inside-AOI and later boundary-reaching regional routes have different strip inventories; operational regrouping is not a change to terrain segmentation.
+Search-range and budget sensitivity, independent terrain, and segmentation-free adaptation remain necessary comparisons.
+
+\subsection{Numerical and reference-generation assumptions}
+\label{subsec:numerical_assumptions}
+The first-hit solver uses the supported bilinear surface.
+Initial pointing uses damped fixed-point iteration with damping 0.5, at most 100 iterations, $10^{-6}$-degree angular convergence and a $10^{-5}$-m first-hit range check.
+These are solver tolerances, not sensor or tracking accuracy.
+Failure to converge is reported rather than reusing a stale pose.
+The selected integration steps are 0.05 s and 0.025 s; the reported inside-AOI check holds the spatial lookup and preview schedule fixed.
+
+The route geometry uses 0.15-m containment-check samples and a 0.01-m construction guard.
+The pose lookup uses 0.04-m spatial steps.
+Visibility preview uses 0.25-m stations, a 0.10 derivative margin and 95\% of the selected 2-degree/s slew limit, giving 1.9 degrees/s.
+View tilt is capped at $89^\circ$ within the selected mechanical range.
+Near unsupported boundaries, the schedule returns toward zero tilt within the 3-m standoff plus a DEM-cell diagonal.
+This is a numerical boundary policy, not a measured control law or a hull margin.
+The payload state is continuous through connections.
+
+The final comparative screen uses 0.25- and 0.125-m route stations in 32-station batches; these resolved result settings take precedence over earlier nominal screen steps.
+Stations are not actual ping positions.
+First-order projected beam ellipses and local surface sampling neglect finite-patch nonlinearities, pulse/detection effects and uncertainty.
+Grazing, missing-hit and unsupported cases cannot receive qualified credit.
+Analytic planar curvature checks support the constructed Fermat joins; finite containment samples do not prove swept-body clearance.
+Neither $G^2$ planar geometry nor the completed time-step check establishes bounded spatial curvature derivatives, acceleration, jerk, or converged acoustic coverage.
+Spatial/ray/terrain refinement and actual timing remain to be tested.
+
+\subsection{Dynamics, control, energy, and operational limits}
+\label{subsec:dynamics_information}
+The rate-bounded payload reference and kinematic height model do not include closed-loop vehicle or hydraulic dynamics.
+A representative execution model needs vehicle mass/inertia, added mass and hydrodynamic coefficients, buoyancy/restoring terms, thrust maps and allocation, actuator bandwidth, saturation/deadband, sensor delays and estimator behavior.
+Identify commanded versus measured quantities, controller structure/gains, update rates, guidance look-ahead/progress settings and path-switching rules.
+Include current magnitude/direction and variation, through-water speed limits, disturbances, tether loads for the ROV, and appropriate failure/abort modes.
+Fully actuated operation must name the controlled degrees of freedom; underactuated flight needs consistent body attitude and sensor poses.
+
+No calibrated propulsion, hydraulic or total-energy model is presently used.
+Useful measurements include propulsion and frame-actuation power versus motion/load, hotel and payload loads, usable battery capacity or host supply, conversion efficiency, reserves, and endurance versus speed and current.
+Energy and endurance budgets must state their system boundary, including whether the ROV host or support vessel is included.
+Distance, vertical travel, articulation and time can be reported separately until those relationships are supported; they are not measured energy savings.
+
+\subsection{Information required for validation and reproducible exchange}
+\label{subsec:validation_information}
+The next evidence should connect three levels: the installed equipment and its calibration; actual time-aligned vehicle/payload/acquisition histories; and independently assessed final products.
+Collect raw sonar and navigation records, settings and calibration revisions, actuator commands/feedback, support masks and environmental observations, with enough metadata to reproduce processing.
+Independent terrain or repeat/reference surveys need documented accuracy and common datums.
+Validation must separate local consistency, absolute accuracy, surface completeness and executed motion.
+The same DEM used to design and score a route is not independent validation.
+
+Guidance comparisons need common vehicle/controller and acquisition settings, initial conditions and disturbances, plus recorded waypoint sampling/switching and continuous-path interfaces.
+Evaluate achieved sensor poses and constraint violations throughout complete missions.
+Record runtime, computing hardware and software versions.
+Generalization requires broader parameter ranges and held-out sites.
+
+MB-System and vehicle-executive records must identify tested versions, route schema, CRS/units/datum, interpolation/curve semantics, speed/reference-point conventions, payload state and companion metadata.
+Verify an export--reopen round trip against coordinate/order/geometry tolerances and unsupported fields.
+Record operator review, mission acceptance and field trials separately; an input receipt or route display does not establish continuous-path execution.
+Use the collected evidence to retain, replace or assign sensitivity ranges to the provisional assumptions.

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,                        // File format expected by the reader; not a tuning parameter.
+  "description": "Case 3: explicit AOI and raster-based preparation; not the legacy XYZ regridding method.",  // Human-readable scope of this profile; does not affect the calculation.
+  "cell_m": 0.5,                              // Output DEM cell size (m). Smaller values give more cells, not more measured detail.
+  "source_crs": null,                         // Coordinate reference system of the input raster; null uses the CRS stored in the file.
+  "target_crs": "EPSG:32609",                 // Projected metre CRS for the output DEM and subsequent distance/area calculations.
+  "aoi_file": "../../../examples/Case3/analysis_aoi.geojson",  // Area-of-interest polygon, relative to this profile; null with aoi_crs disables polygon clipping.
+  "aoi_crs": "EPSG:32609",                    // CRS of the polygon coordinates before reprojection; set null only when aoi_file is null.
+  "resampling": "median",                     // How the input grid is resampled: median, mean or nearest. Median reduces the influence of spikes.
+  "elevation_units": "m",                     // Required input convention: metres. This declares units; it does not convert the values.
+  "elevation_positive": "up",                 // Required input convention: up. More negative values are deeper; positive-down depths are not converted.
+  "fill_holes_max_area_m2": 1,                // Fill enclosed nodata holes no larger than this area (m^2); 0 disables filling. Edge gaps stay open.
+  "max_output_cells": 2000000                 // Reject an output grid larger than this number of cells; prevents excessive memory use.
+}

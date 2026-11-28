@@ -1,0 +1,79 @@
+\section{Task-Driven Survey Planning}
+\label{sec:candidates}
+The current implementation compares global and regional surveys and a global survey supplemented by targeted passes.
+It constructs complete planar routes and evaluates local multibeam geometry.
+The final product-based decision in Eq.~\ref{eq:objective} still requires the acquisition and feasibility checks identified below.
+
+\subsection{Global, selective, and regional survey candidates}
+\label{subsec:terrain_candidates}
+The global baseline is a lawn-mower pattern whose heading, spacing, and phase are selected from a finite search.
+The regional alternative uses the inherited planning regions and their class-dependent heading preferences.
+Regions define candidate patterns, while operational grouping and route ordering determine how those patterns are visited.
+The selective alternative preserves the global survey lines and inserts additional passes at patches that fail the local multibeam screen in Sec.~\ref{subsec:multibeam_screen}.
+
+An additional global baseline is regenerated at a denser spacing to match the selective route's complete planar length.
+This comparison distinguishes the benefit of targeting from the benefit of simply adding observations.
+Orbiting and radial feature passes remain candidate extensions; they are not enabled in the Case 1 multibeam comparison reported here.
+
+\subsection{Heading, spacing, and payload-pose alternatives}
+\label{subsec:candidate_parameters}
+The current pilot searches global heading, line spacing, and track phase, while retaining a common nominal standoff, speed, and level-body model.
+Regional class-policy headings are initial choices, rather than fixed optima.
+Contour-following can reduce vertical travel, whereas a heading aligned with slope can improve the use of a pitch-articulated frame.
+Their value must be assessed through the complete route and its observations.
+
+Survey lines are clipped to the coverage AOI or their assigned planning regions.
+They reach those boundaries without an endpoint setback.
+A separate permitted maneuvering domain accommodates the turns and transfers.
+Transit may cross other planning regions, and its observations receive the same local acceptance tests as survey observations.
+The target is kept unchanged when the maneuvering domain is enlarged.
+
+\subsection{Survey ordering and inter-pattern routing}
+\label{subsec:survey_routing}
+All alternatives depart from and return to the same position and heading.
+Connections use the Fermat construction in Sec.~\ref{sec:curvature}, with the specified radius checked at each connector's maximum curvature.
+Failed connections are rejected.
+Route costs include departure, survey lines, within-pattern turns, inter-pattern transfers, and return to the common gate.
+
+Ordering uses the cost of feasible Fermat connections, rather than distances between region centroids alone.
+A local search refines order and direction; compatible neighboring groups are merged only when the complete-route cost decreases.
+Operational grouping preserves the survey-line inventory in the turn-aware refinement stage.
+For example, an inside-AOI development run consolidated 73 regional sweep blocks into 12 operational groups while retaining all 165 survey strips.
+These groups do not replace the terrain segmentation.
+The later exterior-maneuvering study regenerates lines at the boundaries and therefore has a different strip inventory.
+
+\subsection{Selection under acquisition and mission constraints}
+\label{subsec:survey_selection}
+For targeted adaptation, the baseline is screened at two route-station spacings.
+Finite, locally failing cells common to both screens define the repair targets.
+The search groups these targets using a 1.5-m dilation radius and considers the 24 largest resulting patches.
+Candidate passes use six heading axes, separated by $30^\circ$, and both travel directions.
+An isolated pass screen estimates which persistent failures each candidate could repair.
+This estimate proposes insertions; it is not a measurement of their benefit in the final mission.
+
+For each shortlisted pass, the planner tests insertion into nearby original connections.
+The incremental cost is the length of the added pass and its new connections minus the length of the replaced connection.
+A greedy selection ranks newly predicted target-cell repairs per incremental metre, with a 1-m denominator floor.
+Each patch and each original connection can be used once, and each selected option must predict at least three newly repaired target cells.
+The Case 1 search caps additional complete planar distance at 25\% of the baseline length.
+These are declared computational and study-budget choices, not operational limits or an optimality guarantee.
+
+The completed route is then re-evaluated with its continuous tilt schedule.
+Changes in connections and tilt history can alter observations even on the preserved global lines.
+The final assessment therefore retains both gains and losses.
+The distance-matched global route is selected by closeness to the selective route's complete length, using a 1\% tolerance, without quality based selection or extra loops used solely to consume distance.
+
+\subsection{Planning algorithm and termination}
+\label{subsec:planning_algorithm}
+The implemented pilot follows this sequence:
+\begin{enumerate}
+  \item Generate global and regional patterns, construct their closed Fermat-connected routes, and check planar joins, turning radius, and containment in the permitted maneuvering domain.
+  \item Evaluate the global route's supported sensor poses and local multibeam geometry at both station spacings; retain persistent finite failures as repair targets.
+  \item Propose passes through the largest failure patches and calculate their feasible insertion costs, including replaced connections.
+  \item Select insertions by marginal predicted repair benefit per added distance until no remaining option satisfies the budget, uniqueness, and minimum-benefit conditions.
+  \item Preserve the oriented global survey lines, assemble the selective route, and generate a denser global route matched to its complete length.
+  \item Re-evaluate every complete alternative with the same pose and acquisition model and report numerical sensitivity and unassessed checks.
+\end{enumerate}
+This bounded procedure supplies candidate plans for comparison.
+Product-level qualification, full spatial feasibility, and closed-loop execution remain necessary before using Eq.~\ref{eq:objective} to declare an accepted mission.
+

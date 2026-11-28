@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,                        // File format expected by the reader; not a tuning parameter.
+  "turn_mode": "planner_selected",            // planner_selected, adjacent_pivot (stop and yaw), or adjacent_wide (continuous turns to consecutive lanes).
+  "pivot_vehicle_profile": "../../shared/equipment/vehicles/rov_lass.json",  // Used only in pivot mode: permission and provisional yaw limits, not moving clearance.
+  "target_polygon": "../../../examples/Case1/mission_aoi.geojson",  // Survey boundary GeoJSON, relative to this file. Straight survey lines are clipped to this polygon.
+  "polygon_crs": "OGC:CRS84",                 // Coordinate reference system of the input polygon before projection (CRS84 uses longitude, latitude).
+  "metric_crs": "EPSG:32610",                 // Projected metre CRS used for gate coordinates, strip geometry, turn radii and distance checks.
+  "gate_east_m": 562745,                      // Easting (m) of the common start and finish in metric_crs.
+  "gate_north_m": 4030415,                    // Northing (m) of the common start and finish in metric_crs.
+  "gate_heading_clockwise_from_north_deg": 0,  // Required heading at departure and return, clockwise from north (deg): 0 north, 90 east.
+  "survey_heading_ccw_from_east_deg": 120,    // Survey-line axis, counterclockwise from east (deg): 0 east, 90 north. Not the gate convention.
+  "survey_spacing_m": 4.002640378964503,      // Perpendicular distance (m) between global survey lines; smaller generally adds lines and distance.
+  "phase_fraction": 0,                        // Shift the centered line grid normal to the heading by this fraction of spacing (-0.5 to +0.5).
+  "maneuver_buffer_m": 10,                    // How far transfers and turns may extend outside the AOI (m); survey lines still stop at its edge.
+  "min_turn_radius_m": 2,                     // Smallest permitted horizontal turn radius (m); larger requires gentler turns.
+  "routing_profile": "../../shared/global_route_search.jsonc"  // Connector construction and search settings shared across maps; relative to this file.
+}

@@ -1,0 +1,32 @@
+{
+  "task": "T2_photographic_mosaic",
+  "status": "research specification; not an MB-System mission file",
+  "product": {
+    "minimum_feature_width_m": 0.01,
+    "status": "operator-selected study target; adjustable per mission"
+  },
+  "geometric_screen": {
+    "pixels_across_feature": 3,
+    "pixels_across_feature_sensitivity": [2, 4],
+    "minimum_along_strip_overlap": 0.80,
+    "minimum_across_strip_overlap": 0.60,
+    "maximum_motion_blur_px": 1.0,
+    "minimum_images_per_patch_in_one_component": 2,
+    "status": "provisional test values, not operator-approved acceptance limits"
+  },
+  "acceptance": {
+    "minimum_supported_surface_fraction": null,
+    "maximum_gap_area_m2": null,
+    "georeferencing_accuracy_m": null,
+    "illumination_and_visibility_model": null,
+    "status": "not established; do not report product acceptance"
+  },
+  "flat_plane_fixture": {
+    "sensor_id": "lass_camera_left",
+    "mode_id": "provisional_study",
+    "standoff_m": 3.0,
+    "compare_speeds_mps": [0.20, 0.15],
+    "strip_separations_m": [2.0, 6.0],
+    "note": "Analytical test only: level camera looking normally at a flat plane, short image axis along track, constant ground speed, uniform usable illumination, acquisition enabled, no distortion or attitude rates. Use the longest configured exposure for the motion-blur check."
+  }
+}

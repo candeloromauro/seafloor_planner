@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "kind": "vehicle",
+  "id": "rov_lass",
+  "name": "ROV with articulated LASS",
+  "revision": 4,
+  "status": "provisional",
+  "sources": ["Project agreement: four controlled body DOFs and independently pitched LASS.","Legacy study specification: MBARI/docs/profiles/rov_lass_multibeam.json revision 5. Limits are study assumptions, not operator-approved capabilities.","2026-11-12 user authorized source-backed nominal values and explicit study assumptions; see ../DATA_REVIEW.md","/Users/mcandeloro/python_projects/terrain_following/output/20260722d1_seq57_upslope_nudge/OCEANIMAGING_SLEDCONTROLLER.csv 7696 rows: constant logged software limits -13.6/90 degrees and spring recovery 2 deg/s. See SOURCE_REVIEW_20261112.md."],
+  "notes": "STUDY ONLY. Four controlled body axes and a separate pitch joint. Numeric limits are screening choices, not an identified dynamic model. Axis bounds do not prove simultaneous thrust authority or current rejection. Virtual coincident reference/pivot/sonar geometry is explicit; installed geometry and full-body clearance remain unvalidated. Mission speed and standoff are selected in the interface. The new source review retains zero-offset virtual geometry pending reconciliation of adopted INS/pivot geometry with the MB-System platform datum and transmit/receive references.",
+  "body_frame": {
+    "id": "rov_body",
+    "origin": "Virtual planning reference coincident with the mount and nominal LASS INS/sonar reference; not a calibrated vehicle datum",
+    "axes": "x forward, y starboard, z down; right-handed"
+  },
+  "hull_geometry_file": {"value":"../geometry/rov_assembly_box.json","status":"provisional","source":"User-authorized whole-assembly box approximation with assumed placement and payload sweep. Measured CAD is not required for nominal offline comparison. Loader verifies the reference exists; collision evaluation is not yet implemented by this equipment library."},
+  "energy_model_file": {"value":null,"status":"unknown","source":"No calibrated energy model is connected"},
+  "axes": [
+    {
+      "axis": "surge",
+      "controlled": true,
+      "position_limits": {"value":null,"status":"not_applicable","source":"Spatial operating bounds belong to the mission"},
+      "velocity_limits": {"value":[-0.5,0.5],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md."},
+      "acceleration_limits": {"value":[-0.05,0.05],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. m/s2; slow ramps for a first kinematic study."},
+      "tracking_tolerance": {"value":0.25,"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. New body-axis deterministic study bound; not the earlier route cross-track or sonar-standoff definition."}
+    },
+    {
+      "axis": "sway",
+      "controlled": true,
+      "position_limits": {"value":null,"status":"not_applicable","source":"Spatial operating bounds belong to the mission"},
+      "velocity_limits": {"value":[-0.25,0.25],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md."},
+      "acceleration_limits": {"value":[-0.05,0.05],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. m/s2; slow ramps for a first kinematic study."},
+      "tracking_tolerance": {"value":0.25,"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. New body-axis deterministic study bound; not the earlier route cross-track or sonar-standoff definition."}
+    },
+    {
+      "axis": "heave",
+      "controlled": true,
+      "position_limits": {"value":null,"status":"not_applicable","source":"Depth and terrain bounds belong to the mission"},
+      "velocity_limits": {"value":[-0.2,0.2],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md."},
+      "acceleration_limits": {"value":[-0.05,0.05],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. m/s2; slow ramps for a first kinematic study."},
+      "tracking_tolerance": {"value":0.3,"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. New body-axis deterministic study bound; not the earlier route cross-track or sonar-standoff definition."}
+    },
+    {
+      "axis": "roll",
+      "controlled": false,
+      "position_limits": {"value":[-10,10],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. Passive body-roll envelope."},
+      "velocity_limits": {"value":[-2,2],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. Passive attitude-disturbance envelope, not a controllable axis."},
+      "acceleration_limits": {"value":[-1,1],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. deg/s2; finite angular acceleration, not actuator identification."},
+      "tracking_tolerance": {"value":2,"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. Deterministic angle bound, not a navigation standard deviation."}
+    },
+    {
+      "axis": "pitch",
+      "controlled": false,
+      "position_limits": {"value":[-10,10],"status":"provisional","source":"Legacy body attitude study envelope, degrees; not LASS joint limits"},
+      "velocity_limits": {"value":[-2,2],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. Passive attitude-disturbance envelope, not a controllable axis."},
+      "acceleration_limits": {"value":[-1,1],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. deg/s2; finite angular acceleration, not actuator identification."},
+      "tracking_tolerance": {"value":2,"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. Deterministic angle bound, not a navigation standard deviation."}
+    },
+    {
+      "axis": "yaw",
+      "controlled": true,
+      "position_limits": {"value":null,"status":"not_applicable","source":"Heading wraps; tether restrictions must be specified separately in the mission"},
+      "velocity_limits": {"value":[-10,10],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md."},
+      "acceleration_limits": {"value":[-5,5],"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. deg/s2; finite angular acceleration, not actuator identification."},
+      "tracking_tolerance": {"value":3,"status":"provisional","source":"2026-11-12 low-speed study envelope; not measured capability, not operator approval; see DATA_REVIEW.md. Deterministic angle bound, not a navigation standard deviation."}
+    }
+  ],
+  "allow_sideways": {"value":true,"status":"provisional","source":"Four-DOF survey study model; installed performance and limits remain unconfirmed"},
+  "allow_reverse": {"value":true,"status":"provisional","source":"Four-DOF survey study model; not operational approval"},
+  "allow_turn_in_place": {"value":true,"status":"provisional","source":"Hover-capable study model; not a zero-radius fallback for moving paths"},
+  "minimum_turn_radius_m": {"value":2,"status":"provisional","source":"2 m horizontal moving-track smoothing for a matched low-speed comparison; not a hardware radius or a Dorado parameter. Angular-rate and acceleration limits also apply."},
+  "minimum_hull_clearance_m": {"value":1,"status":"provisional","source":"User-selected 1 m on every face of the assumed vehicle-plus-payload box. Inflate each half-extent by this value ONCE; do not add the same clearance again after inflation. Distinct from the sensor standoff. Geometry-only screening, not an implemented collision check in this loader."},
+  "lass_file": "../payloads/lass_rov.json",
+  "mounting": {
+    "type": "revolute",
+    "body_to_mount": {
+      "translation_m": {"value":[0,0,0],"status":"provisional","source":"Virtual zero-offset model from MBARI/docs/profiles/rov_lass_study_geometry.json; not measured installation geometry."},
+      "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Explicit aligned virtual axes at zero articulation; not mounting calibration."}
+    },
+    "mount_to_lass_zero": {
+      "translation_m": {"value":[0,0,0],"status":"provisional","source":"Virtual zero-offset model from MBARI/docs/profiles/rov_lass_study_geometry.json; not measured installation geometry."},
+      "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Explicit aligned virtual axes at zero articulation; not mounting calibration."}
+    },
+    "joint": {
+      "axis_in_mount": {"value":[0,1,0],"status":"provisional","source":"Mount frame y is the nominal starboard pitch axis; positive right-hand rotation turns downward boresight forward"},
+      "angle_limits_deg": {"value":[-13.6,90],"status":"provisional","source":"Selected study interval from logged software limits in /Users/mcandeloro/python_projects/terrain_following/output/20260722d1_seq57_upslope_nudge/OCEANIMAGING_SLEDCONTROLLER.csv. Not measured mechanical stops or calibrated encoder zero; local controller uses a separate 65-degree cap. Supersedes the earlier -20-degree heritage study bound."},
+      "max_rate_deg_s": {"value":2,"status":"provisional","source":"Retained user-agreed 2 deg/s study slew limit, with 1/2/5 sensitivity. Logged limits_springdegpersec=2 is an invalid-data recovery setting, NOT maximum hydraulic slew. Simulated 10 deg/s response is not hardware evidence."},
+      "max_acceleration_deg_s2": {"value":1,"status":"provisional","source":"Selected study ramp: reaches 2 deg/s in 2 s from rest; hydraulic acceleration is unmeasured."}
+    }
+  }
+}

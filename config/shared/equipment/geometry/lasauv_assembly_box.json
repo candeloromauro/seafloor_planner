@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "kind": "planning_box_envelope",
+  "id": "lasauv_assembly_box",
+  "revision": 1,
+  "status": "provisional",
+  "shape": "box",
+  "reference_frame": "lasauv_body",
+  "center_m": {
+    "value": [0, 0, -0.25],
+    "status": "provisional",
+    "source": "Assumed assembly center 0.25 m above the virtual LASS/sonar origin; x forward, y starboard, z down. Not a measured vehicle datum."
+  },
+  "size_xyz_m": {
+    "value": [3.2, 1.6, 1.0],
+    "status": "provisional",
+    "source": "Selected whole-assembly length/width/height proxy, rounded above the supplied C3a hull-only concept dimensions 3.048 x 1.422 x 0.610 m to allow for the fixed payload. Actual appendage containment is unverified; see SOURCE_REVIEW_20261112.md."
+  },
+  "includes_payload_sweep": true,
+  "clearance_margin_parameter": "vehicle.minimum_hull_clearance_m",
+  "notes": "CONFIGURATION FOR A FUTURE COLLISION CHECKER, not an implemented collision calculation. This fixed-payload assembly box rotates with full six-DOF vehicle attitude. Add the referenced 1 m margin to each half-extent once; do not duplicate clearance in a second inflated payload box. Pose-dependent clearance must be checked along the route, not only at waypoints. No claim of as-built CAD accuracy."
+}

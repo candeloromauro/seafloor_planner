@@ -1,0 +1,19 @@
+{
+  "model_id": "case1_multibeam_local_geometry_screen_v1",
+  "route_config": "case1_t1_boundary_study.json",
+  "route_directory": "../results/case1_t1_routes_boundary",
+  "output_directory": "../results/case1_t1_multibeam_screen",
+  "station_step_m": 0.5,
+  "convergence_station_step_m": 0.25,
+  "curve_lookup_step_m": 0.04,
+  "station_batch_size": 32,
+  "schedule_slew_fraction": 0.95,
+  "visibility_derivative_margin_fraction": 0.1,
+  "maximum_view_tilt_deg": 89,
+  "unsupported_boundary_tilt_policy": "zero_tilt_within_standoff_plus_DEM_diagonal_of_AOI_boundary_slew_bounded_preview_no_resets",
+  "surface_grid": "existing_0p5m_analysis_DEM_cells",
+  "cell_credit": "at_least_one_model_beam_hit_passing_all_local_geometric_limits_in_same_observation_not_entire_cell_coverage",
+  "along_track_sampling": "first_order_continuous_beam_ground_speed_divided_by_nominal_ping_rate_not_executed_global_ping_schedule",
+  "full_T1_acceptance": "unknown",
+  "scope": "Coarse geometric opportunity screen on supported interior poses. Exterior heights and returns are unknown. No acoustic uncertainty, actual ping clock, hull clearance, dynamic tracking or 5cm product validation."
+}

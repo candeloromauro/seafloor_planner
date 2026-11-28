@@ -1,0 +1,68 @@
+\section{Continuous-Path Guidance and Vehicle Control}
+\label{sec:guidance_control}
+The complete survey path provides a geometric reference for execution.
+Guidance uses navigation feedback to bring the vehicle onto this path and follow it, while vehicle control produces the motion required by the guidance commands.
+Our earlier journal study coupled Fermat-spiral paths to curved-path following and indirect adaptive line-of-sight (LOS) guidance \citep{candeloro2017}.
+Here we propose to extend that connection to three-dimensional near-bottom surveys, where tracking errors affect both seafloor standoff and the pose of the mapping instruments.
+The prototype now supplies rate-bounded kinematic sensor-frame references.
+The feedback guidance laws, vehicle-control integration, and their closed-loop assessment remain to be developed.
+
+\subsection{Continuous-path representation and progress estimation}
+\label{subsec:path_guidance_interface}
+The planner should provide the regular spatial path, its tangent and curvature, a speed assignment, and compatible vehicle and payload references.
+The guidance system will use the estimated pose to determine progress and path-relative errors.
+Progress estimation must preserve the intended order of survey legs, particularly where nearby passes or crossing transfers make an unrestricted nearest-point search ambiguous.
+Waypoints may still define survey geometry or an exchange format; the guidance reference will be the continuous path, rather than a succession of targets selected by waypoint acceptance radii.
+Path following with a prescribed speed is distinguished from tracking a trajectory with a fixed time schedule.
+
+\subsection{Implemented rate-bounded sensor-frame references}
+\label{subsec:implemented_pose_reference}
+The Case 1 implementation now constructs a kinematic reference for the ROV-mounted LASS.
+It uses a level body, forward heading along the route, and an explicitly virtual point-sensor geometry: the body reference, tilt pivot, and acoustic center coincide.
+These zero lever arms are study assumptions.
+The installed transforms and full vehicle envelope remain separate inputs to be supplied.
+
+The nominal standoff is 3 m along the central viewing ray to its first visible terrain intersection.
+Pitch-only alignment uses a least-squares terrain plane within a 2-m horizontal radius of the viewed patch.
+The reference generator resolves sensor height and tilt consistently and retains cross-slope misalignment.
+A visibility-bounded preview schedule carries the tilt state across survey lines, connections, and the return to the common gate without resets.
+
+The selected articulation-rate limit is $2^\circ$/s.
+The preview schedule uses 95\% of that limit, equivalent to a bound of $9.5^\circ$ per horizontal metre at the nominal 0.20 m/s spatial speed.
+Since spatial path length is no smaller than horizontal path length, this is a conservative kinematic rate bound.
+It does not include hydraulic dynamics, heave limits, or closed-loop tracking errors.
+
+In the exterior-maneuvering study, the frame approaches zero tilt near the AOI edge, within 3 m plus one DEM-cell diagonal, and outside the supported surface.
+The same bounded preview transitions apply to every route.
+Heights and returns at unsupported exterior poses remain unknown.
+Consequently, the local acquisition calculation can use supported interior references, but a complete spatial mission clock cannot yet be constructed.
+Earlier inside-AOI integration checks at 0.05 and 0.025 s are reported separately in Sec.~\ref{subsec:results_guidance_control}.
+
+\subsection{Guidance for underactuated vehicles}
+\label{subsec:underactuated_guidance}
+For a vehicle without independently commanded motion in every relevant direction, guidance must generate references consistent with its actuation.
+For a forward-moving AUV, course and elevation commands must be related to realizable heading, pitch, and speed, accounting for sideslip and currents.
+LOS guidance provides an established starting point, but the planar formulation used in our previous surface-vessel study must be adapted to the spatial route and the underwater vehicle's motion capabilities.
+Body attitude cannot be assigned solely to improve sensor pointing when that attitude is also needed to generate the desired translational motion.
+
+\subsection{Guidance for fully actuated vehicles}
+\label{subsec:fully_actuated_guidance}
+When the required translational and rotational motions are independently actuated, the desired direction of travel can be separated from the desired body orientation.
+This permits lateral survey motion or a sensing-oriented heading while maintaining the intended track, subject to the available forces, moments, and attitude limits.
+A common path-following formulation can therefore support different actuation cases through suitable vehicle reference mappings, as demonstrated in the guidance-based framework of \citet{breivik2005guidance}.
+For LASS and LASAUV, those mappings must also represent how body motion and payload articulation realize the desired mapping-frame pose.
+
+\subsection{Vehicle control and sensor-frame coordination}
+\label{subsec:vehicle_payload_control}
+The execution interface must state which position, velocity, attitude, and rate references are commanded, their coordinate frames, and the controlled degrees of freedom.
+Established vehicle controllers can then be used with the appropriate actuator allocation.
+Control of the host vehicle and any articulated sensor frame must be coordinated, so that tracking the vehicle path also supports the requested surface standoff and instrument viewing geometry.
+Acquisition assessment will use the resulting sensor-pose history, allowing the effect of tracking errors to be compared with the nominal plan.
+
+\subsection{Reference regularity and constraint handling}
+\label{subsec:guidance_constraints}
+Continuous path curvature supplies a regular geometric input, but smooth commands also require suitable speed, attitude, and articulation references, as discussed in Sec.~\ref{sec:curvature}.
+Guidance corrections, path-progress updates, and segment transitions must be checked for discontinuities.
+Motion, actuator, and clearance constraints must be assessed on the resulting route; speed adjustment or route revision may be required when a planned motion cannot be realized.
+The closed-loop comparisons in Sec.~\ref{subsec:closed_loop_protocol} will test these interfaces for representative underactuated and fully actuated configurations.
+

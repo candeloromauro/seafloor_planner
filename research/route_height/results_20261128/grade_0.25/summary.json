@@ -1,0 +1,208 @@
+{
+    "by_kind": {
+        "gate_sled": {
+            "at_nominal_height": {
+                "deepest_breach_m": 0,
+                "margin_breach_m": 0,
+                "margin_breach_share": 0,
+                "seabed_reaches_box_bottom_m": 0,
+                "seabed_reaches_box_bottom_share": 0
+            },
+            "beyond_range_m": 0,
+            "beyond_range_share": 0,
+            "largest_lift_m": 0.0016400162703575916,
+            "length_m": 0,
+            "lifted_m": 0,
+            "lifted_share": 0,
+            "mean_lift_m": 0,
+            "no_pose_m": 0,
+            "no_pose_share": 0,
+            "nominal_m": 0,
+            "nominal_share": 0,
+            "stations": 5,
+            "unknown_m": 0,
+            "unknown_share": 0
+        },
+        "pivot": {
+            "at_nominal_height": {
+                "deepest_breach_m": 0,
+                "margin_breach_m": 0,
+                "margin_breach_share": 0,
+                "seabed_reaches_box_bottom_m": 0,
+                "seabed_reaches_box_bottom_share": 0
+            },
+            "beyond_range_m": 0,
+            "beyond_range_share": 0,
+            "largest_lift_m": 0,
+            "length_m": 2.205602446087454,
+            "lifted_m": 0,
+            "lifted_share": 0,
+            "mean_lift_m": 0,
+            "no_pose_m": 2.1598151088531665,
+            "no_pose_share": 0.9792404395835206,
+            "nominal_m": 0.045787337234287406,
+            "nominal_share": 0.020759560416479472,
+            "stations": 3739,
+            "unknown_m": 0,
+            "unknown_share": 0
+        },
+        "return": {
+            "at_nominal_height": {
+                "deepest_breach_m": 0,
+                "margin_breach_m": 0,
+                "margin_breach_share": 0,
+                "seabed_reaches_box_bottom_m": 0,
+                "seabed_reaches_box_bottom_share": 0
+            },
+            "beyond_range_m": 0,
+            "beyond_range_share": 0,
+            "largest_lift_m": 0,
+            "length_m": 16.045787337406182,
+            "lifted_m": 0,
+            "lifted_share": 0,
+            "mean_lift_m": 0,
+            "no_pose_m": 0.31249999984402166,
+            "no_pose_share": 0.019475516736752265,
+            "nominal_m": 12.35828733743574,
+            "nominal_share": 0.7701889023934596,
+            "stations": 129,
+            "unknown_m": 3.3750000001264198,
+            "unknown_share": 0.2103355808697881
+        },
+        "survey": {
+            "at_nominal_height": {
+                "deepest_breach_m": 7.122086573808247,
+                "margin_breach_m": 308.125,
+                "margin_breach_share": 0.07130594499974513,
+                "seabed_reaches_box_bottom_m": 200.25,
+                "seabed_reaches_box_bottom_share": 0.04634163240957067
+            },
+            "beyond_range_m": 657.25,
+            "beyond_range_share": 0.15210006442541985,
+            "largest_lift_m": 7.974131681590052,
+            "length_m": 4321.16845237941,
+            "lifted_m": 733.625,
+            "lifted_share": 0.16977468202981913,
+            "mean_lift_m": 0.6012557907639661,
+            "no_pose_m": 57.180952378956135,
+            "no_pose_share": 0.013232752439324598,
+            "nominal_m": 2287.875,
+            "nominal_share": 0.5294574893835031,
+            "stations": 34600,
+            "unknown_m": 585.237500000454,
+            "unknown_share": 0.13543501172193334
+        },
+        "transfer": {
+            "at_nominal_height": {
+                "deepest_breach_m": 0.6503854080904148,
+                "margin_breach_m": 6.500000000067862,
+                "margin_breach_share": 0.016672379618917394,
+                "seabed_reaches_box_bottom_m": 1.7499999999934168,
+                "seabed_reaches_box_bottom_share": 0.00448871758964478
+            },
+            "beyond_range_m": 0,
+            "beyond_range_share": 0,
+            "largest_lift_m": 4.286770360410856,
+            "length_m": 389.86636272920555,
+            "lifted_m": 38.12500000010221,
+            "lifted_share": 0.09778991891789131,
+            "mean_lift_m": 0.2391374682148311,
+            "no_pose_m": 286.0538627298565,
+            "no_pose_share": 0.7337228601292403,
+            "nominal_m": 28.68749999985098,
+            "nominal_share": 0.0735829062015715,
+            "stations": 3153,
+            "unknown_m": 36.999999999395996,
+            "unknown_share": 0.09490431475129738
+        }
+    },
+    "cell_m": 0.5,
+    "dem": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/data/case1_t2_uniform/dem.tif",
+    "dem_sha256": "ce522e76e408b0aec4f3d0993ae286be1acf1d8a25691fc0c91dc1e593247c5f",
+    "envelope": {
+        "bottom_below_sensor_m": 0.5,
+        "file": "/home/user/seafloor_planner/config/shared/equipment/geometry/rov_assembly_box.json",
+        "forward_m": 0,
+        "id": "rov_assembly_box",
+        "length_m": 4,
+        "revision": 1,
+        "sha256": "776a5a5818697b057b4680741f3cec7a8da1d1df032e9ceb4d02828848a14239",
+        "starboard_m": 0,
+        "status": "provisional",
+        "width_m": 2.5
+    },
+    "heading_convention": "radians counterclockwise from grid East",
+    "largest_motion_allowance_m": 0.1308996938995799,
+    "limits": "Level box on the prior DEM surface, linear motion between stations. The profile has corners: vertical acceleration is not limited. Not a navigation-error, vehicle-dynamics or unmapped-obstacle certificate.",
+    "margins": {
+        "horizontal_m": 1,
+        "vertical_m": 0.5
+    },
+    "max_grade": 0.25,
+    "motion": {
+        "acceleration_mps2": 0.05,
+        "max_vertical_mps": 0.2,
+        "pitch_acceleration_deg_s2": 1,
+        "pitch_rate_deg_s": 2,
+        "speed_mps": 0.2,
+        "yaw_acceleration_deg_s2": 5,
+        "yaw_rate_deg_s": 10
+    },
+    "pitch_column": true,
+    "route": {
+        "at_nominal_height": {
+            "deepest_breach_m": 7.122086573808247,
+            "margin_breach_m": 314.62500000006787,
+            "margin_breach_share": 0.06652695277240944,
+            "seabed_reaches_box_bottom_m": 201.9999999999934,
+            "seabed_reaches_box_bottom_share": 0.0427125767501736
+        },
+        "beyond_range_m": 657.25,
+        "beyond_range_share": 0.13897446073788375,
+        "largest_lift_m": 7.974131681590052,
+        "length_m": 4729.286204892155,
+        "lifted_m": 771.7500000001022,
+        "lifted_share": 0.16318530250966296,
+        "mean_lift_m": 0.5690835980704291,
+        "no_pose_m": 345.70713021750987,
+        "no_pose_share": 0.07309921946781253,
+        "nominal_m": 2328.9665746745213,
+        "nominal_share": 0.49245625529394876,
+        "stations": 41626,
+        "unknown_m": 625.6124999999764,
+        "unknown_share": 0.1322847619906824
+    },
+    "schema_version": 1,
+    "standoff": {
+        "max_range_m": 3.6710719530102796,
+        "nominal_m": 3,
+        "reserve_m": 2
+    },
+    "state_meaning": {
+        "beyond_range": "above nominal by more than that",
+        "lifted": "above nominal by no more than max_range - nominal standoff",
+        "no_pose": "the seabed the sensor refers to is off the map",
+        "nominal": "planned height is the nominal height",
+        "unknown": "the map does not support the whole inflated box"
+    },
+    "station_count": 41626,
+    "stations": "/Users/mcandeloro/cpp_projects/seafloor_planner/research/data/case1_t2_uniform/stations.csv",
+    "stations_sha256": "70a35f2a988069eb4e197a88b7b4eefe0144524f8de4443afb9d874242e1c288",
+    "table": "stations_height.csv",
+    "time_level": {
+        "moving_s": 23978.431024460806,
+        "stationary_s": 911.7040491009521,
+        "total_s": 24890.13507356187
+    },
+    "time_nominal_height": {
+        "moving_s": 24949.268154509602,
+        "stationary_s": 911.7204492636557,
+        "total_s": 25860.98860377344
+    },
+    "time_planned_height": {
+        "moving_s": 24292.264052632323,
+        "stationary_s": 911.7040491009521,
+        "total_s": 25203.968101733633
+    },
+    "tool": "route_height"
+}

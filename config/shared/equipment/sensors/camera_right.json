@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "kind": "sensor",
+  "id": "lass_camera_right",
+  "name": "LASS right color camera",
+  "revision": 4,
+  "status": "provisional",
+  "sensor_type": "camera",
+  "manufacturer": "Allied Vision",
+  "model": "Prosilica GX1920",
+  "sources": ["Current journal manuscript instrument inventory; exact camera, lens and housing calibration unconfirmed","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 177-264 and 584: recorded model, optics, configuration and checklist cadence.","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/platform/20260722ROVDocRicketts.plf camera entry.","https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Prosilica-GX/Install/Prosilica_GX_TechMan.pdf","https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Prosilica-GX/Data-Sheets/Prosilica_GX_1920_DataSheet_en.pdf","MBARI/docs/lasauv_design_20261029/evidence/K_source.pdf pp.2/4: conflicting heritage image-size/FOV summaries; see SOURCE_REVIEW_20261112.md."],
+  "notes": "NOMINAL OFFLINE PLANNING MODEL. Use the manufacturer full sensor (1936 x 1456, square 4.54 um pixels) and the explicitly recorded 5 mm lens to derive an ideal pinhole. FOV is approximately 82.63 x 66.93 degrees, not the conflicting heritage-slide FOV. Underwater use assumes ideal corrective optics/centered dome preserving this pinhole; distortion, pupil position and port refraction are not modeled. Calibration is optional for this declared nominal comparison, but needed to validate installed optical predictions. Recorded 0.44 Hz checklist cadence is retained rather than the manufacturer's 40 fps hardware maximum, because illumination/acquisition timing matters. Study exposure remains 2-5 ms within the recorded 1-8 ms recipe. LASAUV uses the same assumed sensor model.",
+  "variant": {"value":"GX1920 color stereo system; 5 mm lens, corrective optics and dome port","status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 260-263; aperture F4, focus described as 2-3 m in water. Exact lens/port part numbers and calibration still missing."},
+  "serial_number": {"value":null,"status":"unknown","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 179 and 220-223 list UID 122327 and serial 6008. Copied historical recipe; current unit identity and applicability to LASAUV remain unconfirmed."},
+  "calibration_file": {"value":null,"status":"unknown","source":"Right camera underwater calibration required"},
+  "measurement_frame": {
+    "id": "right_optical",
+    "origin": "Right camera optical reference point; housing model may require a more detailed ray model",
+    "axes": "x image-right, y image-down, z forward optical axis; right-handed"
+  },
+  "latency_s": {"value":0,"status":"provisional","source":"Ideal timing study: no additional transport delay modeled; not measured hardware latency. Timestamp must refer to the acquisition event, not packet arrival."},
+  "time_offset_s": {"value":0,"status":"provisional","source":"Ideal common acquisition clock assumption; does not establish measured synchronization. Confirm trigger/exposure/scan epoch and residual offsets."},
+  "modes": [
+    {
+      "id": "provisional_study",
+      "parameters": {
+        "image_size_px": {"value":[1936,1456],"status":"nominal","source":"GX1920/GX1920C Technical Manual V2.3.7, printed p.54: nominal full sensor, not verified active crop. Heritage summary conflicts at 1436 rows. https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Prosilica-GX/Install/Prosilica_GX_TechMan.pdf"},
+        "intrinsics_fx_fy_cx_cy_px": {"value":[1101.3215859030838,1101.3215859030838,967.5,727.5],"status":"provisional","source":"GX Technical Manual V2.3.7 printed p.54: 1936 x 1456 pixels at 4.54 um. July 22 notes line 261: 5 mm lens. Ideal fx=fy=5/0.00454 pixels, principal point=(N-1)/2. Assumes ideal corrective optics/dome preserving pinhole geometry underwater; not a measured underwater calibration. Replaces the heritage-slide FOV. https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Prosilica-GX/Install/Prosilica_GX_TechMan.pdf"},
+        "distortion_model": {"value":"brown_conrady","status":"provisional","source":"Idealized zero-distortion study; coefficients ordered k1,k2,p1,p2,k3."},
+        "distortion_coefficients": {"value":[0,0,0,0,0],"status":"provisional","source":"Explicit ideal distortion-free proxy, not a calibration result."},
+        "housing_model": {"value":"effective_underwater_pinhole_proxy","status":"provisional","source":"Ideal centered-dome/corrective-optics assumption: nominal 5 mm pinhole remains valid underwater. FOV derived from manufacturer pixel pitch and recorded lens, not a manufacturer underwater-FOV claim. No second refraction correction; no calibrated distortion or radiometric prediction."},
+        "shutter_type": {"value":"global","status":"nominal","source":"GX1920 manufacturer datasheet, Features p.4. https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Prosilica-GX/Data-Sheets/Prosilica_GX_1920_DataSheet_en.pdf"},
+        "exposure_s": {"value":[0.002,0.005],"status":"provisional","source":"Selected 2-5 ms study subset of the 1-8 ms auto-exposure recipe in July 22 notes (lines 202-207 and 240-245). It contains the provisional 2 ms centered flash; not the full recorded auto range or measured exposure series."},
+        "usable_range_m": {"value":[2,5],"status":"provisional","source":"Retained 2-5 m provisional optical study envelope, NOT proven by the recorded 2-3 m focus setting. Recover calibrated focus/contrast/visibility versus range before using as a hard quality gate."},
+        "frame_rate_hz": {"value":0.44,"status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt line 584: both cameras logging at 0.44 Hz. Copied master.cfg requests 0.5 Hz; use 0.44 as a regularized study cadence, not measured inter-frame timing throughout the mission."},
+        "readout_time_s": {"value":null,"status":"unknown","source":"Electronic readout/availability time is not established. Global shutter does not imply zero readout time; row exposure skew is a different quantity."},
+        "reprojection_sigma_px": {"value":1,"status":"provisional","source":"One-standard-deviation image residual sensitivity assumption; not a measured calibration residual or 3D reconstruction accuracy."}
+      }
+    }
+  ]
+}

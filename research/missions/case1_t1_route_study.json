@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1",
+  "study_id": "case1_t1_turn_aware_visibility_v2",
+  "mission_path": "case1_t1_rov_lass.json",
+  "source_repository": "/Users/mcandeloro/python_projects/offline_cpp",
+  "output_directory": "../results/case1_t1_routes_turn_aware",
+  "status": "exploratory_geometry_not_executable_mission",
+  "search": {
+    "global_headings_deg_from_east": [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165],
+    "include_AOI_rectangle_heading": true,
+    "nominal_swath_spacing_fractions": [0.7, 0.85],
+    "phase_fractions": [0, 0.5],
+    "outer_endpoint_setbacks_m": [7, 9, 11],
+    "minimum_useful_strips_for_absorption": 3,
+    "minimum_useful_length_in_spacings": 2,
+    "adaptive_heading": "saved_class_policy_psi_deg_counterclockwise_from_east",
+    "feature_patterns": "not_enabled_for_this_first_tangent_heading_multibeam_comparison",
+    "selection": "prefer_99pct_nominal_flat_swath_union_then_shortest_planar_closed_length_else_maximum_nominal_union_then_length",
+    "selection_caveat": "Nominal flat-swath union is only a construction screening proxy, not qualified terrain-surface coverage or the final mission objective. No feasible T1 winner is declared."
+  },
+  "connections": {
+    "family": "mirrored_fermat",
+    "radius_reference": "mission.equipment_profile.vehicle.nominal_planning_envelope.minimum_turn_radius_m",
+    "scaffold_radius_factors": [2, 2.5],
+    "check_step_m": 0.15,
+    "containment_guard_m": 0.01,
+    "sensor_view_support_guard": "add_nominal_standoff_plus_DEM_cell_diagonal_to_curve_guard_conservative_all_tilt_directions_not_a_hull_margin",
+    "detour_grid_spacing_m": 12,
+    "maximum_via_trials": 12,
+    "ordering": "actual_feasible_fermat_costs_gate_anchored_local_search",
+    "no_straight_fallbacks": true
+  },
+  "turn_aware_refinement": {
+    "baseline_directory": "../results/case1_t1_routes_before_turn_aware",
+    "preserve_survey_line_inventory": true,
+    "neighbor_blocks": 8,
+    "local_search_passes": 25,
+    "maximum_merges": 12,
+    "minimum_shared_boundary_m": 1.0,
+    "maximum_heading_difference_deg": 20.0,
+    "maximum_mean_slope_difference_deg": 5.0,
+    "minimum_complete_route_saving_m": 1.0,
+    "merge_policy": "adjacent_same_class_complete_link_heading_and_slope_limits_original_lines_preserved",
+    "scope": "Finite local length refinement of frozen survey lines; not a new T1 optimum. Operational grouping changes, terrain segmentation does not."
+  },
+  "evaluation": {
+    "pose_sample_step_m": 0.5,
+    "plot_sample_step_m": 0.15,
+    "nominal_union_buffer_resolution": 16,
+    "full_T1_acceptance": "unknown",
+    "note": "Unmodified target denominator. Nominal flat swath is a flat-bottom footprint-and-sampling-limited strip-width proxy; real terrain visibility, achieved pose, product-scale sampling and uncertainty are not implied."
+  },
+  "causal_reference": {
+    "controller": "visibility_bounded_preview_tilt_schedule_with_conservative_slew_limit",
+    "view_reference": "OLS_at_planned_viewed_point_with_visibility_and_endpoint_constraints",
+    "curve_lookup_step_m": 0.04,
+    "first_hit_check_interval_s": 0.5,
+    "visibility_schedule_step_m": 0.25,
+    "visibility_derivative_margin_fraction": 0.1,
+    "schedule_slew_fraction": 0.95,
+    "maximum_view_tilt_deg": 89.0,
+    "minimum_point_vertical_altitude_reference": "profile.vehicle.nominal_planning_envelope.minimum_hull_clearance_m_necessary_point_screen_not_swept_hull_clearance",
+    "time_step_policy": "adaptive_steps_no_larger_than_geometry_profile_integration_step",
+    "final_return_tilt": "preposition_to_common_initial_tilt_during_counted_final_return_no_reset",
+    "scope": "ideal_kinematic_vertical_reference_no_heave_rate_or_acceleration_limits_known_no_full_T1_credit"
+  }
+}

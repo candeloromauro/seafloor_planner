@@ -1,0 +1,145 @@
+{
+  "exposures_total": 11331,
+  "survey_exposures": 9955,
+  "unsupported_survey_exposures": 208,
+  "usable_images": 9725,
+  "components": 1480,
+  "along_links": 8096,
+  "cross_links": 3075,
+  "max_adjacent_strip_overlap": 0.8281024691426808,
+  "bounded_components": 334,
+  "target_plan_area_m2": 8637.75,
+  "represented_terrain_fraction": 0.9872073167202107,
+  "best_plan_fraction": 0.20207627854475993,
+  "bounded_plan_fraction": 0.12976469566727447,
+  "pooled_plan_fraction": 0.9756501259008422,
+  "largest_gap_plan_area_m2": 6883.671875,
+  "best_represented_surface_m2": 1804.6617178497895,
+  "reason_counts": {
+    "Outside camera envelope": 0,
+    "Missing evidence": 7078,
+    "Occluded": 91,
+    "Out of range": 190,
+    "Insufficient detail": 4497,
+    "Excess blur": 4,
+    "Too few usable views": 1601,
+    "Disconnected from best mosaic": 427644,
+    "Best mosaic": 111711
+  },
+  "best_single_component_feature_fraction": 0.1884698275862069,
+  "bounded_local_component_m2": [
+    6.1875,
+    25.796875,
+    10.109375,
+    8.921875,
+    80.25,
+    1.5625,
+    13.03125,
+    18.25,
+    177.140625,
+    0.0,
+    4.03125,
+    49.046875,
+    71.359375,
+    224.84375,
+    11.328125,
+    0.0,
+    17.796875,
+    41.75,
+    0.0,
+    1.859375,
+    14.625,
+    0.0,
+    0.0,
+    42.671875,
+    200.109375,
+    147.421875,
+    27.609375,
+    599.03125,
+    16.546875,
+    42.5,
+    512.375,
+    21.75,
+    10.09375,
+    146.421875
+  ],
+  "subdivision": 4,
+  "phase": 0.0,
+  "spatial_cross_pass": true,
+  "ideal_pivots": false,
+  "modeled_seconds": 25750.492206714665,
+  "inputs": {
+    "task": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/missions/t2_rov_lass.study.json",
+      "sha256": "b7c4b506cda53d1d5319db5f91803782ff589e9904cfaef8c9742493b433578f"
+    },
+    "mission": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/missions/case1_t1_rov_lass_exterior.json",
+      "sha256": "abff212780cdd6c74634247fa2a15b7a936ee45dd8484025b4c256b2f25e9073"
+    },
+    "grid": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/surface/screen_grid.tif",
+      "sha256": "6764d215342e885f1210fbe598a6d5456581fa2ce2b40b0ee8e77be49087b337"
+    },
+    "stations": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/transfer/A_order/mission/stations.csv",
+      "sha256": "70a35f2a988069eb4e197a88b7b4eefe0144524f8de4443afb9d874242e1c288"
+    },
+    "route": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/transfer/A_order/mission/route/global_route.json",
+      "sha256": "473e4b4d756fee1cc4e06bc498ebb0db98d4a7fd8662e97b364acabaa6d332ae"
+    },
+    "clock": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/transfer/A_order/mission/clock.npz",
+      "sha256": "08a447e63916473668f107fdc84a8017d5bf40d2ea4ad40e8edb27c0363b5f2e"
+    },
+    "clearance": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/transfer/A_order/mission/clearance.npz",
+      "sha256": "e85ca045bee43ccfe897fc9e3d89cd3c2d4a73807fbeff90e411d338f6c5a3dd"
+    },
+    "payload": {
+      "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/config/shared/equipment/payloads/lass_rov.json",
+      "sha256": "bffd8c4ec955e86352acd42b29d5f44ebcde6d24300e93c6d3aa44eb4ae6512d"
+    },
+    "camera": {
+      "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/config/shared/equipment/sensors/camera_left.json",
+      "sha256": "689da4ae90715c31f4346d4a14e34ca76fe59bb4c36b3230910d77a949d3863e"
+    },
+    "header": {
+      "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/acquisition/include/offline/acoustic.hpp",
+      "sha256": "3f487d380790ca49efb038613258ac64a82da75e6417fd26d2cd7c8932ece260"
+    },
+    "native": {
+      "path": "/Users/mcandeloro/cpp_projects/seafloor_planner/acquisition/src/ray_surface.cpp",
+      "sha256": "b4cf0f5b976cbb30c3e4974c41606e722575a191a65ae946bec956e4c71b42f6"
+    },
+    "evaluator": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/scripts/mosaic_study/run.py",
+      "sha256": "6197263ecf2dd93095be0fdb49bd093d54998d266abdc4f20f2f4e1b88b9122e"
+    },
+    "optics": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/scripts/mosaic_study/pinhole.cpp",
+      "sha256": "9e212dcb2e31b311dab988872f46af8f13d996907f35bf9a2695a86dfa2f87b0"
+    },
+    "preparation": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/transfer/A_order/mission/preparation.json",
+      "sha256": "98332de77d047a813d4ab1def1653b814798c650b6e59aee58d9cc6c440885c9"
+    },
+    "planning_labels": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/surface/regions/planning_labels.tif",
+      "sha256": "fb9a5cf46bf635cde2d1be35fb7577b3caa851f1b1510f9be0b7066808edb11a"
+    },
+    "knolls": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/surface/regions/knoll_candidates.csv",
+      "sha256": "05f723d7b9fe2fc347ce83f9b9c57cba93c8f50f8d1c8856bcc65e6b73a76d1a"
+    },
+    "cells": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/surface/regions/knoll_cells.csv",
+      "sha256": "4ba4211ac7c5225400db4bfa5438b9c3742c5b73b20581d2f924cfcd51a80a08"
+    },
+    "labels": {
+      "path": "/Users/mcandeloro/Documents/ChatGPT sources/MBARI/docs/results/case1_t2_original/surface/regions/planning_labels.tif",
+      "sha256": "fb9a5cf46bf635cde2d1be35fb7577b3caa851f1b1510f9be0b7066808edb11a"
+    }
+  }
+}

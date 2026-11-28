@@ -1,0 +1,26 @@
+\section{Planning Tool and MB-System Workflow}
+\label{sec:tool}
+\subsection{Planner architecture and mission configuration}
+\label{subsec:planner_architecture}
+MB-System integration is a central development goal, not an existing capability asserted by this draft.
+The first implementation should be a small, testable adapter around the planning engine rather than a replacement for the established operator interface.
+It will import a supported bathymetric grid and AOI, resolve a versioned mission configuration, generate candidate plans, present inadequacy and feasibility diagnostics, and export a selected route for inspection in MB-System.
+
+\subsection{Route exchange and coordinate consistency}
+\label{subsec:route_exchange}
+Integration acceptance requires a round-trip test on a named MB-System version: export a route, reopen it, and verify coordinates, horizontal and vertical references, units, order, interpolation, and route geometry to stated tolerances.
+Commands or constraints that the selected route format cannot represent must be documented in a companion mission file and surfaced to the operator; export must not silently discard them.
+For continuous-path execution, the mission description must also preserve curve definitions or a verified reconstruction rule, speed assignments, and vehicle--payload references.
+Round-trip checks must verify these semantics as well as waypoint positions.
+Compatibility of a displayed route does not certify compatibility with a vehicle executive.
+
+\subsection{Operator review and reproducibility}
+\label{subsec:operator_workflow}
+The run bundle should retain map identity and support, input and resolved parameters, code and dependency versions, timing assumptions, sensing states, operator overrides, and comparison metrics.
+An operator test should examine preparation time, required edits, interpretability, and reasons for accepting or rejecting a plan.
+Operational usefulness and numerical mapping benefit are related but distinct outcomes.
+
+\textbf{Section deliverable.}
+A verified import--review--export demonstration, an interface specification agreed with MB-System maintainers, and a reproducible example bundle.
+Field execution is a separate validation stage.
+

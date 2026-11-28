@@ -1,0 +1,400 @@
+{
+  "question": "Which parts of the mapped seabed get no usable image if the route is flown as planned?",
+  "settings": {
+    "standoff_m": 3.0,
+    "camera_range_ceiling_m": 3.6710719530102796,
+    "pixels_across_feature": 3,
+    "feature_width_m": 0.01,
+    "margin_horizontal_m": 1.0,
+    "margin_vertical_m": 0.5,
+    "survey_heading_ccw_from_east_deg": 0.0,
+    "trigger_phase": 0.0,
+    "patch_m": 0.125,
+    "status": "camera and box values are provisional study values"
+  },
+  "area": {
+    "target_m2": 8637.75,
+    "mapped_m2": 8527.15625,
+    "not_mapped_m2": 110.59375
+  },
+  "exposures": {
+    "total": 11331,
+    "with_pose": 10020,
+    "dropped_beyond_camera_range": 581,
+    "dropped_any_rise": 934
+  },
+  "route_clearance_pct_of_survey_length": {
+    "clear_at_standoff": 78.04624277456648,
+    "must_rise_camera_usable": 3.2023121387283235,
+    "must_rise_beyond_camera_range": 4.404624277456647,
+    "map_cannot_tell": 13.780346820809248,
+    "outside_map": 0.5664739884393063,
+    "survey_length_m": 4325.0,
+    "largest_rise_m": 6.9786376953125
+  },
+  "as_planned": {
+    "seen_once_or_more_pct": 97.85462070562357,
+    "seen_twice_or_more_pct": 97.56501259008422,
+    "hole_m2": 74.71875,
+    "hole_pct": 0.8650256143092819,
+    "fewer_than_two_images_m2": 99.734375,
+    "fewer_than_two_images_pct": 1.1546337298486296,
+    "hole_m2_by_reason": {
+      "occluded": 1.421875,
+      "out_of_range": 2.96875,
+      "insufficient_detail": 70.265625,
+      "excess_blur": 0.0625
+    },
+    "hole_pieces": {
+      "count": 217,
+      "largest_m2": 19.1875,
+      "larger_than_1_m2": 12
+    },
+    "by_slope": [
+      {
+        "slope_deg": [
+          0,
+          15
+        ],
+        "share_of_mapped_pct": 75.05048209946898,
+        "hole_pct_of_band": 0.012451810273475935,
+        "fewer_than_two_images_pct_of_band": 0.01879979198152249
+      },
+      {
+        "slope_deg": [
+          15,
+          30
+        ],
+        "share_of_mapped_pct": 15.462364724464853,
+        "hole_pct_of_band": 0.4965396283655669,
+        "fewer_than_two_images_pct_of_band": 0.6849639742131209
+      },
+      {
+        "slope_deg": [
+          30,
+          45
+        ],
+        "share_of_mapped_pct": 5.15632043214876,
+        "hole_pct_of_band": 2.658137882018479,
+        "fewer_than_two_images_pct_of_band": 3.603411513859275
+      },
+      {
+        "slope_deg": [
+          45,
+          90
+        ],
+        "share_of_mapped_pct": 3.384774378914424,
+        "hole_pct_of_band": 18.850151580770895,
+        "fewer_than_two_images_pct_of_band": 24.89172802078822
+      }
+    ],
+    "feature_core": {
+      "area_m2": 145.0,
+      "no_image_pct": 22.54310344827586,
+      "fewer_than_two_images_pct": 28.63146551724138,
+      "share_of_all_holes_pct": 43.74738603094939
+    }
+  },
+  "margins_respected": {
+    "seen_once_or_more_pct": 96.15640647159272,
+    "seen_twice_or_more_pct": 95.71014587132066,
+    "hole_m2": 221.40625,
+    "hole_pct": 2.563239848340135,
+    "fewer_than_two_images_m2": 259.953125,
+    "fewer_than_two_images_pct": 3.0095004486121963,
+    "hole_pieces": {
+      "count": 178,
+      "largest_m2": 170.375,
+      "larger_than_1_m2": 12
+    },
+    "by_slope": [
+      {
+        "slope_deg": [
+          0,
+          15
+        ],
+        "share_of_mapped_pct": 75.05048209946898,
+        "hole_pct_of_band": 0.4441145664206417,
+        "fewer_than_two_images_pct_of_band": 0.6130685411117269
+      },
+      {
+        "slope_deg": [
+          15,
+          30
+        ],
+        "share_of_mapped_pct": 15.462364724464853,
+        "hole_pct_of_band": 1.9956389836935913,
+        "fewer_than_two_images_pct_of_band": 2.4732176715965113
+      },
+      {
+        "slope_deg": [
+          30,
+          45
+        ],
+        "share_of_mapped_pct": 5.15632043214876,
+        "hole_pct_of_band": 6.549395877754087,
+        "fewer_than_two_images_pct_of_band": 8.635394456289978
+      },
+      {
+        "slope_deg": [
+          45,
+          90
+        ],
+        "share_of_mapped_pct": 3.384774378914424,
+        "hole_pct_of_band": 47.325682113469036,
+        "fewer_than_two_images_pct_of_band": 51.391294932871375
+      }
+    ],
+    "feature_core": {
+      "area_m2": 145.0,
+      "no_image_pct": 55.064655172413794,
+      "fewer_than_two_images_pct": 58.125,
+      "share_of_all_holes_pct": 36.0621030345801
+    }
+  },
+  "margins_respected_no_rise_at_all": {
+    "seen_once_or_more_pct": 94.96251917455356,
+    "seen_twice_or_more_pct": 94.25704031721224,
+    "hole_m2": 324.53125,
+    "hole_pct": 3.7571271453792945,
+    "fewer_than_two_images_m2": 385.46875,
+    "fewer_than_two_images_pct": 4.462606002720616,
+    "hole_pieces": {
+      "count": 192,
+      "largest_m2": 215.0,
+      "larger_than_1_m2": 19
+    },
+    "by_slope": [
+      {
+        "slope_deg": [
+          0,
+          15
+        ],
+        "share_of_mapped_pct": 75.05048209946898,
+        "hole_pct_of_band": 0.9548829407757722,
+        "fewer_than_two_images_pct_of_band": 1.216615109661384
+      },
+      {
+        "slope_deg": [
+          15,
+          30
+        ],
+        "share_of_mapped_pct": 15.462364724464853,
+        "hole_pct_of_band": 3.6701270383010995,
+        "fewer_than_two_images_pct_of_band": 4.857555934774365
+      },
+      {
+        "slope_deg": [
+          30,
+          45
+        ],
+        "share_of_mapped_pct": 5.15632043214876,
+        "hole_pct_of_band": 11.22956645344705,
+        "fewer_than_two_images_pct_of_band": 14.246624022743426
+      },
+      {
+        "slope_deg": [
+          45,
+          90
+        ],
+        "share_of_mapped_pct": 3.384774378914424,
+        "hole_pct_of_band": 56.951061065396274,
+        "fewer_than_two_images_pct_of_band": 62.056084885231705
+      }
+    ],
+    "feature_core": {
+      "area_m2": 145.0,
+      "no_image_pct": 61.9073275862069,
+      "fewer_than_two_images_pct": 63.63146551724138,
+      "share_of_all_holes_pct": 27.66008666345691
+    }
+  },
+  "study_score_for_traceability": {
+    "warning": "threshold artefact, do not use as a planning criterion",
+    "one_mosaic_fraction": 0.20207627854475993,
+    "pooled_two_view_fraction": 0.9756501259008422,
+    "components": 1480,
+    "along_links": 8096,
+    "cross_links": 3075,
+    "against_link_thresholds": [
+      {
+        "along_min": 0.5,
+        "across_min": 0.2,
+        "one_mosaic_fraction": 0.9629424618679633,
+        "cross_links": 99762
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.3,
+        "one_mosaic_fraction": 0.962803175016642,
+        "cross_links": 61474
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.4,
+        "one_mosaic_fraction": 0.9587584295678852,
+        "cross_links": 38565
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.5,
+        "one_mosaic_fraction": 0.9566148591936557,
+        "cross_links": 19115
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.55,
+        "one_mosaic_fraction": 0.9538417846082603,
+        "cross_links": 10026
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.58,
+        "one_mosaic_fraction": 0.9379847905994038,
+        "cross_links": 5739
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.6,
+        "one_mosaic_fraction": 0.22228734334751526,
+        "cross_links": 3075
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.62,
+        "one_mosaic_fraction": 0.20480232120633265,
+        "cross_links": 1087
+      },
+      {
+        "along_min": 0.5,
+        "across_min": 0.65,
+        "one_mosaic_fraction": 0.11405422419032735,
+        "cross_links": 280
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.2,
+        "one_mosaic_fraction": 0.959807603253162,
+        "cross_links": 99762
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.3,
+        "one_mosaic_fraction": 0.9465283204538218,
+        "cross_links": 61474
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.4,
+        "one_mosaic_fraction": 0.8578170675233713,
+        "cross_links": 38565
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.5,
+        "one_mosaic_fraction": 0.7763089346183902,
+        "cross_links": 19115
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.55,
+        "one_mosaic_fraction": 0.7462790512575613,
+        "cross_links": 10026
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.58,
+        "one_mosaic_fraction": 0.6986465659459928,
+        "cross_links": 5739
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.6,
+        "one_mosaic_fraction": 0.20207627854475993,
+        "cross_links": 3075
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.62,
+        "one_mosaic_fraction": 0.1680902868223785,
+        "cross_links": 1087
+      },
+      {
+        "along_min": 0.8,
+        "across_min": 0.65,
+        "one_mosaic_fraction": 0.08826987641457555,
+        "cross_links": 280
+      }
+    ]
+  },
+  "inputs": {
+    "task": {
+      "path": "research/missions/t2_rov_lass.study.json",
+      "sha256": "b7c4b506cda53d1d5319db5f91803782ff589e9904cfaef8c9742493b433578f"
+    },
+    "mission": {
+      "path": "research/missions/case1_t1_rov_lass_exterior.json",
+      "sha256": "abff212780cdd6c74634247fa2a15b7a936ee45dd8484025b4c256b2f25e9073"
+    },
+    "grid": {
+      "path": "research/data/case1_t2_uniform/screen_grid.tif",
+      "sha256": "6764d215342e885f1210fbe598a6d5456581fa2ce2b40b0ee8e77be49087b337"
+    },
+    "stations": {
+      "path": "research/data/case1_t2_uniform/stations.csv",
+      "sha256": "70a35f2a988069eb4e197a88b7b4eefe0144524f8de4443afb9d874242e1c288"
+    },
+    "route": {
+      "path": "research/data/case1_t2_uniform/global_route.json",
+      "sha256": "473e4b4d756fee1cc4e06bc498ebb0db98d4a7fd8662e97b364acabaa6d332ae"
+    },
+    "clock": {
+      "path": "research/data/case1_t2_uniform/clock.npz",
+      "sha256": "08a447e63916473668f107fdc84a8017d5bf40d2ea4ad40e8edb27c0363b5f2e"
+    },
+    "clearance": {
+      "path": "research/data/case1_t2_uniform/clearance.npz",
+      "sha256": "e85ca045bee43ccfe897fc9e3d89cd3c2d4a73807fbeff90e411d338f6c5a3dd"
+    },
+    "payload": {
+      "path": "config/shared/equipment/payloads/lass_rov.json",
+      "sha256": "bffd8c4ec955e86352acd42b29d5f44ebcde6d24300e93c6d3aa44eb4ae6512d"
+    },
+    "camera": {
+      "path": "config/shared/equipment/sensors/camera_left.json",
+      "sha256": "689da4ae90715c31f4346d4a14e34ca76fe59bb4c36b3230910d77a949d3863e"
+    },
+    "envelope": {
+      "path": "config/shared/equipment/geometry/rov_assembly_box.json",
+      "sha256": "776a5a5818697b057b4680741f3cec7a8da1d1df032e9ceb4d02828848a14239"
+    },
+    "header": {
+      "path": "acquisition/include/offline/acoustic.hpp",
+      "sha256": "3f487d380790ca49efb038613258ac64a82da75e6417fd26d2cd7c8932ece260"
+    },
+    "native": {
+      "path": "acquisition/src/ray_surface.cpp",
+      "sha256": "b4cf0f5b976cbb30c3e4974c41606e722575a191a65ae946bec956e4c71b42f6"
+    },
+    "evaluator": {
+      "path": "research/scripts/mosaic_study/run.py",
+      "sha256": "6197263ecf2dd93095be0fdb49bd093d54998d266abdc4f20f2f4e1b88b9122e"
+    },
+    "optics": {
+      "path": "research/scripts/mosaic_study/pinhole.cpp",
+      "sha256": "9e212dcb2e31b311dab988872f46af8f13d996907f35bf9a2695a86dfa2f87b0"
+    },
+    "clearance_reference": {
+      "path": "research/clearance_reference/src/clearance_free_space.py",
+      "sha256": "7afb1f3588017e1bcf6161e2246ca15c40428a437f74ca23fdcb127b94c38dca"
+    },
+    "knoll_candidates.csv": {
+      "path": "research/data/case1_t2_uniform/knoll_candidates.csv",
+      "sha256": "05f723d7b9fe2fc347ce83f9b9c57cba93c8f50f8d1c8856bcc65e6b73a76d1a"
+    },
+    "knoll_cells.csv": {
+      "path": "research/data/case1_t2_uniform/knoll_cells.csv",
+      "sha256": "4ba4211ac7c5225400db4bfa5438b9c3742c5b73b20581d2f924cfcd51a80a08"
+    }
+  }
+}

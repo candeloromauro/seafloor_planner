@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1",
+  "study_id": "case1_t1_exterior_maneuvering_v3",
+  "mission_path": "case1_t1_rov_lass_exterior.json",
+  "source_repository": "/Users/mcandeloro/python_projects/offline_cpp",
+  "output_directory": "../results/case1_t1_routes_boundary",
+  "status": "exploratory_geometry_not_executable_mission",
+  "search": {
+    "global_headings_deg_from_east": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+    ],
+    "include_AOI_rectangle_heading": true,
+    "nominal_swath_spacing_fractions": [
+      0.7,
+      0.85
+    ],
+    "phase_fractions": [
+      0,
+      0.5
+    ],
+    "outer_endpoint_setbacks_m": [
+      0
+    ],
+    "minimum_useful_strips_for_absorption": 3,
+    "minimum_useful_length_in_spacings": 2,
+    "adaptive_heading": "saved_class_policy_psi_deg_counterclockwise_from_east",
+    "feature_patterns": "not_enabled_for_this_first_tangent_heading_multibeam_comparison",
+    "selection": "preserve_previous_heading_spacing_and_phase_regenerate_full_AOI_lines_then_refine_actual_Fermat_cost",
+    "selection_caveat": "Controlled boundary-rule comparison, not a new heading/spacing search or qualified-coverage optimization."
+  },
+  "connections": {
+    "family": "mirrored_fermat",
+    "radius_reference": "mission.equipment_profile.vehicle.nominal_planning_envelope.minimum_turn_radius_m",
+    "scaffold_radius_factors": [
+      2,
+      2.5
+    ],
+    "check_step_m": 0.15,
+    "containment_guard_m": 0.01,
+    "sensor_view_support_guard": "not_applied_to_planar_maneuver_permission_exterior_3d_checks_unknown",
+    "detour_grid_spacing_m": 12,
+    "maximum_via_trials": 12,
+    "ordering": "actual_feasible_fermat_costs_gate_anchored_local_search",
+    "no_straight_fallbacks": true
+  },
+  "turn_aware_refinement": {
+    "baseline_directory": "../results/case1_t1_routes_turn_aware",
+    "preserve_survey_line_inventory": false,
+    "neighbor_blocks": 8,
+    "local_search_passes": 25,
+    "maximum_merges": 12,
+    "minimum_shared_boundary_m": 1,
+    "maximum_heading_difference_deg": 20,
+    "maximum_mean_slope_difference_deg": 5,
+    "minimum_complete_route_saving_m": 1,
+    "merge_policy": "adjacent_same_class_complete_link_heading_and_slope_limits_original_lines_preserved",
+    "scope": "Regenerate lines on the unchanged full AOI with zero setback, then preserve this new inventory during turn-aware ordering and optional compatible grouping."
+  },
+  "evaluation": {
+    "pose_sample_step_m": 0.5,
+    "plot_sample_step_m": 0.15,
+    "nominal_union_buffer_resolution": 16,
+    "full_T1_acceptance": "unknown",
+    "note": "Flat-buffer plan-view coverage only. Exterior terrain is not inferred; full 3D length, duration, standoff, clearance and qualified coverage remain unknown."
+  }
+}

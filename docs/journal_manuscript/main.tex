@@ -1,0 +1,86 @@
+%% Adapted from elsarticle-template-harv.tex, Elsevier's official template.
+%% Template copyright 2007-2020 Elsevier Ltd.
+%% Template distributed under the LaTeX Project Public License, version 1.2
+%% or later: https://www.latex-project.org/lppl.txt
+%% This renamed working manuscript is not an unmodified template file.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+% Add the review option when a double-spaced review copy is required.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Task-Driven Terrain-Aware Survey Planning for Near-Bottom Multisensor Mapping}}
+\setlength{\emergencystretch}{2em}
+\journal{Control Engineering Practice}
+% Temporary structural-review aid: set \manuscriptoverviewfalse for submission.
+
+\myfooter[C]{Working draft. Not submitted. 27 October 2026.}
+
+\begin{document}
+\begin{frontmatter}
+\title{Task-Driven Terrain-Aware Survey Planning for Near-Bottom Multisensor Mapping\tnoteref{draft}}
+
+\author[mbari]{Mauro Candeloro\corref{cor1}}
+\ead{mcandeloro@mbari.org}
+
+\author[ntnu]{Anastasios M. Lekkas}
+
+\author[mbari]{David W. Caress}
+
+\address[mbari]{Monterey Bay Aquarium Research Institute, Moss Landing, California, USA}
+
+\address[ntnu]{Norwegian University of Science and Technology (NTNU), Trondheim, Norway}
+
+\cortext[cor1]{Corresponding author.}
+
+% Insert the agreed author list here; conference authorship is not copied
+% automatically to the journal extension.
+\begin{abstract}
+\fontsize{11}{12}\selectfont % Keep abstract and keywords together in preprint front matter.
+Uniform lawn-mower surveys provide a simple basis for seafloor mapping, but a single heading and line spacing may not meet the mission's acquisition quality and clearance requirements across complex terrain.
+On the other hand, dividing a survey into many local patterns can increase turning and transit costs without a clear corresponding mapping benefit.
+This study investigates when terrain-aware adaptation is justified for near-bottom multisensor surveys.
+Building on a terrain segmentation framework, we propose a task-driven planning method that uses prior bathymetry, sensor characteristics, and vehicle constraints to compare uniform coverage, selective local adaptation, and regional survey patterns.
+Terrain regions and compact features define candidate adaptations for mission design, rather than mandatory survey boundaries.
+For each candidate route, we estimate how much of the requested surface can be mapped at the quality required by the mission.
+Fermat-spiral transitions provide curvature-continuous connections between straight survey passes, while trajectory timing defines vehicle and payload references for guidance and motion assessment.
+The proposed module supports both waypoint output and continuous path-following guidance, using navigation feedback to generate velocity references along the path.
+Complete routes, including turns and transfers, are assessed against common mission-time, motion, clearance, and energy requirements.
+The software is designed to support mission design during MBARI's LASAUV development and integration with MB-System for operator review.
+A multibeam case study finds similar local screening results for targeted additions and distance-matched global densification, while regional routing requires more travel.
+The objective is to establish a planning workflow that helps the user define the most suitable mission by assessing when additional planning complexity is warranted, rather than assuming that regional coverage is always preferable.
+
+\end{abstract}
+\begin{keyword}
+Seafloor mapping \sep Coverage path planning \sep Multisensor surveys \sep
+Terrain adaptation \sep Mission planning
+\end{keyword}
+\end{frontmatter}
+
+
+\input{manuscript_overview}
+
+
+\input{sections/01_introduction}
+\input{sections/02_survey_platforms}
+\input{sections/03_mapping_tasks}
+\input{sections/04_problem_formulation}
+\input{sections/05_terrain_representation}
+\input{sections/06_survey_planning}
+\input{sections/07_curvature_and_motion_references}
+\input{sections/08_guidance_and_control}
+\input{sections/09_acquisition_and_mission_evaluation}
+\input{sections/10_planning_tool_and_mb_system}
+\input{sections/11_experimental_design}
+\input{sections/12_results}
+\input{sections/13_discussion}
+\input{sections/14_assumptions_and_information}
+
+\clearpage % Start the bibliography together on a new page.
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\end{document}

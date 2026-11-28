@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,                        // File format expected by the reader; not a tuning parameter.
+  "description": "Metre-scale reflected Hessian and low-slope Flat policy. Feature-only analysis, not a mission profile. Use terrain_segmentation_reference.jsonc for SLIC and initial graph merging.",  // Human-readable scope of this profile; does not affect the calculation.
+  "features": {                               // Scales used to measure terrain on the elevation grid.
+    "smooth_sigma_cells": 1,                  // Gaussian smoothing sigma in grid cells. Larger values suppress finer bumps; 0 disables this smoothing.
+    "curvature_sigma_m": 0.5,                 // Smoothing sigma in metres before computing curvature. Larger values emphasize broader bends.
+    "vrm_window_m": 5.5,                      // Width in metres of the ruggedness window, converted to an odd number of cells.
+    "bpi_local_scale_m": 5,                   // Fine smoothing scale (m) for bathymetric position index (BPI); sets the smallest scale compared.
+    "bpi_broad_scale_m": 25                   // Broad BPI background scale (m); must exceed the local scale. BPI is broad minus local elevation.
+  },
+  "policy": {                                 // Rules for assigning Flat, Gentle, Steep or Ridge/Valley to each supported cell.
+    "slope_flat_deg": 5,                      // At or below this slope (deg), start as Flat; the Steep and Ridge/Valley rules can override it.
+    "slope_steep_deg": 15,                    // Above this slope (deg), assign Steep regardless of ruggedness or BPI.
+    "vrm_steep": 0.06,                        // Ruggedness threshold for Steep where slope also meets vrm_min_slope_deg; higher is more selective.
+    "bpi_sigma": null,                        // Reference BPI standard deviation (m); null estimates it from the valid cells at this stage.
+    "bpi_sigma_mult": 1,                      // Multiply the BPI standard deviation by this to set the absolute Ridge/Valley threshold; 0 disables this test.
+    "ridge_min_slope_deg": 3,                 // Minimum slope (deg) for the BPI rule to assign Ridge/Valley; Steep still takes priority.
+    "vrm_min_slope_deg": 7,                   // Minimum slope (deg) at which high ruggedness alone can trigger Steep.
+    "mode_size_cells": 3                      // Side length of the local class-voting window (cells). 0 or 1 leaves labels unchanged.
+  }
+}

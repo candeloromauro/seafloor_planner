@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,                        // File format expected by the reader; not a tuning parameter.
+  "description": "Prepared DEM through masked SLIC, consensus policy and initial graph merging. No RGB conversion; classes selected from pre-merge areas. Not final planning regions or routes.",  // Human-readable scope of this profile; does not affect the calculation.
+  "features": {                               // Scales used to measure terrain on the elevation grid.
+    "smooth_sigma_cells": 1,                  // Gaussian smoothing sigma in grid cells. Larger values suppress finer bumps; 0 disables this smoothing.
+    "curvature_sigma_m": 0.5,                 // Smoothing sigma in metres before computing curvature. Larger values emphasize broader bends.
+    "vrm_window_m": 5.5,                      // Width in metres of the ruggedness window, converted to an odd number of cells.
+    "bpi_local_scale_m": 5,                   // Fine smoothing scale (m) for bathymetric position index (BPI); sets the smallest scale compared.
+    "bpi_broad_scale_m": 25                   // Broad BPI background scale (m); must exceed the local scale. BPI is broad minus local elevation.
+  },
+  "policy": {                                 // Rules for assigning Flat, Gentle, Steep or Ridge/Valley to each supported cell.
+    "slope_flat_deg": 5,                      // At or below this slope (deg), start as Flat; the Steep and Ridge/Valley rules can override it.
+    "slope_steep_deg": 15,                    // Above this slope (deg), assign Steep regardless of ruggedness or BPI.
+    "vrm_steep": 0.06,                        // Ruggedness threshold for Steep where slope also meets vrm_min_slope_deg; higher is more selective.
+    "bpi_sigma": null,                        // Reference BPI standard deviation (m); null estimates it from the valid cells at this stage.
+    "bpi_sigma_mult": 1,                      // Multiply the BPI standard deviation by this to set the absolute Ridge/Valley threshold; 0 disables this test.
+    "ridge_min_slope_deg": 3,                 // Minimum slope (deg) for the BPI rule to assign Ridge/Valley; Steep still takes priority.
+    "vrm_min_slope_deg": 7,                   // Minimum slope (deg) at which high ruggedness alone can trigger Steep.
+    "mode_size_cells": 3                      // Side length of the local class-voting window (cells). 0 or 1 leaves labels unchanged.
+  },
+  "segmentation": {                           // Group adjacent cells with similar terrain features into SLIC superpixels.
+    "swath_m": 3,                             // Nominal superpixel side length (m); larger usually gives fewer patches. This is not track spacing.
+    "compactness": 30,                        // Higher values favor compact patches over following local differences in terrain features.
+    "channels": ["slope", "k1", "k2", "vrm", "bpi"],  // Terrain layers used to judge cell similarity. Removing a layer removes its influence on SLIC.
+    "border_crop_cells": 3,                   // Exclude this many cells next to unsupported terrain or the map edge before class consensus and merging.
+    "consensus_fraction": 0.6,                // Minimum fraction of votes for a superpixel to adopt its leading class; higher preserves more local labels.
+    "tuning": {                               // Advanced controls for superpixel initialization, iteration and connectivity.
+      "seed": 123,                            // Random seed for initial centroid sampling. Keep fixed for repeatable comparisons.
+      "initial_iterations": 5,                // Position-only centroid preparation iterations before SLIC; more gives seeds more time to redistribute.
+      "iterations": 10,                       // Iterations per SLIC pass (spatial first, then spatial plus terrain features).
+      "samples_per_centroid": 100,            // Cap on initial training samples per centroid; larger uses more cells, up to all available.
+      "minimum_patch_cells": 16,              // Lower bound on nominal patch area (cells); larger prevents very small target superpixels.
+      "minimum_centroids": 10,                // Minimum requested number of seeds, limited by the number of valid cells.
+      "minimum_cells_per_centroid": 2,        // Limits the requested seed density outside the minimum-centroid rule; larger gives fewer seeds.
+      "window_steps": 2,                      // Centroid search radius in grid-step units; larger searches a wider neighborhood per iteration.
+      "min_component_factor": 0.5,            // Components smaller than this times mean patch size are absorbed into an assigned neighbor when possible.
+      "max_component_factor": 3               // Largest connected piece in multiples of mean patch size; smaller splits large pieces sooner.
+    }
+  },
+  "merging": {                                // Join adjacent superpixels into initial macroregions using class, area and boundary strength.
+    "area_cap_m2": 10000,                     // Maximum combined area (m^2) for the first same-class merge; later small-region absorption can exceed it.
+    "min_area_m2": 25,                        // Regions below this target area (m^2) are candidates for absorption; isolated regions can remain.
+    "min_area_floor_m2": 0,                   // Lower bound (m^2) on the absorption threshold; a physical profile can replace it with the clearance-disk area.
+    "boundary_percentile": 98,                // Percentile (0-100) of same-class edge strengths allowed to merge; higher admits stronger boundaries.
+    "tuning": {                               // Controls forced absorption after the initial same-class graph merge.
+      "absorption_passes": 5,                 // Maximum passes over undersized graph regions. 0 skips this absorption stage.
+      "class_penalty_factor": 0.5,            // Multiplier on the reference edge strength for a cross-class merge; higher favors same-class neighbors.
+      "penalty_percentile": 50                // Percentile (0-100) of current neighbor-edge strengths used to scale that class-change penalty.
+    }
+  }
+}

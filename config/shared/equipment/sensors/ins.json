@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "kind": "sensor",
+  "id": "lass_ins",
+  "name": "LASS Phins C7 navigation system",
+  "revision": 3,
+  "status": "provisional",
+  "sensor_type": "inertial_navigation",
+  "manufacturer": "Exail",
+  "model": "Phins C7",
+  "sources": ["Current journal manuscript instrument inventory; actual output uncertainty and aiding configuration unconfirmed","https://www.exail.com/media-file/104/exail-datasheet-phins-subsea.pdf","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 67-70","/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/platform/20260722ROVDocRicketts.plf sensor 0 C7"],
+  "notes": "This profile describes navigation outputs, not a raw-IMU simulator. Navigation uncertainty must be modeled once at the solution level; do not independently add correlated INS, DVL and pressure errors. A vendor accuracy figure is not a complete trajectory-dependent covariance model.",
+  "variant": {"value":"Phins C7 in Phinstasmic assembly","status":"documented","source":"/Users/mcandeloro/python_projects/terrain_following/input/20260722d1/0A_20260722d1_Notes.txt lines 67-70 identify Exail Phins C7 integrated with Teledyne RDI Tasman 600 kHz. Device serial, firmware and output calibration are unconfirmed."},
+  "serial_number": {"value":null,"status":"unknown","source":"Installed unit identity needed"},
+  "calibration_file": {"value":null,"status":"unknown","source":"Alignment and navigation solution configuration needed"},
+  "measurement_frame": {
+    "id": "ins_reference",
+    "origin": "INS navigation output reference; verify lever-arm compensation settings",
+    "axes": "Study pose output: local metric ENU position/velocity; small attitude-error components about LASS forward/starboard/down axes. Raw vendor conventions require an adapter."
+  },
+  "latency_s": {"value":0,"status":"provisional","source":"Ideal timing study: no additional transport delay modeled; not measured hardware latency. Timestamp must refer to the acquisition event, not packet arrival."},
+  "time_offset_s": {"value":0,"status":"provisional","source":"Ideal common acquisition clock assumption; does not establish measured synchronization. Confirm trigger/exposure/scan epoch and residual offsets."},
+  "modes": [
+    {
+      "id": "provisional_study",
+      "parameters": {
+        "output_kind": {"value":"navigation_solution","status":"provisional","source":"Initial equipment layer models pose outputs, not inertial mechanization"},
+        "uncertainty_model": {"value":"single_epoch_diagonal_pose_sensitivity_not_trajectory_covariance","status":"provisional","source":"Constant one-epoch sensitivity budget only. Position/velocity order E,N,U; attitude errors about LASS x,y,z. Correlations and drift are unresolved: do not average independent samples down or claim absolute georeferencing. DVL/pressure errors are not added again to this fused solution."},
+        "update_rate_hz": {"value":100,"status":"provisional","source":"Retained provisional 100 Hz navigation-solution cadence; Phins C7 output configuration still needs confirmation. The earlier generic Phins Subsea datasheet is not C7-specific evidence."},
+        "attitude_sigma_deg": {"value":[0.05,0.05,0.1],"status":"provisional","source":"Selected one-sigma small-angle sensitivity budget; not direct conversion of vendor RMS heading/roll/pitch claims."},
+        "position_sigma_m": {"value":[0.25,0.25,0.1],"status":"provisional","source":"Selected one-epoch one-sigma E,N,U sensitivity budget; not a measured accuracy, 95% bound or CEP50 conversion."},
+        "velocity_sigma_mps": {"value":[0.005,0.005,0.005],"status":"provisional","source":"Selected one-sigma E,N,U navigation velocity sensitivity budget; aiding/correlation not fitted."}
+      }
+    }
+  ]
+}

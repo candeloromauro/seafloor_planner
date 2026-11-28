@@ -1,0 +1,41 @@
+# Generated build trees and analysis outputs
+/build/
+/build-*/
+/build_*/
+/output/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Local editor, system and scratch files
+.DS_Store
+*.user
+*~
+/.vscode/
+/.claude_write_probe
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# LaTeX intermediates and compiled manuscript copies
+*.aux
+*.log
+*.bbl
+*.blg
+*.toc
+*.out
+*.spl
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+/docs/journal_manuscript/main.pdf
+/docs/journal_manuscript/main copy.pdf
+/docs/journal_manuscript/backup/
+
+# Large generated station tables; retain frozen inputs and verification records
+/research/**/results_*/**/stations_height.csv
+/research/**/my_run/
+
+# Public include/ directories are source, not a virtual environment.

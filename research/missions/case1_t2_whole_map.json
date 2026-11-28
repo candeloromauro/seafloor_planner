@@ -1,0 +1,12 @@
+{
+  "study": "Case 1 original DEM, T2 photographic mosaic; planning experiment only",
+  "bearings_deg": [0, 30, 60, 90, 120, 150],
+  "bearing_convention": "clockwise from grid north modulo 180 degrees",
+  "design_phase": 0.0,
+  "holdout_phases": [0.25, 0.5, 0.75],
+  "mission_budget_h": 8.8501,
+  "seam_width_in_spacings": 1.0,
+  "design_sensitivity": {"regional_light": 0.1, "regional_local": 0.0},
+  "selection": "Among time-budget candidates rank the area of one mosaic from clearance-bounded camera poses; then nominal mosaic and time. No route-level safety waiver.",
+  "regional_rule": "Maximize summed per-region best bounded-pose component area minus spacing times length of new internal heading boundaries. Unlabeled target stays at the uniform heading. No special primitive."
+}

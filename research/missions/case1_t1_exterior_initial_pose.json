@@ -1,0 +1,141 @@
+{
+  "mission_id": "case1_t1_rov_lass_exterior_pilot",
+  "status": "initial_virtual_pose_resolved_not_route_validated",
+  "mission_sha256": "abff212780cdd6c74634247fa2a15b7a936ee45dd8484025b4c256b2f25e9073",
+  "study_geometry_sha256": "f12218eeecdb6a3607ce46566284ea2aec49ac3b35c8eae327eb0b59ef5b7de4",
+  "profile_sha256": "a73d9415f144c218a4d9b8cd0b16b5441e9b755cc22fe0b7cd1dc6b287cdf4f3",
+  "resolver_sha256": "62eb24d73a14d00ad45ba08c66cb3c5700d18f5199caa2a44b6514080783531b",
+  "analysis_dem_sha256": "5e59b42fb8bdaf7a04b7af45614821ae70d5821284878144ad58de9540b56ec7",
+  "area_geojson_sha256": "3b432055cc570ddabca9e9a55baf392772dd85660d1d482d95f262b8d4504845",
+  "analysis_mask_sha256": "2810d94def97e84bac390f49eb772add5b41ba870a06d6f03f2f79684c3f13e5",
+  "nominal": {
+    "normal_radius_m": 2.0,
+    "body_reference_world_enu_m": [
+      562745.0,
+      4030415.0,
+      -1215.0274283358203
+    ],
+    "sonar_world_enu_m": [
+      562745.0,
+      4030415.0,
+      -1215.0274283358203
+    ],
+    "initial_lass_tilt_deg": -1.961433368275826,
+    "view_direction_world_enu": [
+      0.0,
+      -0.034226784185408796,
+      -0.9994140919780576
+    ],
+    "viewed_terrain_world_enu_m": [
+      562745.0,
+      4030414.8973196475,
+      -1218.0256706117545
+    ],
+    "first_intersection_range_m": 3.0,
+    "sensor_vertical_altitude_m": 2.9985242405261943,
+    "residual_plane_incidence_deg": 4.860510455761448,
+    "pointing_fixed_point_residual_deg": 9.519025090387601e-07,
+    "iterations": 22,
+    "plane_fit": {
+      "sample_count": 51,
+      "available_sample_fraction": 1.0,
+      "fit_rms_m": 0.012735907932469776,
+      "design_condition_number": 1.0758992125289961,
+      "east_north_gradient": [
+        -0.08508584709000178,
+        -0.03424686632268648
+      ]
+    },
+    "meaning": "virtual_study_pose_not_installed_vehicle_pose_or_clearance"
+  },
+  "normal_radius_sensitivity": [
+    {
+      "normal_radius_m": 1.0,
+      "body_reference_world_enu_m": [
+        562745.0,
+        4030415.0,
+        -1215.0287374745758
+      ],
+      "sonar_world_enu_m": [
+        562745.0,
+        4030415.0,
+        -1215.0287374745758
+      ],
+      "initial_lass_tilt_deg": -2.631308140558267,
+      "view_direction_world_enu": [
+        0.0,
+        -0.04590884895344533,
+        -0.9989456329489457
+      ],
+      "viewed_terrain_world_enu_m": [
+        562745.0,
+        4030414.8622734533,
+        -1218.0255743734226
+      ],
+      "first_intersection_range_m": 2.9999999999959037,
+      "sensor_vertical_altitude_m": 2.9972151017707347,
+      "residual_plane_incidence_deg": 4.728219552805342,
+      "pointing_fixed_point_residual_deg": 7.805771469193701e-07,
+      "iterations": 25,
+      "plane_fit": {
+        "sample_count": 11,
+        "available_sample_fraction": 1.0,
+        "fit_rms_m": 0.010644504375101846,
+        "design_condition_number": 2.1800397799930566,
+        "east_north_gradient": [
+          -0.08279813878668454,
+          -0.0459573184738197
+        ]
+      },
+      "meaning": "virtual_study_pose_not_installed_vehicle_pose_or_clearance"
+    },
+    {
+      "normal_radius_m": 3.0,
+      "body_reference_world_enu_m": [
+        562745.0,
+        4030415.0,
+        -1215.0275458834296
+      ],
+      "sonar_world_enu_m": [
+        562745.0,
+        4030415.0,
+        -1215.0275458834296
+      ],
+      "initial_lass_tilt_deg": -2.0313872089035163,
+      "view_direction_world_enu": [
+        0.0,
+        -0.03544696786576243,
+        -0.9993715587653691
+      ],
+      "viewed_terrain_world_enu_m": [
+        562745.0,
+        4030414.893659096,
+        -1218.0256605597258
+      ],
+      "first_intersection_range_m": 3.0,
+      "sensor_vertical_altitude_m": 2.9984066929168876,
+      "residual_plane_incidence_deg": 4.802785327099216,
+      "pointing_fixed_point_residual_deg": 5.053154290557416e-07,
+      "iterations": 23,
+      "plane_fit": {
+        "sample_count": 113,
+        "available_sample_fraction": 1.0,
+        "fit_rms_m": 0.012657668632550922,
+        "design_condition_number": 1.5265755103529055,
+        "east_north_gradient": [
+          -0.08407413796776375,
+          -0.03546926704069691
+        ]
+      },
+      "meaning": "virtual_study_pose_not_installed_vehicle_pose_or_clearance"
+    }
+  ],
+  "stored_mission_pose_matches": true,
+  "time_step_sensitivity_performed": false,
+  "limitations": [
+    "virtual_zero_offsets_not_installed_calibration",
+    "no_hull_clearance_or_route_evaluation",
+    "coarse_prior_not_5cm_validation",
+    "vertical_datum_and_measured_support_unconfirmed"
+  ]
+}

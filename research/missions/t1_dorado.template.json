@@ -1,0 +1,227 @@
+{
+  "template_version": "0.10",
+  "template_id": "t1_dorado_acoustic_bathymetry",
+  "mission_id": null,
+  "status": "incomplete_provisional_template",
+  "prepared_on": "2026-10-14",
+  "compatibility": {
+    "supported_by_current_planner_loader": false,
+    "operationally_validated": false,
+    "note": "Specification for a future adapter, not an executable mission or a replacement for physical_defaults.json. Relative paths resolve from this file's directory."
+  },
+  "equipment_profile": {
+    "path": "../profiles/dorado_multibeam.json",
+    "profile_id": "dorado_mauv2_t50_provisional",
+    "revision": 5
+  },
+  "map": {
+    "prior_dem_path": null,
+    "prior_dem_sha256": null,
+    "source_horizontal_crs": null,
+    "source_horizontal_units": null,
+    "source_vertical_datum": null,
+    "source_vertical_units": null,
+    "source_vertical_positive_direction": null,
+    "metric_planning_crs": null,
+    "note": "Confirm coordinates and vertical conventions. Record the source map separately from analysis, evaluation and product raster resolutions."
+  },
+  "target": {
+    "aoi_geometry_path": null,
+    "valid_support_mask_path": null,
+    "geometry_crs": null,
+    "mandatory_subareas": [],
+    "note": "Supply the requested AOI and measured-data support, not a finite-value mask that includes extrapolation. No extra subareas are specified in this template. Unsupported requested areas stay in the assessment."
+  },
+  "task": {
+    "id": "T1_acoustic_bathymetric_mapping",
+    "required": true,
+    "output_grid_spacing_m": 1.0,
+    "alternative_products": [
+      {
+        "product_id": "auv_0p5m_bathymetry",
+        "selected": false,
+        "output_grid_spacing_m": 0.5,
+        "quality": {
+          "max_along_track_sample_spacing_m": 0.5,
+          "max_across_track_sample_spacing_m": 0.5,
+          "max_footprint_major_axis_m": 0.5,
+          "max_footprint_minor_axis_m": 0.25,
+          "min_qualified_surface_fraction": 0.99,
+          "max_unqualified_gap_surface_area_m2": 1.0,
+          "max_local_horizontal_position_uncertainty_m": 0.25,
+          "max_local_depth_uncertainty_m": 0.1,
+          "max_absolute_horizontal_position_uncertainty_m": null,
+          "max_absolute_depth_uncertainty_m": null,
+          "uncertainty_confidence_level": 0.95,
+          "uncertainty_statistic_definition": "per_patch_95th_percentile_horizontal_error_norm_and_absolute_vertical_error_after_declared_processing_not_spatial_percentiles"
+        },
+        "status": "local_product_thresholds_agreed_absolute_accuracy_to_confirm",
+        "note": "Optional product, not active by default. For a resolved run, explicitly copy this grid and complete quality block into the active task; do not retain the 1 m product's sampling, footprint, local uncertainty or gap limits. No automatic selection or runtime loader is implemented. At 1.6 m/s and 3 Hz, approximately 0.53 m travel per ping exceeds the finer sampling limit on flat terrain. With nominal 1 x 0.5 degree beams at normal incidence, the 30 m footprint is approximately 0.524 x 0.262 m and also exceeds the finer limits. These are illustrative geometric checks, not verified installed-system performance; the 20-30 m study range is unchanged."
+      }
+    ],
+    "requirements_status": "local_product_thresholds_agreed_absolute_accuracy_to_confirm",
+    "requirements_provenance": {
+      "output_grid": "User-agreed product target: 1 m AUV bathymetry, with 0.5 m as an explicitly selected, more demanding option. Neither value is a claim of achieved resolution or accuracy. Select the grid and its associated quality block together and re-evaluate; raster resampling alone is insufficient.",
+      "sampling": "User-agreed maximum along-track and across-track surface-sample spacing: 1.0 m in each direction for the active 1 m product, and 0.5 m in each direction for the optional 0.5 m product. These are local minimum-density criteria, not proof of independent measurements or achieved feature resolution.",
+      "footprint": "User-agreed maximum full major/minor footprint axes: 1.0 m / 0.5 m for the active 1 m product, and 0.5 m / 0.25 m for the finer product. Use the projected -3 dB beam-footprint proxy. These are study acceptance limits, not manufacturer guarantees or validated performance.",
+      "local_uncertainty": "User-agreed final-product study targets at 95% probability after declared processing: 0.5 m local horizontal radial bound and 0.2 m local vertical half-width for the active 1 m product; 0.25 m and 0.1 m respectively for the optional 0.5 m product. These are desired product tolerances, not demonstrated acquisition, registration or navigation accuracy. Absolute accuracy is assessed separately and its thresholds remain unconfirmed.",
+      "coverage_and_gaps": "User-agreed study requirements: at least 0.99 jointly qualified requested terrain surface area for either product, with no connected non-qualified gap larger than 4.0 m2 for the active 1 m product or 1.0 m2 for the optional 0.5 m product. Each agreed gap limit is (2 * product grid spacing)^2: equivalent in area to a 2 m or 1 m square on flat terrain, not a limit on gap length or width. These are product tolerances, not sensor guarantees or hydrographic-standard compliance; acquisition should aim for complete coverage.",
+      "remaining_quality_thresholds": null
+    },
+    "quality": {
+      "max_along_track_sample_spacing_m": 1.0,
+      "max_across_track_sample_spacing_m": 1.0,
+      "max_footprint_major_axis_m": 1.0,
+      "max_footprint_minor_axis_m": 0.5,
+      "min_qualified_surface_fraction": 0.99,
+      "max_unqualified_gap_surface_area_m2": 4.0,
+      "max_local_horizontal_position_uncertainty_m": 0.5,
+      "max_local_depth_uncertainty_m": 0.2,
+      "max_absolute_horizontal_position_uncertainty_m": null,
+      "max_absolute_depth_uncertainty_m": null,
+      "uncertainty_confidence_level": 0.95,
+      "uncertainty_statistic_definition": "per_patch_95th_percentile_horizontal_error_norm_and_absolute_vertical_error_after_declared_processing_not_spatial_percentiles"
+    }
+  },
+  "survey": {
+    "offset_mode": "vertical_altitude_above_seabed",
+    "nominal_offset_m": 25.0,
+    "study_offset_range_m": [20.0, 30.0],
+    "comparison_offset_values_m": [20.0, 25.0, 30.0],
+    "offset_reference_point": "multibeam_acoustic_reference_point",
+    "offset_direction_convention": "vertical",
+    "offset_tracking_tolerance_m": 2.0,
+    "tracking_model_reference": "equipment_profile.vehicle.nominal_tracking_model",
+    "nominal_speed_mps": 1.6,
+    "speed_policy": "fixed_nominal_for_initial_comparison",
+    "speed_reference_frame": "ground_relative_3d_path_speed",
+    "speed_reference_point": "body_navigation_control_reference",
+    "environment_assumption": "zero_current_for_initial_study",
+    "pose_model_reference": "equipment_profile.mounting.nominal_pose_model",
+    "payload_pose_policy": "fixed_body_down_in_selected_nominal_pose_model_not_world_vertical",
+    "acquisition_settings_reference": "equipment_profile.multibeam.nominal_acquisition_model",
+    "ping_schedule_reference": "equipment_profile.multibeam.nominal_acquisition_model.ping_schedule",
+    "status": "proposed_study_references_not_approved_limits",
+    "note": "The baseline stays 25 m vertical at the sonar reference with separate 20/25/30 m comparisons. The 2 m total altitude-error bound must match the linked nominal tracking model; it is not a safety envelope, navigation uncertainty or an extra smoothing allowance. Nominal body pitch follows climb under explicit kinematic assumptions; perturbations are separate sensitivity cases. Installed calibration and actual tracking/dynamic performance remain unconfirmed. Speed and acquisition settings are unchanged."
+  },
+  "route": {
+    "planning_envelope_reference": "equipment_profile.vehicle.nominal_planning_envelope",
+    "objective": "minimize_complete_duration_subject_to_task_acceptance",
+    "budget_mode": "not_set",
+    "max_complete_duration_s": null,
+    "entry_pose": null,
+    "exit_pose": null,
+    "pose_frame_and_heading_convention": "metric_east_north_up_body_navigation_control_reference_heading_degrees_clockwise_from_north",
+    "allowed_transit_geometry_path": null,
+    "transit_speed_mps": null,
+    "acquisition_on_turns_and_transfers": null,
+    "line_spacing_mode": "derive_from_task_and_sensor_model",
+    "line_spacing_override_m": null,
+    "algorithm_configuration_path": null,
+    "note": "Duration includes all survey legs, turns and transfers from declared entry to exit. Derive spacing; a null override means no manual override. Use the explicitly selected nominal profile envelope for study checks, never legacy zero-radius defaults. Transit speed and timing/rate constraints remain unresolved; do not silently copy survey speed or allow instantaneous transitions."
+  },
+  "evaluation": {
+    "mode": "exploratory_geometric",
+    "acquisition_model_policy": "use_explicit_nominal_model_for_geometric_comparison_report_assumptions_not_full_T1_acceptance",
+    "planning_envelope_policy": "evaluate_declared_study_constraints_separately_from_operator_confirmed_limits_missing_geometry_pose_or_rates_remain_unknown",
+    "pose_model_policy": "use_selected_tracking_case_achieved_poses_for_geometry_report_ideal_reference_and_unconfirmed_physical_tracking_separately",
+    "tracking_study": {
+      "status": "agreed_study_inputs_and_explicit_exploratory_protocol_not_implemented_or_validated",
+      "default_case_id": "ideal_geometry",
+      "cases": [
+        {"id": "ideal_geometry", "imposed_tracking_biases": "none", "purpose": "geometric_reference_not_dynamic_feasibility"}
+      ],
+      "tracking_error_sweep": {
+        "base_case_id": "ideal_geometry",
+        "method": "one_at_a_time_constant_signed_bias",
+        "signs": [-1, 1],
+        "bound_references": {
+          "offset_m": "equipment_profile.vehicle.nominal_tracking_model.max_abs_offset_error_m",
+          "horizontal_cross_track_m": "equipment_profile.vehicle.nominal_tracking_model.max_abs_horizontal_cross_track_error_m",
+          "body_heading_deg": "equipment_profile.vehicle.nominal_tracking_model.max_abs_body_heading_error_deg",
+          "body_pitch_deg": "equipment_profile.vehicle.nominal_tracking_model.max_abs_body_pitch_error_deg",
+          "body_roll_deg": "equipment_profile.vehicle.nominal_tracking_model.max_abs_body_roll_error_deg"
+        },
+        "offset_injection": "translate_body_vertically_up_by_signed_bias_then_recompute_sonar_altitude_at_its_actual_east_north",
+        "cross_track_injection": "translate_body_along_horizontal_left_normal_of_commanded_track_at_same_time",
+        "body_angle_injection": "add_signed_bias_to_corresponding_commanded_body_angle_and_propagate_fixed_sensor_transform_do_not_clip_body_attitude_to_hide_violations",
+        "interpretation": "injected_components_are_not_independent_achieved_errors_on_sloping_terrain_recompute_all_errors_and_envelope_checks"
+      },
+      "comparison_policy": "freeze_each_candidate_commanded_route_and_ping_schedule_across_cases_recompute_achieved_geometry_length_and_rates_no_replanning_or_dynamic_trackability_claim",
+      "coverage_policy": "use_modeled_achieved_sensor_poses_keep_failed_and_unknown_intervals_in_assessment_not_ideal_nominal_hits",
+      "claim_limit": "finite_sensitivity_examples_not_joint_worst_case_robustness_probability_or_operational_acceptance",
+      "note": "No independent LASS slew-rate case applies to the hull-fixed sonar. Body angular-rate limits and hydrodynamic response are not supplied by the tracking-error bounds."
+    },
+    "area_basis": "modeled_terrain_surface",
+    "evaluation_grid_spacing_m": null,
+    "gap_connectivity": "8_neighbor_raster",
+    "coverage_gap_definition": {
+      "coverage_basis": "jointly_qualified_surface_area_divided_by_entire_requested_target_surface_area",
+      "gap_components": "connected_failed_or_unknown_cells_inside_requested_target_including_its_boundary",
+      "gap_area": "sum_of_reference_surface_areas_in_component_not_bounding_box_or_convex_hull_area",
+      "gap_limit_basis": "agreed_four_times_product_grid_spacing_squared_stored_explicitly_in_task_quality",
+      "interpolation_policy": "no_qualified_credit_from_interpolation_or_visual_hole_filling",
+      "extent_reporting": "report_gap_spatial_extents_for_review_no_additional_numeric_acceptance_limit",
+      "note": "Outside-target cells do not connect separate boundary gaps. Do not trim the requested target or relax limits by coarsening the evaluation grid. The four-cell area equivalence applies only on flat terrain at the product grid spacing, not to four arbitrary evaluation cells. Validate resolution sensitivity; unsupported surface areas or gaps too small for the available model remain unassessed. No automatic 100% subarea requirement is introduced."
+    },
+    "sampling_estimator_reference": null,
+    "footprint_definition": {
+      "model": "projected_minus_3db_beam_footprint",
+      "axis_convention": "full_major_and_minor_axis_lengths_on_the_local_terrain_surface_not_radii",
+      "status": "agreed_geometric_proxy_not_validated_acoustic_resolution",
+      "note": "Exploratory runs use the explicitly selected nominal beam model and declared sensor pose. Calibrated geometry, steering and pose are needed for validation. Approximate the projected patch by an ellipse only where appropriate; pulse processing and bottom-detection effects remain unresolved. Nominal geometric success is not full T1 acceptance."
+    },
+    "uncertainty_definition": {
+      "status": "local_targets_agreed_model_processing_and_validation_unconfirmed",
+      "assessment_stage": "final_bathymetric_product_after_declared_processing",
+      "local_frame_and_anchor_reference": null,
+      "postprocessing_method_reference": null,
+      "uncertainty_model_reference": null,
+      "independent_validation_reference": null,
+      "horizontal_statistic": "95th_percentile_of_sqrt_east_error_squared_plus_north_error_squared",
+      "depth_statistic": "95th_percentile_of_absolute_vertical_depth_error_interval_half_width",
+      "probability_scope": "each_patch_and_component_separately_not_joint_3d_probability_or_fraction_of_map_area",
+      "absolute_georeferencing_policy": "report_separately_unconfirmed_thresholds_block_full_task_acceptance",
+      "note": "Local errors refer to one declared survey frame with a fixed anchoring convention for the entire product; do not independently align evaluation patches. Absolute horizontal/depth errors are relative to the declared external CRS and vertical datum. Include relevant navigation, attitude, ranging, sound-speed, mounting and timing errors, residual biases and correlations. Do not infer map accuracy from grid size, sensor precision or fitted crossing residuals; no automatic accuracy gain from overlap or postprocessing is assumed. Missing required evidence yields unknown, not pass."
+    },
+    "sensor_evaluator_version": null,
+    "eligibility_policy": "first_visible_surface_hit_within_selected_model_and_pose_envelope_validated_envelope_required_for_full_acceptance",
+    "unknown_patch_policy": "no_qualified_credit_include_in_nonqualified_gaps",
+    "missing_mandatory_input_policy": "block_full_acceptance_verdict",
+    "unestimable_target_area_policy": "report_incomplete_assessment_not_a_certified_fraction",
+    "comparison_scope": "global_vs_adaptive_within_same_vehicle_and_mission_requirements",
+    "note": "Connectivity and area basis are proposed conventions, not implemented checks. Unknown gaps count as non-qualified. Partial geometry results do not imply full T1 acceptance or operational safety."
+  },
+  "required_outputs": [
+    "per_criterion_pass_fail_unknown_maps_with_reason_codes",
+    "geometric_and_full_T1_qualified_surface_fractions_reported_separately",
+    "largest_nonqualified_gap_including_unknown_cells",
+    "connected_gap_surface_areas_spatial_extents_and_boundary_flags",
+    "sampling_footprint_and_uncertainty_distributions_with_evaluated_support",
+    "separate_local_and_absolute_uncertainty_status_with_processing_frame_model_and_validation_provenance",
+    "complete_3D_route_length_and_duration_by_leg_type",
+    "vehicle_payload_and_budget_check_results",
+    "nominal_envelope_checks_and_separate_operational_confirmation_status_with_missing_geometry_pose_rates_and_clearance_margins",
+    "body_and_sensor_pose_offset_error_pointing_residual_required_rates_saturation_and_no_hit_diagnostics_with_model_provenance",
+    "separate_tracking_case_metrics_and_time_series_total_error_exceedances_and_perturbation_provenance",
+    "resolved_configuration_map_and_profile_identity_model_versions_and_assumptions"
+  ],
+  "parameters_to_confirm": [
+    "Mission ID, source map, AOI/support, coordinate conventions and any mandatory subareas.",
+    "Absolute-accuracy thresholds and their provenance for each product. Grid, sampling, footprint, 95% local uncertainty, 99% qualified coverage and product-specific gap limits are agreed; the finer product remains inactive by default. Define any stricter mandatory subarea criteria explicitly.",
+    "Local survey frame/anchoring, postprocessing method, uncertainty model and independent validation. Absolute horizontal/depth accuracy remains unconfirmed and cannot be passed from local consistency alone.",
+    "Implement the agreed sonar-reference altitude, nominal pose and signed-bias sensitivity protocol. Confirm installed reference identities/lever arms and validate the zero-angle-of-attack/zero-roll approximation and study bounds (2 m altitude, 1 m cross-track, 3 deg heading, 2 deg each pitch/roll). The 20-30 m command comparison range is not a tracking tolerance or approved envelope.",
+    "Confirm or replace the profile's nominal beamwidths, assumed 1024 beams, symmetric sector, static range gates and periodic ping timing. Supply calibrated directions and reliable sector/range/incidence; nominal inputs do not establish them.",
+    "Resolve the AUV pulse-duration units and provide navigation/ranging uncertainty models.",
+    "Operator confirmation or replacement of the agreed nominal envelope: 1.60 m/s survey speed, 20 m moving-turn radius, +/-15 degree body pitch and 15 m hull/payload clearance. The clearance is not the historical 15 m altitude-abort parameter.",
+    "Full hull/payload geometry, tracking and terrain/navigation clearance margins, forward-flight through-water speed bounds, transit speed, yaw/pitch/vertical rates, acceleration, roll and endurance. The current model assumes zero current; no hovering, reverse survey or sideways orbits are permitted.",
+    "Entry/exit poses, transit area, acquisition on connections and a reviewed budget mode/value.",
+    "Evaluation resolution, surface-sampling estimator, sensor evaluator and algorithm configuration versions."
+  ],
+  "readiness": {
+    "ready_for_geometric_evaluation": false,
+    "ready_for_full_task_acceptance": false,
+    "ready_for_mission_export": false,
+    "note": "These are documentation flags, not implemented runtime guards. Null required values remain unresolved; they are not zero, unrestricted or passed."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "design": "Simplified Case 1, fixed uniform XY, ROV+LASS acoustic mapping",
+  "nominal_speed_mps": 0.20,
+  "slow_speed_mps": 0.15,
+  "training_phase_s": 0.0,
+  "evaluation_phases_s": [0.05, 0.15],
+  "control_block_m": 5.0,
+  "minimum_recoverable_bins_per_block": 3,
+  "sensitivity_minimum_bins_per_block": 10,
+  "selection": "Use actual survey ping locations that pass in slow training but not at fast speed. Blocks are fixed along route distance; only fully supported survey interiors may slow. No tuning on evaluation phases.",
+  "budget": "Equal modeled elapsed time; all unsupported connectors use the same horizontal-clock assumption, not a certified duration. No data from unsupported poses.",
+  "pitch": "Recompute terrain-aligned pitch with visibility and slew constraints for every candidate. Use a single continuous ping clock through connections.",
+  "acceptance": "Compare once-per-bin joint passing hits, not 5 cm product area. Include failures, unknowns and largest 8-connected gap. No hull safety or energy-in-Wh claim."
+}

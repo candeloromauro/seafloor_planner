@@ -1,0 +1,1 @@
+The [November 12 equipment source review](../../../docs/equipment/SOURCE_REVIEW_20261112.md) is maintained in the documentation folder. This pointer preserves the source references in the equipment JSON files.

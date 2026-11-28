@@ -1,0 +1,37 @@
+{
+  "study_id": "case1_global_targeted_multibeam_v1",
+  "route_config": "case1_t1_boundary_study.json",
+  "screen_config": "case1_t1_multibeam_screen.json",
+  "route_directory": "../results/case1_t1_routes_boundary",
+  "baseline_screen_directory": "../results/case1_t1_multibeam_screen",
+  "output_directory": "../results/case1_t1_targeted_comparison",
+  "targeting": {
+    "failure_station_steps_m": [0.25, 0.125],
+    "cluster_link_radius_m": 1.5,
+    "maximum_candidate_patches": 24,
+    "candidate_headings_deg_from_east": [0, 30, 60, 90, 120, 150],
+    "candidate_endpoint_padding_m": 4.0,
+    "minimum_candidate_line_length_m": 12.0,
+    "local_screen_station_step_m": 0.25,
+    "local_screen_endpoint_tilt_deg": 0.0,
+    "maximum_connection_candidates_per_patch": 3,
+    "insertion_gap_candidates": 6,
+    "maximum_extra_complete_planar_length_fraction": 0.25,
+    "minimum_predicted_new_target_cells": 3,
+    "one_pass_per_patch_and_original_connection": true,
+    "selection": "greedy_predicted_persistent_failure_repair_per_added_complete_planar_metre",
+    "status": "provisional_computational_search_limits_not_mission_acceptance_thresholds"
+  },
+  "dense_global": {
+    "length_match_target": "hybrid_complete_planar_length_including_all_connections",
+    "relative_length_tolerance": 0.01,
+    "spacing_fraction_bounds": [0.55, 0.99],
+    "coarse_spacing_trials": 9,
+    "refinement_rounds": 3,
+    "refinement_trials": 5,
+    "phase_fractions": [0.0, 0.5],
+    "selection": "closest_complete_length_without_quality_based_selection_or_padding_loops"
+  },
+  "evaluation_station_steps_m": [0.25, 0.125],
+  "scope": "Coarse DEM hit-bin multibeam geometry screen, not full-cell coverage, 5cm product qualification, executed mission performance or a proof of optimality. Complete 3D distance and time remain unknown outside measured terrain support."
+}

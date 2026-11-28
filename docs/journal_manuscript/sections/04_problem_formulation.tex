@@ -1,0 +1,54 @@
+\section{Survey Requirements and Problem Formulation}
+\label{sec:problem}
+\subsection{Mission inputs and mapping-product requirements}
+\label{subsec:mission_inputs}
+Each required task $k$ has a declared target $\Omega_k$ and its own acceptance conditions, as defined in Sec.~\ref{sec:tasks}.
+For a task or combination of products sharing one target, let $\Omega$ be that surface inside an area of interest (AOI), with surface-area measure $\mu$.
+Let $\mathcal{K}_{\rm req}$ be the nonempty set of required mapping products on $\Omega$.
+Optional products are reported separately rather than silently reducing coverage.
+The mission specification includes the prior map and its support, sensor calibration and mounting, required sampling and overlap, nominal standoff, vehicle envelope, admissible speeds and rates, and common entry/exit conditions.
+The current mission records separate the product task, equipment profile, provisional study geometry, and mission rules.
+Each parameter retains its status and provenance: documented settings, nominal specifications, selected study assumptions, derived quantities, and unresolved calibration are not interchangeable.
+A single mission can select acoustic mapping as its required product while other sensor products remain outside that comparison.
+Standoff is a distance to the observed surface along a defined viewing geometry; it is not interchangeable with vertical altitude over sloping terrain.
+
+\subsection{Joint qualified coverage}
+\label{subsec:joint_coverage}
+A candidate mission $\pi$ contains a timed vehicle pose, a realizable payload pose, acquisition settings, and the sensing state of every survey or transit segment.
+For each required product $k$, let $Q_k(\pi)\subseteq\Omega$ contain the patches meeting that product's acceptance conditions.
+Define
+\begin{equation}
+C_{\rm joint}(\pi)=
+\frac{\mu\!\left(\bigcap_{k\in\mathcal{K}_{\rm req}} Q_k(\pi)\right)}
+     {\mu(\Omega)}.
+\label{eq:joint}
+\end{equation}
+The intersection concerns qualified products over the whole mission, not necessarily simultaneous measurements.
+Every individual observation must still use the same physically realizable vehicle and payload state for the sensors operating at that time.
+Unknown and inadequately observed patches remain in the denominator and are mapped separately.
+This study proposes surface-area weighting; earlier prototype diagnostics used horizontal projected area, and their numerical values must not be combined without recomputation.
+
+For tasks assigned to different targets, define each qualified fraction as $C_k(\pi)=\mu_k(Q_k(\pi))/\mu_k(\Omega_k)$, where $Q_k$ contains the patches meeting that task's conditions.
+Each mandatory task must satisfy its own fraction, gap and uncertainty requirements on its declared target.
+The geometric scores in Sec.~\ref{subsec:task_geometric_objective} predict observation support and ground the preliminary candidate comparisons.
+For T2, any geometric overlap with other tasks uses one selected mosaic component throughout the target.
+There is no pooled fraction that allows good acoustic coverage to compensate for missing photographs or unobserved inspection surfaces.
+
+\subsection{Planning objective and admissibility constraints}
+\label{subsec:planning_objective}
+For the common-target case, one primary formulation is
+\begin{equation}
+\underset{\pi\in\Pi_{\rm adm}}{\operatorname{minimize}}\ T(\pi)
+\quad\text{subject to}\quad C_{\rm joint}(\pi)\ge C_{\rm req},
+\label{eq:objective}
+\end{equation}
+where $T$ is complete mission duration, $C_{\rm req}$ the required qualified fraction, and $\Pi_{\rm adm}$ the set satisfying the explicitly modeled geometric and kinematic constraints.
+For different task targets, replace the coverage constraint by $C_k(\pi)\geq C_{{\rm req},k}$ for every mandatory task, retaining the additional task-specific gap and uncertainty conditions.
+An unsuccessful heuristic search is not proof that no admissible mission exists.
+The complementary comparison maximizes $C_{\rm joint}$ under a common duration budget.
+These formulations avoid claiming an improvement from quality gains purchased with unreported extra mission time.
+Energy may be a secondary reported cost or a budget once its model has been validated; it is not necessary to define the initial study.
+
+Table~\ref{tab:case1_parameters} records the current Case 1 study values and product targets.
+Product acceptance remains distinct from the local geometric screen used for preliminary design comparisons.
+

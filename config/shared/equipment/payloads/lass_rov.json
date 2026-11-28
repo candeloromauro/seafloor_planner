@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "kind": "lass",
+  "id": "lass_rov",
+  "name": "LASS installation on ROV",
+  "revision": 4,
+  "status": "provisional",
+  "sources": ["Current journal manuscript instrument inventory; physical metrology and calibration remain to be supplied.","MBARI/docs/profiles/rov_lass_study_geometry.json: explicit virtual coincident references; 2026-11-12 extension to a shared illustrative sensor layout.","SOURCE_REVIEW_20261112.md: shared sensor modes updated from July 2026 ROV records; unresolved installation offsets are recorded but not applied."],
+  "notes": "CAMERA/MULTIBEAM OFFLINE STUDY. WiSSL is disabled and retained only as a reusable inventory profile. INS/DVL/pressure/CTD and illumination are supporting instruments, not additional mapping objectives. Both vehicles use the same declared nominal payload geometry: a single effective sonar origin at the LASS reference and parallel cameras with 0.20 m across-track baseline. These are user-authorized study assumptions, sufficient for nominal path comparison without installed calibration. They do not predict validated stereo depth accuracy or field georeferencing. The vehicle-level box envelope represents the whole assembly, including an assumed allowance for payload articulation; do not add a second payload box or second 1 m margin. July 2026 camera/sonar settings are explicit operating-mode choices, not LASAUV acquisition history.",
+  "reference_frame": {
+    "id": "lass_rov_reference",
+    "origin": "Virtual LASS INS reference, also the nominal sonar reference; physical datum and actual offsets remain unconfirmed",
+    "axes": "x forward, y starboard, z down at the LASS reference orientation; right-handed"
+  },
+  "envelope_geometry_file": {"value":null,"status":"unknown","source":"No separate payload mesh in the nominal study: the vehicle hull_geometry_file box includes the assumed whole assembly and payload sweep. A measured payload envelope is deferred, not a prerequisite for this box-model comparison."},
+  "instruments": [
+    {
+      "id": "multibeam",
+      "sensor_file": "../sensors/multibeam.json",
+      "enabled": true,
+      "default_mode": "legacy_400khz",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    },
+    {
+      "id": "camera_left",
+      "sensor_file": "../sensors/camera_left.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,-0.1,0],"status":"provisional","source":"Assumed symmetric 0.20 m stereo baseline for geometry studies; not measured Prosilica baseline or a transfer from the proposed Voyis system."},
+        "rotation_wxyz": {"value":[0.7071067811865476,0,0,0.7071067811865476],"status":"provisional","source":"Virtual optical-to-LASS frame: x_image -> +y_starboard, y_image -> -x_forward, z_view -> +z_down. Same parallel pointing on both cameras, not calibration."}
+      }
+    },
+    {
+      "id": "camera_right",
+      "sensor_file": "../sensors/camera_right.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0.1,0],"status":"provisional","source":"Assumed symmetric 0.20 m stereo baseline for geometry studies; not measured Prosilica baseline or a transfer from the proposed Voyis system."},
+        "rotation_wxyz": {"value":[0.7071067811865476,0,0,0.7071067811865476],"status":"provisional","source":"Virtual optical-to-LASS frame: x_image -> +y_starboard, y_image -> -x_forward, z_view -> +z_down. Same parallel pointing on both cameras, not calibration."}
+      }
+    },
+    {
+      "id": "lidar",
+      "sensor_file": "../sensors/lidar.json",
+      "enabled": false,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    },
+    {
+      "id": "ins",
+      "sensor_file": "../sensors/ins.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    },
+    {
+      "id": "dvl",
+      "sensor_file": "../sensors/dvl.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    },
+    {
+      "id": "pressure",
+      "sensor_file": "../sensors/pressure.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    },
+    {
+      "id": "ctd",
+      "sensor_file": "../sensors/ctd.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    },
+    {
+      "id": "illumination",
+      "sensor_file": "../auxiliary/illumination.json",
+      "enabled": true,
+      "default_mode": "provisional_study",
+      "lass_to_sensor": {
+        "translation_m": {"value":[0,0,0],"status":"provisional","source":"Explicit co-located instrument proxy; replace with measured lever arm before installed-pose evaluation."},
+        "rotation_wxyz": {"value":[1,0,0,0],"status":"provisional","source":"Virtual aligned frame convention only; no calibrated boresight or scalar-sensor orientation implied."}
+      }
+    }
+  ],
+  "stereo_pairs": [
+    {
+      "id": "stereo",
+      "left": "camera_left",
+      "right": "camera_right",
+      "calibration_file": {"value":null,"status":"unknown","source":"Installed stereo calibration still missing; the 0.20 m baseline in the transforms is only a study assumption."}
+    }
+  ],
+  "camera_lights": [
+    {
+      "camera": "camera_left",
+      "light": "illumination"
+    },
+    {
+      "camera": "camera_right",
+      "light": "illumination"
+    }
+  ]
+}

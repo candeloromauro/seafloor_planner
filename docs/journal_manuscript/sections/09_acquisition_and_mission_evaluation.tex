@@ -1,0 +1,100 @@
+\section{Acquisition and Mission Evaluation}
+\label{sec:evaluation}
+\subsection{Sensor-specific acquisition models}
+\label{subsec:acquisition_models}
+Section~\ref{sec:tasks} defines the geometric acceptance rules for each requested product.
+Camera assessment should include visibility, projected pixel sampling, usable range, and overlap or view support.
+Lidar and multibeam assessment require their own range, angular sampling, incidence, and observation-support models.
+A common alignment cosine is insufficient to certify all these products.
+Missing calibration or environmental information must be declared, with conservative unknown classifications where the chosen acceptance conditions cannot be assessed.
+
+\subsection{Implemented local multibeam screen}
+\label{subsec:multibeam_screen}
+The first implemented acquisition assessment concerns multibeam bathymetry.
+It traces straight beam rays to the first visible intersection with the bilinearly interpolated prior DEM.
+A ray that encounters missing support before a return is classified as unknown; it cannot skip the missing region to claim a more distant hit.
+The pointing normal is fitted over a local neighborhood, while intersections and footprint geometry use the supported terrain surface.
+
+The nominal 400-kHz model uses full unsteered beamwidths of $1^\circ$ along track and $0.5^\circ$ across track, following the T50-S manufacturer's reference values \citep{teledyne2026t50s}.
+The pilot retains those widths across the fan, an approximation that omits steering-dependent broadening.
+The selected 1,024 equiangular directions over $\pm85^\circ$ and the 1--10 m range clip define candidate observations.
+Usable geometry is determined locally; the complete configured fan is not automatically credited.
+
+Let $\mathbf p_s$ be the sonar position, $\mathbf d$ a unit ray, $\mathbf q=\mathbf p_s+r\mathbf d$ its first hit, and $\mathbf n$ the local outward unit normal.
+For a non-grazing local intersection, $\mathbf n^{\mathsf T}\mathbf d\ne0$, the ray--surface projection is
+\begin{equation}
+\mathbf P=\mathbf I-\frac{\mathbf d\mathbf n^{\mathsf T}}
+{\mathbf n^{\mathsf T}\mathbf d}.
+\label{eq:ray_projection}
+\end{equation}
+For orthonormal beam-angular directions $\mathbf e_a,\mathbf e_c$ and full angular widths $b_a,b_c$ in radians, form
+\begin{equation}
+\mathbf B=r\mathbf P
+\begin{bmatrix} b_a\mathbf e_a & b_c\mathbf e_c \end{bmatrix}.
+\label{eq:beam_footprint}
+\end{equation}
+The singular values of $\mathbf B$ give first-order full major and minor footprint-axis estimates, $a_{\max}$ and $a_{\min}$.
+This retains incidence and cross-slope effects; pitch-only articulation does not provide arbitrary three-dimensional beam alignment.
+
+For horizontal route coordinate $s$ and nominal spatial speed $V_3$, the local hit velocity is estimated as
+\begin{equation}
+\dot{\mathbf q}=\mathbf P
+\left(\frac{d\mathbf p_s}{ds}+r\frac{d\mathbf d}{ds}\right)
+\frac{V_3}{\|d\mathbf p_s/ds\|}.
+\label{eq:beam_hit_velocity}
+\end{equation}
+The local along-track spacing is $d_a=\|\dot{\mathbf q}\|/f_p$, with nominal ping rate $f_p$.
+Height, yaw, and articulation variations enter the derivatives.
+Across-track spacing $d_c$ uses the larger of the angular projection estimate and adjacent beam-hit distances.
+Missing required neighbors remain unassessed.
+These local spacing predictions apply to the station-based Case~1 comparison reported in Sec.~\ref{sec:results}.
+A separate timed pilot uses a continuous synthetic ping clock and adjacent hits as described in Sec.~\ref{subsec:task1}.
+That pilot reports passing bins both across eligible acoustic poses and with the additional requirement of positive provisional clearance evidence at the recording pose.
+
+For Case 1, one observation passes when
+\begin{equation}
+\begin{aligned}
+S=\max\Bigl\{&
+\frac{a_{\max}}{0.10\,\mathrm m},
+\frac{a_{\min}}{0.05\,\mathrm m},
+\frac{d_a}{0.05\,\mathrm m},\\
+&\frac{d_c}{0.05\,\mathrm m},
+\frac{1\,\mathrm m}{r},\frac{r}{10\,\mathrm m}
+\Bigr\}\leq1.
+\end{aligned}
+\label{eq:local_sonar_score}
+\end{equation}
+All gates must be satisfied by the same observation.
+For each original DEM cell, the screen retains the observation with the smallest joint score.
+The reported diagnostic is
+\begin{equation}
+F_{\rm hit}=\frac{1}{N_{\rm AOI}}\sum_{i=1}^{N_{\rm AOI}}
+\mathbf 1\!\left\{\exists j\text{ in cell }i:S_{ij}\leq1\right\}.
+\label{eq:passing_hit_fraction}
+\end{equation}
+Unscored target cells remain in the denominator, and repeated passing hits count the cell once.
+$F_{\rm hit}$ is distinct from the qualified surface fraction $C_{\rm joint}$ in Eq.~\ref{eq:joint}.
+A passing observation in a 0.5-m DEM cell does not qualify its entire area or establish a 5-cm mapping product.
+The coarse grid also cannot assess the $0.01\,\mathrm m^2$ gap criterion.
+Acoustic detection, refraction, calibrated pose uncertainty, and processing-dependent product quality remain outside this local screen.
+
+\subsection{Surface observation support and joint qualification}
+\label{subsec:observation_support}
+All sensors share a realizable payload pose, modified by their actual mounting transforms.
+Articulation can improve alignment but cannot independently point each instrument at every target patch.
+Angle and rate limits must be enforced along the timed mission.
+Sensor samples are accumulated on surface patches; repeated observations contribute the required support but do not multiply the area counted in Eq.~\ref{eq:joint}.
+
+\subsection{Complete-route cost and feasibility}
+\label{subsec:mission_feasibility}
+Mission duration includes survey legs, within-block turns, between-block transfers, and the specified entry and exit segments.
+Clearance concerns the vehicle and payload envelope relative to neighboring terrain, not merely a normal offset from one target point.
+Curvature, velocity, acceleration, attitude, and payload-rate checks must use the same route used for acquisition evaluation.
+Smoothing used only for visualization cannot establish feasibility.
+
+\subsection{Independent validation of acquisition predictions}
+\label{subsec:model_validation}
+Equations~\ref{eq:ray_projection}--\ref{eq:passing_hit_fraction} specify the implemented geometric screen.
+Independent synthetic-surface checks and suitable measured acquisitions are still needed to establish prediction error and applicability at the product level.
+The earlier alignment-based proxy and the new local multibeam diagnostic remain exploratory evidence.
+

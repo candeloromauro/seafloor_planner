@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,                        // File format expected by the reader; not a tuning parameter.
+  "smooth_radius_cells": 2,                   // Radius (cells) for closing and opening region masks; larger smooths larger irregularities, 0 skips smoothing.
+  "min_lines": 2,                             // Minimum lanes for the regional strip-size test. At 1 the infeasible-region merge step is skipped.
+  "swath_m": 3,                               // Nominal swath width (m). Regional spacing is this width times the class spacing fraction.
+  "altitude_m": 2,                            // Base regional altitude recommendation (m), before any class-specific reduction.
+  "min_altitude_m": 1.5,                      // Lower bound (m) on recommended regional altitude after a class reduction; not a hull-clearance check.
+  "max_tilt_deg": 30,                         // Upper limit (deg) on the regional sensor-tilt recommendation, for either tilt rule.
+  "min_line_length_m": 5.5,                   // Shortest straight fragment (m) that qualifies a lane as usable; shorter fragments can still be listed.
+  "margin_m": 0,                              // Required clearance (m) on each side of the projected cross-track span when fitting lanes.
+  "split_complex": true,                      // Allow large eligible regions to split into connected low- and high-BPI parts, useful for canyons.
+  "split_classes": [3],                       // Class IDs eligible for BPI splitting: 1 Flat, 2 Gentle, 3 Steep, 4 Ridge/Valley.
+  "split_area_m2": 2500,                      // Minimum parent region area (m^2) for a BPI split; smaller regions are left intact.
+  "child_area_m2": 200,                       // Minimum area (m^2) for a connected BPI lobe to become its own planning region.
+  "side_fraction": 0.2,                       // Both low- and high-BPI groups must each cover at least this fraction of the parent region.
+  "split_quantile": 35,                       // Lower BPI percentile (0-100 scale); its complement sets the upper cutoff for the two lobes.
+  "min_abs_bpi_m": 0.5,                       // Both tails must exceed this BPI magnitude (m) with opposite signs before a split is allowed.
+  "split_range_m": null,                      // Required within-region BPI contrast (m); null derives it from the map range and the contrast floor.
+  "prune_arms": true,                         // Allow thin protrusions to be reassigned to neighboring regions that can survey them more naturally.
+  "arm_width_m": null,                        // Width (m) used to identify thin arms; null derives it from regional line spacing, lane count and margins.
+  "arm_area_m2": null,                        // Minimum detached arm area (m^2) to reassign; null scales the threshold with arm width squared.
+  "core_fraction": 0.1,                       // Minimum fraction of the region that must survive the opening before any arms are reassigned.
+  "arm_passes": 2,                            // Maximum arm-pruning passes; the process stops early when nothing changes.
+  "class_policy": {                           // Survey recommendations by terrain class; these are planning assumptions, not measured sensor performance.
+    "flat": {                                 // Class 1: low-slope terrain unless a higher-priority rule overrides it.
+      "spacing_fraction": 0.8,                // Line spacing as a fraction of swath width; smaller puts neighboring survey lines closer together.
+      "heading_offset_deg": 0,                // Axial offset (deg) from uphill aspect: 0 follows slope, 90 follows contours.
+      "altitude_reduction_m": 0,              // Subtract this height (m) from base altitude for this class, without going below min_altitude_m.
+      "tilt_follows_slope": false,            // True uses regional mean slope for tilt; false uses fixed_tilt_deg. Both respect max_tilt_deg.
+      "fixed_tilt_deg": 5                     // Requested sensor tilt (deg) only when tilt_follows_slope is false; otherwise ignored.
+    },
+    "gentle": {                               // Class 2: terrain not assigned Flat, Steep or Ridge/Valley.
+      "spacing_fraction": 0.75,               // Line spacing as a fraction of swath width; smaller puts neighboring survey lines closer together.
+      "heading_offset_deg": 0,                // Axial offset (deg) from uphill aspect: 0 follows slope, 90 follows contours.
+      "altitude_reduction_m": 0,              // Subtract this height (m) from base altitude for this class, without going below min_altitude_m.
+      "tilt_follows_slope": false,            // True uses regional mean slope for tilt; false uses fixed_tilt_deg. Both respect max_tilt_deg.
+      "fixed_tilt_deg": 10                    // Requested sensor tilt (deg) only when tilt_follows_slope is false; otherwise ignored.
+    },
+    "steep": {                                // Class 3: steep slope, or high ruggedness on sufficiently sloping terrain.
+      "spacing_fraction": 0.65,               // Line spacing as a fraction of swath width; smaller puts neighboring survey lines closer together.
+      "heading_offset_deg": 90,               // Axial offset (deg) from uphill aspect: 0 follows slope, 90 follows contours.
+      "altitude_reduction_m": 0.3,            // Subtract this height (m) from base altitude for this class, without going below min_altitude_m.
+      "tilt_follows_slope": true,             // True uses regional mean slope for tilt; false uses fixed_tilt_deg. Both respect max_tilt_deg.
+      "fixed_tilt_deg": 0                     // Requested sensor tilt (deg) only when tilt_follows_slope is false; otherwise ignored.
+    },
+    "ridge_valley": {                         // Class 4: strong positive or negative BPI on sufficiently sloping terrain, unless classified Steep.
+      "spacing_fraction": 0.6,                // Line spacing as a fraction of swath width; smaller puts neighboring survey lines closer together.
+      "heading_offset_deg": 90,               // Axial offset (deg) from uphill aspect: 0 follows slope, 90 follows contours.
+      "altitude_reduction_m": 0.3,            // Subtract this height (m) from base altitude for this class, without going below min_altitude_m.
+      "tilt_follows_slope": true,             // True uses regional mean slope for tilt; false uses fixed_tilt_deg. Both respect max_tilt_deg.
+      "fixed_tilt_deg": 0                     // Requested sensor tilt (deg) only when tilt_follows_slope is false; otherwise ignored.
+    }
+  },
+  "tuning": {                                 // Advanced rules for heading, strip feasibility, BPI splitting and arm pruning.
+    "infeasible_merge_passes": 8,             // Maximum passes per cleanup stage to absorb regions too small for strips; 0 skips these merges.
+    "heading_slope_power": 2,                 // Exponent used to weight slope when averaging headings; 0 weights cells equally, 2 favors steeper cells.
+    "length_spacing_factor": 2,               // Minimum projected regional length in multiples of line spacing, in addition to min_line_length_m.
+    "contrast_floor_m": 5,                    // Lower bound (m) on the automatic BPI contrast threshold; ignored if split_range_m is set.
+    "contrast_range_fraction": 0.75,          // Fraction of the map's trimmed BPI range required for a split when split_range_m is null.
+    "contrast_tail_percentile": 10,           // Ignore this percentile at each end when measuring map and regional BPI ranges; 10 uses P90 minus P10.
+    "arm_area_width_squared_factor": 0.5,     // When arm_area_m2 is null, minimum arm area is this factor times the squared arm width.
+    "arm_minimum_lines": 2,                   // Lane-count floor used only to derive arm width; does not change the region acceptance rule.
+    "protect_boundary_arms": true,            // True skips arm pruning for any region touching the map edge or unsupported cells.
+    "prefer_same_class": true                 // True prefers same-class neighbors when absorbing infeasible regions or reassigning arms.
+  }
+}

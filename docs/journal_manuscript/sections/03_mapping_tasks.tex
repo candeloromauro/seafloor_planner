@@ -1,0 +1,212 @@
+\section{Task Specification and Planning Inputs}
+\label{sec:tasks}
+We consider three mapping products: a georeferenced multibeam bathymetric map, a georeferenced photographic mosaic, and a local three-dimensional model of a selected feature.
+The operator specifies which product is needed, the surface it must cover, and the required quality.
+The selected vehicle and payload determine which routes can deliver the required sensor poses.
+Terrain regions and detected features suggest survey alternatives for each task.
+The task definitions below use multibeam and cameras, with navigation and illumination supporting acquisition.
+Table~\ref{tab:task_planning_summary} summarizes the objective, the geometric evidence that earns credit, and the planning trade-off for each task.
+
+\begin{table}[tbp]
+\centering
+\caption{Mapping objectives, geometric planning metrics, and survey trade-offs for the three tasks.
+Each metric uses the requested target, and route alternatives share a complete mission-time budget.}
+\label{tab:task_planning_summary}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Task and objective & What earns credit & Planning trade-off \\
+\midrule
+\textbf{T1} \enspace Map the requested seafloor with multibeam bathymetry. & One visible sounding that meets standoff, range, footprint, and both spacing limits together. Report the passing-cell fraction and largest gap. & Slowing reduces the distance between pings. Changing standoff or viewing direction can improve the projected footprint at the cost of maneuvering time. \\
+\addlinespace
+\textbf{T2} \enspace Build one georeferenced photographic mosaic of the requested surface. & Usable imagery from one connected group of overlapping photographs. Report the supported area fraction and largest gap. & A lower pass can improve pixel sampling while narrowing the usable swath. Speed and line spacing affect whether adjacent images and strips can be joined. \\
+\addlinespace
+\textbf{T3} \enspace Reconstruct the requested top and flanks of a selected feature. & Multiple usable views with an admissible angle between at least one pair. Report total coverage and the least-covered required face. & An oblique pass takes additional time and can supply the viewing angle or flank visibility missing from a uniform pattern. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Common evaluation objective}
+\label{subsec:task_geometric_objective}
+Let $\pi$ be a complete timed route, including the vehicle and payload poses and the acquisition state along its survey lines, turns, and transfers.
+For task $k$, partition the requested target $\Omega_k$ into evaluation elements indexed by $i\in I_k$, with a declared area weight $w_i>0$ for each element.
+Use surface area for a surface evaluation and equal weights when reporting a fraction of equal-size raster bins.
+Let $q_{ki}(\pi)\in\{0,1\}$ denote whether the modeled observations meet the task-specific geometric conditions for element $i$.
+The geometric score and fixed-time planning objective are
+\begin{align}
+G_k(\pi)
+ &= \frac{\sum_{i\in I_k} w_i q_{ki}(\pi)}{\sum_{i\in I_k} w_i},
+ \label{eq:task_geometric_fraction}\\
+\pi_k^\star
+ &\in \operatorname*{arg\,max}_{\substack{\pi\in\Pi_{\rm adm}\\T(\pi)\le T_{\max}}} G_k(\pi),
+ \label{eq:task_time_budget}
+\end{align}
+where $T(\pi)$ is the complete mission duration and $\Pi_{\rm adm}$ contains routes that satisfy the modeled vehicle, payload, and clearance constraints.
+Unknown target elements receive zero credit and retain their weights in the denominator.
+They are reported separately from elements with an assessed failure.
+For T1 and T2, report the area of the largest connected group of uncredited elements using the declared target adjacency and area measure.
+A route with unresolved clearance can be reported as a diagnostic candidate, with admissibility left unresolved.
+Route searches compare the best admissible candidates evaluated under the budget.
+Section~\ref{sec:problem} defines joint product requirements and the complementary minimum-time formulation.
+
+\subsection{Task 1: acoustic bathymetric mapping}
+\label{subsec:task1}
+T1 seeks a georeferenced depth surface over the requested survey area, including its boundaries and any required subareas.
+The product specification includes output-grid spacing, maximum sounding spacing and acoustic footprint, minimum qualified surface coverage, maximum gap area, and horizontal and vertical uncertainty limits.
+The geometric screen estimates whether the predicted acquisition supplies locally suitable soundings.
+
+Let $H_i(\pi)$ contain first-visible beam hits in bin $i$ from acquisition-enabled poses that satisfy the central-beam standoff gate, with the hits lying within the usable range and having the required sampling neighbors.
+For a sounding $h$, let $a_h,b_h$ be the full major and minor axes of its footprint projected onto the seafloor, and let $d_{\parallel,h},d_{\perp,h}$ denote the estimated along- and across-track distances between soundings on the seafloor.
+A bin earns credit when one eligible sounding meets all four limits together,
+\begin{equation}
+q_{1i}(\pi)=\mathbf{1}\!\left\{
+\exists h\in H_i(\pi)\colon
+\max\!\left(
+\frac{a_h}{a_{\lim}},\frac{b_h}{b_{\lim}},
+\frac{d_{\parallel,h}}{d_{\parallel,\lim}},
+\frac{d_{\perp,h}}{d_{\perp,\lim}}
+\right)\le 1\right\}.
+\label{eq:task_multibeam_gate}
+\end{equation}
+Beam direction affects footprint size through incidence on the terrain.
+Speed and ping cadence affect along-track spacing, while heading, standoff, and pass placement can change the visibility and footprint of a sounding.
+The timed Case~1 pilot evaluates the spacing between hits from the same beam on adjacent pings and between hits from adjacent beams on the same ping.
+The local station-based screen used in Sec.~\ref{sec:results} estimates spacing as described in Sec.~\ref{subsec:multibeam_screen}.
+
+The geometric footprint limits in Case~1 are $0.10$ and $0.05$~m, and the spacing limit is $0.05$~m in both directions.
+With equal weights on the $0.5$-m evaluation bins, Eq.~\ref{eq:task_geometric_fraction} gives the passing-hit fraction $F_{\rm hit}$.
+It records the presence of a locally passing sounding in each credited bin.
+The $0.05$-m output grid and $99\%$ qualified-surface target are separate product requirements, with gap and uncertainty specifications given in Table~\ref{tab:case1_parameters} and Sec.~\ref{subsec:product_assumptions}.
+Assessing those requirements calls for product-scale coverage and uncertainty evidence.
+
+\subsection{Task 2: photographic mapping}
+\label{subsec:task2}
+T2 seeks one georeferenced photographic mosaic of the requested surface.
+A route needs images with adequate detail and overlap both along survey strips and between neighboring strips.
+Let $U_j(\pi)$ be the usable footprint of image $j$, consisting of visible points within the specified range, with ground sampling distance and predicted motion blur below their respective limits and with adequate modeled illumination.
+Ground sampling distance is the local surface distance represented by a pixel.
+The model estimates these quantities from camera geometry, exposure, timing, and sensor pose.
+
+Form a graph with an image at each node and consider pairs of neighboring images within and between survey strips.
+For images $j$ and $\ell$ with positive usable footprint areas, define their overlap on the represented surface as
+\begin{equation}
+o_{j\ell}=\frac{\mu(U_j\cap U_\ell)}{\max\{\mu(U_j),\mu(U_\ell)\}},
+\label{eq:task_mosaic_overlap}
+\end{equation}
+where $\mu$ is surface area.
+Connect each eligible pair whose overlap reaches the specified minimum for its along- or across-strip relation.
+Let $\mathcal{K}(\pi)$ be the set of connected components, $x_i$ the evaluation point for element $i$, and $m_2$ the required number of usable images per element.
+For a component $K$, count observations only from images in $K$ and retain the best supported component,
+\begin{align}
+q_{2i}(\pi;K)
+ &= \mathbf{1}\!\left\{\sum_{j\in K}\mathbf{1}\{x_i\in U_j\}\ge m_2\right\},
+ \label{eq:task_mosaic_support}\\
+G_2(\pi)
+ &= \max_{K\in\mathcal{K}(\pi)}
+ \frac{\sum_{i\in I_2}w_i q_{2i}(\pi;K)}{\sum_{i\in I_2}w_i}.
+ \label{eq:task_mosaic_score}
+\end{align}
+The score is zero when there are no usable images.
+The gap assessment uses the same selected component as the area score.
+An initial study can use $m_2=2$ when the task requires redundant observations at each point.
+The overlap thresholds and usable-image limits are task inputs to be fixed before comparison.
+At a given image cadence, speed affects along-strip overlap and blur, while line spacing affects cross-strip support.
+The graph predicts geometric support for registration, which must be checked against image matching and mosaic georeferencing.
+
+\subsection{Task 3: local three-dimensional reconstruction}
+\label{subsec:task3}
+T3 seeks a local three-dimensional model of a selected feature, including the top and flanks requested by the operator.
+Stereo cameras and repeated views can provide the image pairs needed for triangulation.
+For the evaluation point $x_i$, let $V_i(\pi)=\{j:x_i\in U_j(\pi)\}$ be the set of usable views, using the same types of image-quality condition as T2.
+Each view has a camera center $c_j$, and the angle between views $j$ and $\ell$ at $x_i$ is
+\begin{equation}
+\mathbf{u}_{ij}=\frac{c_j-x_i}{\|c_j-x_i\|},
+\qquad \theta_{ij\ell}=\arccos\!\left(\mathbf{u}_{ij}^{\mathsf T}\mathbf{u}_{i\ell}\right).
+\label{eq:task_view_angle}
+\end{equation}
+For a prescribed minimum view count $m_3\ge 2$ and an admissible angle interval $[\theta_{\min},\theta_{\max}]$, an element earns credit if
+\begin{equation}
+q_{3i}(\pi)=\mathbf{1}\!\left\{
+|V_i(\pi)|\ge m_3\ \land\
+\exists j,\ell\in V_i(\pi),\ j\ne\ell\colon
+\theta_{\min}\le\theta_{ij\ell}\le\theta_{\max}
+\right\}.
+\label{eq:task_reconstruction_gate}
+\end{equation}
+A positive lower bound requires parallax, and the upper bound limits the separation of viewpoints considered suitable for matching.
+The view count and angle bounds are proposed task parameters for a geometric assessment of triangulation support.
+Product accuracy additionally depends on calibration, pose errors, and image correspondence.
+
+For each required face $f$ with evaluation elements $I_{3,f}$, apply the same score on that face and require its own minimum,
+\begin{equation}
+G_{3,f}(\pi)=\frac{\sum_{i\in I_{3,f}} w_i q_{3i}(\pi)}{\sum_{i\in I_{3,f}}w_i}
+\ge G_{3,f}^{\min}.
+\label{eq:task_reconstruction_face}
+\end{equation}
+Report the overall score and the least-covered required face.
+A requested face missing from the prior terrain representation is reported as unassessed and its minimum coverage remains unresolved.
+If its area is unknown, full-target coverage also remains unassessed.
+An oblique, radial, or circumferential pass may improve flank visibility or provide a second useful viewing angle within the mission budget.
+
+\subsection{Mission inputs and reusable equipment profiles}
+\label{subsec:task_configuration}
+Mission requirements and equipment characteristics are specified separately, as summarized in Table~\ref{tab:planning_input_groups}.
+The operator selects the task, target, vehicle, acquisition mode and mission constraints through the intended MB-System interface.
+Vehicle selection resolves a vehicle profile, a referenced LASS installation, and the individual sensor profiles used by that installation.
+These reusable files describe capabilities and geometry, not the scientific requirements of every mission.
+
+\begin{table}[tbp]
+\centering
+\caption{Separation of mission inputs and reusable equipment configuration.}
+\label{tab:planning_input_groups}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Input group & Main contents \\
+\midrule
+Mission specification & Prior map and area of interest; target surfaces and required products; acceptance thresholds; standoff and speed choices; budget, start/finish and maneuvering area; acquisition rules on connections. \\
+Vehicle profile & Controlled degrees of freedom; speed, attitude and rate bounds; turning and clearance constraints; assembly envelope; payload mounting transform and any joint axis and limits. \\
+LASS installation & Common payload reference frame; enabled instruments and selected modes; sensor positions and orientations; camera pairing and illumination associations. \\
+Sensor profiles & Instrument identifier, type and model; nominal geometry, acquisition settings and usable range; documented sources and explicit modelling assumptions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The loaded configuration should be visible to the operator before route generation, with units, selected modes and assumptions retained.
+Changing a task requirement or equipment profile requires reassessment of the affected route.
+The same task specification can be applied to both vehicles in Sec.~\ref{sec:platforms} to isolate the effect of articulation and controlled body motion.
+Conversely, changing the task while holding the equipment fixed isolates the effect of the requested product.
+
+\subsection{Nominal geometry and scope of the models}
+\label{subsec:task_nominal_models}
+The initial offline study uses manufacturer specifications, identified acquisition settings and explicit geometric assumptions; measured installation calibration is not a prerequisite for comparing these nominal models.
+The camera model uses manufacturer image dimensions and pixel pitch together with the recorded lens focal length, assuming ideal pinhole and dome optics.
+The stereo baseline is assumed to be 0.20 m, and the multibeam uses a single effective acoustic origin in the common LASS frame.
+Sensor poses follow the declared mounting transforms and the vehicle and payload motion limits.
+These assumptions are shared across the vehicle comparison rather than adjusted to favor a particular route.
+
+The intended clearance model is a box enclosing the assumed vehicle--payload assembly, expanded by 1 m on every face.
+The margin increases each full box dimension by 2 m and is not applied a second time during checking.
+The envelope rotates with vehicle attitude and includes an assumed allowance for payload motion.
+This separates whole-vehicle clearance from sensor standoff, which is defined relative to the observed surface.
+The equipment configuration supplies the box geometry, and the timed Case~1 pilot checks it at discrete stations under provisional bounds.
+Continuous swept-envelope certification remains open.
+
+Nominal geometry supports predictions of visibility, projected sampling, overlap and acoustic footprint, but does not establish achieved product accuracy.
+Underwater camera calibration, sonar array offsets, sound-speed corrections, synchronization and measured navigation errors become necessary when validating those predictions against an installed system.
+Missing frequency-modulated (FM) pulse bandwidth, for example, does not prevent an angular-footprint calculation, but it limits claims about acoustic range resolution.
+Unknown product-quality conditions remain unassessed rather than being treated as satisfied.
+Sensitivity to plausible geometric and tracking errors should accompany the nominal comparison before stronger conclusions are drawn.
+
+\subsection{Task combinations and planning objectives}
+\label{subsec:task_combinations}
+A mission may require T1 throughout an area of interest, T2 over a photographic subarea, and T3 on selected features.
+Each mandatory task retains its own target and acceptance conditions; optional products are reported separately.
+Requirements applying to the same surface must be satisfied jointly, whereas products assigned to different targets are assessed on their respective surfaces.
+Sensors operating together must use a physically compatible vehicle and payload pose.
+
+Compare uniform and adapted routes using the same mission budget and the task-specific scores in Eq.~\ref{eq:task_geometric_fraction}.
+The multibeam diagnostic is implemented for T1, while T2 and T3 define proposed geometric evaluators whose numerical thresholds remain open.
+
